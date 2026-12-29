@@ -1,0 +1,94 @@
+# Shaheed Udham Singh Sports Welfare Foundation website
+
+Static, data-driven React site for a public charitable trust in Ambala, Haryana. Focus: athletics and cricket, given equal weight.
+Verified facts, unconfirmed points and private data rules: `docs/FACTS.md`. Read it before writing any content.
+Section blueprint for every page, and the WhatsApp and back-to-top rules: `docs/SECTIONS.md`. Where it differs from `docs/REQUIREMENTS.md`, it wins.
+Page-by-page requirements and build progress: `docs/REQUIREMENTS.md`. Read it before building any page.
+
+## Stack
+- Vite, React 18, TypeScript, React Router v6, lucide-react, react-hook-form + zod, react-helmet-async
+- GSAP + ScrollTrigger for animation. No Framer Motion.
+- Plain external CSS. No Tailwind, CSS modules, CSS-in-JS or inline styles.
+- Vitest + React Testing Library + user-event + jest-axe for tests.
+- No backend. Forms use a placeholder handler plus a "Send on WhatsApp" link. Razorpay is a placeholder; no real keys.
+
+## Workflow: TDD, one component at a time
+1. RED: write `Component.test.tsx` next to the component; run it and see it fail for the right reason.
+2. GREEN: write the minimum code that passes.
+3. REFACTOR: clean up with tests green.
+4. RESPONSIVE: write its CSS mobile-first in the same step, and check 360, 768, 1024 and 1440px in a browser. Never leave responsive work for later.
+5. A page is done only when `npm test`, `npm run lint` and `npm run build` all pass. Then tick it in `docs/REQUIREMENTS.md`.
+
+What to test: behaviour the user sees (rendering from data, filters, form validation, step navigation, keyboard use, links), all of `utils/` and `hooks/`, data integrity (unique slugs, valid references, alt text present), and one H1 per page.
+Never weaken or skip a test to make it pass. jsdom has no layout, so responsive behaviour is checked in a browser, not in unit tests.
+
+## Folder structure
+- `src/pages/<Page>/index.tsx` only composes sections; its sections live in `src/pages/<Page>/components/`.
+- `src/components/layout` and `src/components/ui`: only components used by two or more pages, or by the layout.
+- `src/data/`: all content, typed. `site.ts` holds name, motto, domain, phone and address.
+- `src/assets/images/`: all images, in subfolders. `src/data/images.ts` is the only registry (source, alt, width, height).
+- `src/hooks`, `src/utils`, `src/types`, `src/routes/AppRoutes.tsx`.
+- Tests sit beside the file they test.
+
+## CSS
+- Only one stylesheet: `src/styles/global.css`, imported once in `main.tsx`.
+- Numbered sections: variables, reset, typography, layout, buttons/forms, shared components, one section per page, keyframes, reduced motion.
+- Colours, heading sizes, spacing, radius and shadows are CSS variables, set once and reused. No raw hex outside the variables section.
+- The page container is 1720px wide with 20px sides (`--container`, `--gutter`), asked for by the owner. Full-width blocks line up with it through `--wrap`.
+- BEM class names. Mobile-first with `min-width` breakpoints at 640, 768 and 1024px.
+- Every page uses the shared `SectionHeading`, `Button`, `Badge` and card components, so headings and colours stay the same everywhere.
+
+## Brand: professional, minimal, creative
+- Two brand colours only: navy #0A2E86 (deep shade #071F5C) and kesari #C2410C (hover #9A3412).
+- Neutrals: bg #FFF9EE, surface #FFFFFF, ink #0B1530, muted #5B6475.
+- Status only, never decoration: green #0B7A1F (open, success), red #D7261E (LIVE, deadlines, errors). Always pair with text or an icon.
+- No gold in the UI. Gold appears only inside the logo image. Green and saffron appear together only in TricolorDivider, at most twice per page.
+- About 60% white/cream, 30% navy, 10% kesari. At most one filled kesari CTA on screen: the header CTA is outlined while the hero CTA is visible.
+- Kesari buttons use white text (5.2:1). Kesari on navy is 2.3:1, so give the button a white outline there and never use kesari text on navy. LIVE is white text on solid red.
+- Two fonts only, self-hosted. Anton: H1, H2 and big numbers, uppercase, one weight. Open Sans: everything else, including H3, buttons and forms, weights 400 and 700.
+- One idea per section, generous white space, one icon style (lucide outline), one card style, one radius, at most one soft shadow.
+- Creativity comes from drawings, solid colour panels, large type, photos and motion, not from extra colours.
+- Logo source: `sussw-logo.png` (400x372, no SVG yet). Serve compressed WebP.
+
+## UX and accessibility
+- WCAG AA contrast, visible focus rings, touch targets at least 44px, body text at least 16px on mobile.
+- Menus, drawer and lightbox work by keyboard, trap focus and close on Esc.
+- Wide tables scroll inside their own box; the page never scrolls sideways.
+- Forms show errors inline at the field, and going back never loses data.
+
+## Animation
+- CSS keyframes: LIVE pulse, panel rise, hover. GSAP: hero entrance, scroll reveals, counters, timeline.
+- Never animate the same element with both. Animate `transform` and `opacity`.
+- Respect `prefers-reduced-motion`. Content must be readable without JavaScript or animation.
+
+## Speed
+- Targets: mobile Lighthouse 90+, LCP under 2.5s. Report measured numbers only.
+- Lazy-load routes, load GSAP after first content, load YouTube and maps on click.
+- WebP images with width and height; lazy-load all except the hero image.
+
+## SEO
+- Ready titles, H1s and descriptions: `docs/SEO.md`. Use them as written.
+- Prerender every route to static HTML at build time.
+- One H1 per page, ordered H2/H3, unique title, description and canonical per page.
+- Generate `sitemap.xml` and `robots.txt` from the data. Breadcrumbs on detail pages.
+- JSON-LD for organization, stadium, breadcrumbs and news. Add tournament Event data only once real dates and venue exist.
+
+## Honest content
+- Never invent dates, fees, names, phone numbers, statistics, testimonials or 80G status. Use "TBA" and a TODO comment.
+- Label mock scores "Demo". Do not claim a registration is complete when it was only prepared for WhatsApp.
+- Player DOB and documents, often of minors, are sensitive: no real uploads until a secure backend exists.
+
+## Must not look AI-made
+Concept: ground markings. White chuna (lime) lines on navy ground. Track lanes, the cricket crease and the race bib are the visual language.
+- Straight and simple: the owner rejected slanted cuts, tilted strips, diagonal stripes, light beams and ghost outline words. Use upright and level edges only; `Home.test.tsx` guards this.
+- No logo in the home banner. It stays in the header. The banner is words on cream beside one upright panel per sport.
+- No plain text-only pages either: use full-width halves (`.duo`), number strips, and a drawing from `src/components/drawings/` in a solid panel. Every page header uses `PageHead` with an `art`.
+- Text stays readable: no background line strong enough to compete with it.
+- Runner silhouettes and the engraved portrait come from `sussw-logo.png`. Reuse them; do not add figures in another style.
+- Scroll-linked artwork uses `data-drift` (percent sideways) or `data-spin` (degrees). Nothing moves on its own for more than 5 seconds.
+- Interactive pieces live in `src/components/play/` and must teach something about the sport.
+- Do not use: decorative colour gradients or blobs, glass effects, glow, pill labels above headings, rows of identical icon cards, emoji, stock or AI-generated people, the same fade-up on every section, or slogans such as "Empowering the future".
+- Every drawing carries real information: distances to scale, true pitch dimensions, 32 numbered team places.
+- Layouts differ between sections. Prefer lines, large numerals and lists over boxes. Corners are square (2px at most).
+- Copy is plain and specific: names, places, numbers. If a sentence would fit any other foundation, rewrite it.
+- Every section moves on scroll, but not all in the same way: pick a named effect in `src/components/layout/motionEffects.ts` with `data-motion`. The legacy sections use only `quiet`. Content already in view never disappears to animate.

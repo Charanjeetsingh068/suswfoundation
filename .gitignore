@@ -1,0 +1,6 @@
+node_modules
+dist
+dist-ssr
+.env*
+trust-deed.pdf
+*.local

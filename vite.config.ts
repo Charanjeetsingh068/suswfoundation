@@ -1,0 +1,26 @@
+import { existsSync } from 'node:fs';
+import react from '@vitejs/plugin-react';
+import type { Plugin } from 'vite';
+import { defineConfig } from 'vitest/config';
+
+/** Makes `npm run preview` serve each page's own HTML, as a normal web host does. */
+const pageFolders: Plugin = {
+  name: 'page-folders',
+  configurePreviewServer(server) {
+    server.middlewares.use((req, _res, next) => {
+      const [path, query] = (req.url ?? '/').split('?');
+      if (!path.endsWith('/') && existsSync(`dist${path}/index.html`)) req.url = `${path}/${query ? `?${query}` : ''}`;
+      next();
+    });
+  },
+};
+
+export default defineConfig({
+  plugins: [react(), pageFolders],
+  ssr: { noExternal: ['react-helmet-async'] },
+  test: {
+    environment: 'jsdom',
+    setupFiles: './src/test/setup.ts',
+    css: false,
+  },
+});
