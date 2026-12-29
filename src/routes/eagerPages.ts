@@ -2,6 +2,7 @@
 import type { Pages } from '../App';
 import Home from '../pages/Home';
 import About from '../pages/About';
+import Services from '../pages/Services';
 import Athletics from '../pages/Athletics';
 import Cricket from '../pages/Cricket';
 import Events from '../pages/Events';
@@ -15,4 +16,4 @@ import Contact from '../pages/Contact';
 import PolicyPage from '../pages/PolicyPage';
 import NotFound from '../pages/NotFound';
 
-export const eagerPages: Pages = { Home, About, Athletics, Cricket, Events, EventDetail, Register, Results, GetInvolved, Media, NewsDetail, Contact, PolicyPage, NotFound };
+export const eagerPages: Pages = { Home, About, Services, Athletics, Cricket, Events, EventDetail, Register, Results, GetInvolved, Media, NewsDetail, Contact, PolicyPage, NotFound };

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import HeadArt from '../../../components/drawings/HeadArt';
 import Button from '../../../components/ui/Button';
 import SectionHeading from '../../../components/ui/SectionHeading';
 import { donationAmounts } from '../../../data/sponsors';
@@ -13,11 +14,12 @@ export default function Support() {
   const upi = site.upiId && `upi://pay?pa=${encodeURIComponent(site.upiId)}&pn=${encodeURIComponent(site.name)}&am=${amount}&cu=INR`;
 
   return (
-    <section className="section section--navy">
-      <div className="wrap split">
+    <section className="duo duo--navy">
+      <div className="duo__art duo__art--track" aria-hidden="true"><div data-drift="10"><HeadArt art="relay" /></div></div>
+      <div className="duo__text">
         <div>
           <SectionHeading title="Help a player">Our deed lets us spend support only on the aims of the trust.</SectionHeading>
-          <ul className="plain-list" data-motion="start">{uses.map((use) => <li key={use}>{use}</li>)}</ul>
+          <ul className="plain-list plain-list--large" data-motion="start">{uses.map((use) => <li key={use}>{use}</li>)}</ul>
         </div>
         {upi ? (
           <div className="give">
@@ -33,7 +35,7 @@ export default function Support() {
             <Button look="line-light" href={upi}>Pay {rupees(amount)} by UPI</Button>
           </div>
         ) : (
-          <p className="empty">UPI details will be added here. Until then, use the form below and we will reply.</p>
+          <p className="notice notice--light">Please talk to us before you give. Write to us from the Contact page, and we will tell you how to give and what it will pay for.</p>
         )}
       </div>
     </section>

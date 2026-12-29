@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { screen, within } from '@testing-library/react';
 import { expect, it } from 'vitest';
+import { services } from '../../data/services';
 import { renderApp } from '../../test/renderApp';
 
 it('opens with a banner that has no logo and leads to both sports', () => {
@@ -11,11 +12,13 @@ it('opens with a banner that has no logo and leads to both sports', () => {
   expect(within(hero).getByRole('link', { name: 'Cricket' })).toHaveAttribute('href', '/cricket');
 });
 
-it('shows the key numbers from the event data', () => {
+it('leads with the services and links each one to its details', () => {
   renderApp('/');
-  const facts = screen.getByRole('list', { name: /in numbers/i });
-  expect(facts).toHaveTextContent('32teams');
-  expect(facts).toHaveTextContent('₹36,000');
+  const list = within(screen.getByRole('list', { name: /our services/i }));
+  services.filter(({ onHome }) => onHome).forEach(({ slug, title }) => {
+    expect(list.getByRole('heading', { name: title })).toBeInTheDocument();
+    expect(list.getByRole('link', { name: new RegExp(title, 'i') })).toHaveAttribute('href', `/services#${slug}`);
+  });
 });
 
 it('keeps every section straight: no slanted cuts or stripes', () => {

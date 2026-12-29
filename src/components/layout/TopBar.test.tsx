@@ -15,7 +15,7 @@ it('shows TBA and no dead links while details are missing', () => {
   bar({ phone: '', email: '', social: [{ name: 'Facebook', href: '' }] });
   expect(screen.getByText('Phone: TBA')).toBeInTheDocument();
   expect(screen.getByText('Email: TBA')).toBeInTheDocument();
-  expect(screen.getByRole('img', { name: 'Facebook: link coming soon' })).toBeInTheDocument();
+  expect(screen.queryByRole('img', { name: /facebook/i })).toBeNull();
   expect(screen.queryByRole('link', { name: /facebook/i })).toBeNull();
 });
 it('shows the motto and no event dates', () => {

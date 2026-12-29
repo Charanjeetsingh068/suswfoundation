@@ -3,6 +3,9 @@
 Sources: trust deed (`trust-deed.pdf`) and the event poster the user shared on 2026-12-23.
 This file overrides `REQUIREMENTS.md` where they differ.
 
+## Not shown on the site (owner, 2026-12-29)
+Event dates, number of teams, prize money, fees and "TBA" placeholders. The site gives information instead: services, who they are for, how events run, how to ask. The facts below stay here for reference.
+
 ## Foundation (deed)
 - Official name: Shaheed Udham Singh Sports Welfare Foundation (All India). Public charitable trust, made at Ambala, dated 26 February 2026.
 - Office: Plot No. 4, Aradhya Enclave, Saha, Ambala, Haryana 133104 (PIN from the poster).
@@ -22,6 +25,7 @@ This file overrides `REQUIREMENTS.md` where they differ.
 - Event year, exact ground, reporting time, entry fee, last date.
 - Cricket format, ball, team size and age group. Athletics age cutoff date.
 - Stadium: the brief says the foundation owns one, but the deed says the trust has no property except its ₹2,100 fund, and the poster says "Open Ground". Do not claim a stadium.
+- Ground booking (owner, 2026-12-29): people may send a ground booking enquiry from the Contact page. It is an enquiry only: no claim to own a ground, no rates, no confirmed booking. TODO: ask the owner which ground.
 - Regd. No. 1716: on the logo, not found in the deed text. The deed's images have not been viewed. Needs the registration certificate.
 - Founder's display name: deed "Jasvinder Singh", poster "Adv. Jasvinder (Jassi Sullar)".
 - 80G/12A: the deed only authorises applying. Never claim tax benefit without the certificate.

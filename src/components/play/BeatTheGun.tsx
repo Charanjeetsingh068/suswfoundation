@@ -1,8 +1,10 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 
 type Stage = 'ready' | 'set' | 'go' | 'done' | 'false';
 /** Under this, a sprinter must have moved before hearing the gun. */
 const LIMIT = 0.1;
+/** Right-hand end of the scale under the pad, in seconds. */
+const SCALE = 0.5;
 
 const words: Record<Stage, string> = {
   ready: 'On your marks. Tap to start.',
@@ -56,6 +58,12 @@ export default function BeatTheGun() {
       >
         {words[stage]}
       </button>
+      <div className="gun__scale" aria-hidden="true">
+        <span className="gun__early">Too early</span>
+        <span className="gun__top">Top sprinters: about 0.15</span>
+        {/* The time is data, so it is passed as a CSS variable. */}
+        {stage === 'done' && <i style={{ '--at': `${Math.min(1, time / SCALE) * 100}%` } as CSSProperties} />}
+      </div>
       <p className="gun__result" role="status">
         {stage === 'done' && <><b>{time.toFixed(3)} s</b> to react.</>}
         {stage === 'false' && <><b>False start.</b> Wait for the gun.</>}

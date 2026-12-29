@@ -3,14 +3,30 @@ import type { NewsItem } from '../types';
 export const news: NewsItem[] = [
   {
     slug: 'athletics-and-cricket-in-ambala',
-    title: 'Two days of sport in Ambala: athletics, then cricket',
-    category: 'Announcement',
+    title: 'Athletics and cricket in Ambala: what we are organising',
+    category: 'Events',
     date: null, // TODO: publishing date.
-    excerpt: 'Athletics on 26 December and our 1st Cricket Tournament on 27 December, both at the Open Ground, Ambala.',
+    excerpt: 'An athletics meet for young runners and jumpers, and a cricket tournament for local teams, at the Open Ground, Ambala.',
+    picture: 'sports',
     body: [
-      'The foundation is holding an athletics meet on 26 December and its 1st Cricket Tournament on 27 December. Both are at the Open Ground, Ambala.',
-      'The athletics meet has three events: 100 metres, 200 metres and long jump. Boys and girls can enter in the Under 12, 14, 16, 18 and 20 age groups.',
-      'The cricket tournament has places for 32 teams. The winners receive ₹25,000 and the runners-up ₹11,000.',
+      'The foundation organises two kinds of event in Ambala: an athletics meet for young runners and jumpers, and a cricket tournament for local teams.',
+      'The athletics meet has the 100 metres, the 200 metres and the long jump. Boys and girls can enter in the Under 12, 14, 16, 18 and 20 age groups. No club or school team is needed.',
+      'For cricket, the captain enters the whole side with one form. We confirm the playing conditions with each captain when we reply.',
+      'To hear about the next event, send us a WhatsApp message. We share the details directly with players and captains.',
+    ],
+  },
+  {
+    slug: 'a-sports-trust-for-ambala',
+    title: 'Why we set up a sports trust in Ambala',
+    category: 'About the foundation',
+    date: null, // TODO: publishing date.
+    excerpt: 'Nine people founded a public charitable trust to help players who have the talent but not the means.',
+    picture: 'emblem',
+    body: [
+      'Shaheed Udham Singh Sports Welfare Foundation (All India) is a public charitable trust, set up in Ambala by nine founding members.',
+      'Its deed names the work: competitions and coaching camps, scholarships and kit for talented players from weaker sections, and medical help for those who are injured.',
+      'It also asks us to include women, rural youth and differently-abled people, whatever their caste, creed or region.',
+      'The trust does not work for profit. A chartered accountant audits its accounts every year, as the deed requires.',
     ],
   },
 ];

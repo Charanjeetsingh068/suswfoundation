@@ -5,9 +5,9 @@ export const policies: Policy[] = [
   {
     slug: 'privacy',
     title: 'Privacy Policy',
-    description: 'What happens to the details you type into our registration and contact forms.',
+    description: 'What happens to the details you type into our contact form.',
     sections: [
-      { heading: 'What the forms do', text: 'This website does not store what you type. Your details stay in your browser until you choose to send them to us on WhatsApp.' },
+      { heading: 'What the form does', text: 'This website does not store what you type. Your details stay in your browser until you choose to send them to us from your own WhatsApp or email.' },
       { heading: 'Players under 18', text: 'A parent or guardian should fill in the form. Do not send Aadhaar numbers or copies of identity documents through this website.' },
       { heading: 'Maps and videos', text: 'Google Maps and YouTube load only after you press the button for them. They then follow their own privacy policies.' },
     ],
@@ -18,7 +18,7 @@ export const policies: Policy[] = [
     description: 'Terms for using this website and entering our events.',
     sections: [
       { heading: 'Entries', text: 'Sending the form is a request to enter. Your place is confirmed only when the foundation replies.' },
-      { heading: 'Changes', text: 'Dates, venue and format can change. The event page carries the current details.' },
+      { heading: 'Changes', text: 'Dates, venue and format can change. We tell every athlete and captain directly.' },
     ],
   },
   {

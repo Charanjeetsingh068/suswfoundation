@@ -3,22 +3,28 @@ import Ball from './Ball';
 import Jersey from './Jersey';
 import Runner from './Runner';
 import Stopwatch from './Stopwatch';
+import TrackPlan from './TrackPlan';
 import Wicket from './Wicket';
 
-export type Art = 'runner' | 'cricket' | 'portrait' | 'dates' | 'relay' | 'watch' | 'jersey' | 'camera' | 'pin';
+export type Art = 'runner' | 'cricket' | 'portrait' | 'track' | 'relay' | 'watch' | 'jersey' | 'camera' | 'pin';
 
 /** The large picture at the top of each page. */
 export default function HeadArt({ art }: { art: Art }) {
-  const { portrait } = images;
+  const { udhamSingh } = images;
   switch (art) {
     case 'runner':
       return <Runner who="man" echoes={4} />;
     case 'cricket':
       return <div className="art-cricket"><Wicket /><Ball /></div>;
     case 'portrait':
-      return <img src={portrait.src} width={portrait.width} height={portrait.height} alt={portrait.alt} />;
-    case 'dates':
-      return <svg className="art-dates" viewBox="0 0 560 420" aria-hidden="true"><text x="0" y="300">26</text><text x="250" y="396">27</text></svg>;
+      return (
+        <figure className="head-photo">
+          <img src={udhamSingh.src} width={udhamSingh.width} height={udhamSingh.height} alt={udhamSingh.alt} />
+          <figcaption>Photo: Punjab State Archives</figcaption>
+        </figure>
+      );
+    case 'track':
+      return <TrackPlan />;
     case 'relay':
       return <div className="art-relay"><Runner who="woman" echoes={1} /><Runner who="man" echoes={1} /></div>;
     case 'watch':

@@ -10,7 +10,7 @@ Page-by-page requirements and build progress: `docs/REQUIREMENTS.md`. Read it be
 - GSAP + ScrollTrigger for animation. No Framer Motion.
 - Plain external CSS. No Tailwind, CSS modules, CSS-in-JS or inline styles.
 - Vitest + React Testing Library + user-event + jest-axe for tests.
-- No backend. Forms use a placeholder handler plus a "Send on WhatsApp" link. Razorpay is a placeholder; no real keys.
+- No backend. One form only, on the Contact page (owner’s decision); it opens WhatsApp or email with the message ready. Razorpay is a placeholder; no real keys.
 
 ## Workflow: TDD, one component at a time
 1. RED: write `Component.test.tsx` next to the component; run it and see it fail for the right reason.
@@ -47,6 +47,7 @@ Never weaken or skip a test to make it pass. jsdom has no layout, so responsive 
 - Kesari buttons use white text (5.2:1). Kesari on navy is 2.3:1, so give the button a white outline there and never use kesari text on navy. LIVE is white text on solid red.
 - Two fonts only, self-hosted. Anton: H1, H2 and big numbers, uppercase, one weight. Open Sans: everything else, including H3, buttons and forms, weights 400 and 700.
 - One idea per section, generous white space, one icon style (lucide outline), one card style, one radius, at most one soft shadow.
+- The owner tried an all-light version and stock photos of grounds (2026-12-29) and went back to this design: solid panels and drawings, no stock photos.
 - Creativity comes from drawings, solid colour panels, large type, photos and motion, not from extra colours.
 - Logo source: `sussw-logo.png` (400x372, no SVG yet). Serve compressed WebP.
 
@@ -84,7 +85,7 @@ Concept: ground markings. White chuna (lime) lines on navy ground. Track lanes, 
 - No logo in the home banner. It stays in the header. The banner is words on cream beside one upright panel per sport.
 - No plain text-only pages either: use full-width halves (`.duo`), number strips, and a drawing from `src/components/drawings/` in a solid panel. Every page header uses `PageHead` with an `art`.
 - Text stays readable: no background line strong enough to compete with it.
-- Runner silhouettes and the engraved portrait come from `sussw-logo.png`. Reuse them; do not add figures in another style.
+- Runner silhouettes come from `sussw-logo.png`. Reuse them; do not add figures in another style. The one photograph is the public domain portrait of Udham Singh in a turban (Punjab State Archives) on Home and About (the owner turned down the engraved one): crop only, never retouch, keep the credit.
 - Scroll-linked artwork uses `data-drift` (percent sideways) or `data-spin` (degrees). Nothing moves on its own for more than 5 seconds.
 - Interactive pieces live in `src/components/play/` and must teach something about the sport.
 - Do not use: decorative colour gradients or blobs, glass effects, glow, pill labels above headings, rows of identical icon cards, emoji, stock or AI-generated people, the same fade-up on every section, or slogans such as "Empowering the future".

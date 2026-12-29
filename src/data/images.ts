@@ -1,7 +1,6 @@
 import logoSmall from '../assets/images/logo/logo-112.webp';
 import logoHeader from '../assets/images/logo/logo-320.webp';
 import logoLarge from '../assets/images/logo/logo-400.webp';
-import portrait from '../assets/images/art/portrait.svg';
 import gurcharanKumar from '../assets/images/team/gurcharan-kumar.webp';
 import gurpreetSingh from '../assets/images/team/gurpreet-singh.webp';
 import jasvinderSingh from '../assets/images/team/jasvinder-singh.webp';
@@ -11,6 +10,7 @@ import rajeshKumar from '../assets/images/team/rajesh-kumar.webp';
 import satnamSingh from '../assets/images/team/satnam-singh.webp';
 import sukhvirSingh from '../assets/images/team/sukhvir-singh.webp';
 import sumitKumar from '../assets/images/team/sumit-kumar.webp';
+import udhamSingh from '../assets/images/history/udham-singh.webp';
 import { site } from './site';
 
 /** The only place images are imported. */
@@ -24,7 +24,8 @@ export const images = {
   logoSmall: { src: logoSmall, width: 112, height: 112, alt: '' },
   /** The header logo, about 160px wide on large screens. */
   logoHeader: { src: logoHeader, width: 320, height: 298, alt: site.name },
-  portrait: { src: portrait, width: 640, height: 545, alt: 'Portrait of Shaheed Udham Singh, engraved in lines from the foundation emblem' },
+  /** Public domain, Punjab State Archives, from commons.wikimedia.org/wiki/File:Sardar_Udham_Singh.jpg. Cropped only. */
+  udhamSingh: { src: udhamSingh, width: 960, height: 1200, alt: 'Photograph of Udham Singh in a turban and suit' },
   /** Portraits, all 240 x 280. */
   team: { gurcharanKumar, gurpreetSingh, jasvinderSingh, parvinderPalSingh, rajKumar, rajeshKumar, satnamSingh, sukhvirSingh, sumitKumar },
 };

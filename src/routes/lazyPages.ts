@@ -5,6 +5,7 @@ import type { Pages } from '../App';
 export const lazyPages: Pages = {
   Home: lazy(() => import('../pages/Home')),
   About: lazy(() => import('../pages/About')),
+  Services: lazy(() => import('../pages/Services')),
   Athletics: lazy(() => import('../pages/Athletics')),
   Cricket: lazy(() => import('../pages/Cricket')),
   Events: lazy(() => import('../pages/Events')),

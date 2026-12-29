@@ -17,6 +17,8 @@ const pageFolders: Plugin = {
 
 export default defineConfig({
   plugins: [react(), pageFolders],
+  // The build writes these while the dev server may be running.
+  server: { watch: { ignored: ['**/dist/**', '**/dist-ssr/**'] } },
   ssr: { noExternal: ['react-helmet-async'] },
   test: {
     environment: 'jsdom',

@@ -8,6 +8,7 @@ const topics: [string, string][] = [
   ['/athletics', 'I would like to know about the athletics meet.'],
   ['/events', 'I would like to know about your next event.'],
   ['/register', 'I need help with registration.'],
+  ['/services', 'I would like to know about your services.'],
   ['/get-involved', 'I would like to sponsor or support the foundation.'],
 ];
 

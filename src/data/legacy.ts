@@ -1,10 +1,9 @@
-/** Dates from the life of Shaheed Udham Singh. */
+/** Years from the life of Shaheed Udham Singh. */
 export const legacy = [
-  { date: '26 December 1899', text: 'Udham Singh is born in Sunam, Punjab.' },
-  { date: '13 April 1919', text: 'Troops fire on an unarmed crowd at Jallianwala Bagh, Amritsar. The massacre shapes the rest of his life.' },
-  { date: '13 March 1940', text: "In London's Caxton Hall he shoots Michael O'Dwyer, who had governed Punjab in 1919." },
-  { date: '31 July 1940', text: 'He is hanged at Pentonville Prison in London.' },
-  { date: 'July 1974', text: 'His remains come home to India.' },
+  { year: 1899, title: 'Born in Sunam', text: 'Udham Singh is born in Sunam, Punjab.' },
+  { year: 1919, title: 'Jallianwala Bagh', text: 'Troops fire on an unarmed crowd in Amritsar. The massacre shapes the rest of his life.' },
+  { year: 1940, title: 'Caxton Hall, London', text: "He shoots Michael O'Dwyer, who had governed Punjab in 1919. He is hanged at Pentonville Prison that summer." },
+  { year: 1974, title: 'Home again', text: 'His remains come home to India.' },
 ];
 
 export const aims = [

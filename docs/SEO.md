@@ -1,12 +1,13 @@
 # Page list and ready SEO text
 
-Location: Ambala, Haryana. Do not state fees, dates, prizes or a stadium in a description until `docs/FACTS.md` lists them as confirmed.
+Location: Ambala, Haryana. Never state fees, dates, prizes, team counts or a stadium (owner’s decision, see `docs/FACTS.md`).
 
-## 10 main pages (proposed)
+## 11 main pages
 | Route | Title | H1 | Main phrase |
 |---|---|---|---|
 | `/` | Shaheed Udham Singh Sports Welfare Foundation (All India) | Athletics and Cricket in Ambala | foundation name |
 | `/about` | About Us | The Legacy of Shaheed Udham Singh | shaheed udham singh foundation |
+| `/services` | Services for Young Players | What We Do for Players | sports support for players haryana |
 | `/athletics` | Athletics Competitions in Ambala | Athletics in Ambala | athletics competition in ambala |
 | `/cricket` | Cricket Tournaments in Ambala | Cricket Tournaments in Ambala | cricket tournament in ambala |
 | `/events` | Sports Events in Ambala, Haryana | Upcoming Sports Events | sports events in ambala |
@@ -21,14 +22,15 @@ Templates, not counted: `/events/:slug`, `/news/:slug`, five policy pages, 404.
 `/get-involved` combines the brief's `/sponsors` and `/support`.
 
 ## Meta descriptions
-- Home: Athletics and cricket events for young players in Ambala, Haryana, in the name of Shaheed Udham Singh. See events and register as an athlete or team.
+- Home: Athletics meets, cricket tournaments and help with coaching, kit, travel and injury care for young players in Ambala, Haryana. A public charitable trust.
 - About: Why the foundation carries the name of Shaheed Udham Singh, our aims in sport and welfare, and the people who run the trust.
+- Services: Sports competitions, coaching camps, scholarships, kit, travel and injury help for players in Ambala and across India. See what each service includes.
 - Athletics: Track and field events for boys and girls in Ambala. See the 100 m, 200 m and long jump, age groups, eligibility and how to register.
-- Cricket: Cricket tournaments for teams in Ambala, Haryana. See format, rules, fixtures and prizes, and register your team.
-- Events: Upcoming and past athletics and cricket events in Ambala, with dates, venue, age groups and registration details.
-- Register: Register as an athlete or enter your cricket team. Check age group, eligibility and documents before you begin.
-- Results: Fixtures, scorecards and points tables for cricket, plus timings, distances and medal winners for athletics.
-- Get involved: Sponsor an event or help young athletes and cricketers with kit, coaching and travel. See packages and where support goes.
+- Cricket: Cricket tournaments for teams in Ambala, Haryana. See how the game works, what to bring and how to register your team.
+- Events: Athletics meets and cricket tournaments in Ambala: who can enter, how the day runs, what to bring and how to register.
+- Register: Register as an athlete or enter your cricket team in Ambala. See what to keep ready, how to send your entry and what happens next.
+- Results: Results of our athletics and cricket events in Ambala, and how to read them: times, distances, scores and net run rate.
+- Get involved: Sponsor an event or help young athletes and cricketers with kit, coaching and travel. See where your name goes and what support pays for.
 - Media: News, photos and videos from the foundation's athletics and cricket events in Ambala.
 - Contact: Call, WhatsApp or visit our office in Saha, Ambala about events, registration or sponsorship.
 

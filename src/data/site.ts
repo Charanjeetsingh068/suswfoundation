@@ -4,6 +4,7 @@ export const site = {
   shortName: 'Shaheed Udham Singh Foundation',
   tagline: 'One Effort For Nation – One Effort For Life',
   motto: 'Jai Hind, Vande Mataram',
+  about: 'A public charitable trust in Ambala, Haryana. We organise athletics and cricket, and help young players with coaching, kit, travel and injury care.',
   regdNo: '1716', // TODO: check against the registration certificate.
   /** TODO: live domain without a trailing slash, e.g. "https://www.example.com". Turns on canonical links and sitemap.xml. */
   url: '',
@@ -19,7 +20,7 @@ export const site = {
     state: 'Haryana',
     pin: '133104',
   },
-  /** TODO: fill in each page address. Without one the icon shows but is not a link; delete the line if there is no such page. */
+  /** TODO: fill in each page address. The icon appears once its address is here. */
   social: [
     { name: 'Facebook', href: '' },
     { name: 'Instagram', href: '' },

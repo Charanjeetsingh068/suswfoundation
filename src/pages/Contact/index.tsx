@@ -1,17 +1,26 @@
-import EnquiryForm from '../../components/ui/EnquiryForm';
 import Facts from '../../components/ui/Facts';
 import PageHead from '../../components/ui/PageHead';
 import SectionHeading from '../../components/ui/SectionHeading';
 import Seo from '../../components/ui/Seo';
 import { addressLine, site } from '../../data/site';
-import { orTba } from '../../utils/format';
+import ContactForm from './components/ContactForm';
 import OfficeMap from './components/OfficeMap';
+import Ways from './components/Ways';
 
 export default function Contact() {
   return (
     <>
       <Seo />
-      <PageHead art="pin" title="Contact the foundation" crumb="Contact" />
+      <PageHead art="pin" title="Contact the foundation" crumb="Contact">
+        <p>Enter an event, ask about a ground, or ask for help for a player. It all starts here.</p>
+      </PageHead>
+      <Ways />
+      <section className="section section--white">
+        <div className="wrap">
+          <SectionHeading title="Write to us">Pick a subject and fill in the gaps. Your message writes itself, and you send it from your own WhatsApp or email.</SectionHeading>
+          <ContactForm />
+        </div>
+      </section>
       <section className="section section--mown">
         <div className="wrap split">
           <div>
@@ -19,18 +28,12 @@ export default function Contact() {
             <Facts
               rows={[
                 ['Address', addressLine],
-                ['Phone', orTba(site.phone)],
-                ['WhatsApp', site.whatsapp ? `+${site.whatsapp}` : 'TBA'],
-                ['Email', orTba(site.email)],
-                ['Office hours', orTba(site.officeHours)],
+                ...(site.officeHours ? [['Office hours', site.officeHours] as [string, string]] : []),
+                ['Before you visit', 'Please call first, so that someone is at the office to meet you.'],
               ]}
             />
-            <OfficeMap />
           </div>
-          <div>
-            <SectionHeading title="Send a message" />
-            <EnquiryForm />
-          </div>
+          <OfficeMap />
         </div>
       </section>
     </>

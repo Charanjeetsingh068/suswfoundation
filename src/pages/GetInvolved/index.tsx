@@ -1,7 +1,7 @@
-import EnquiryForm from '../../components/ui/EnquiryForm';
+import CtaBand from '../../components/ui/CtaBand';
 import PageHead from '../../components/ui/PageHead';
-import SectionHeading from '../../components/ui/SectionHeading';
 import Seo from '../../components/ui/Seo';
+import { contactLink } from '../../data/topics';
 import Packages from './components/Packages';
 import Support from './components/Support';
 
@@ -9,17 +9,17 @@ export default function GetInvolved() {
   return (
     <>
       <Seo />
-      <PageHead art="jersey" title="Sponsor or support us" crumb="Get involved">
+      <PageHead
+        art="jersey"
+        title="Sponsor or support us"
+        crumb="Get involved"
+        facts={[['Sponsor', 'an event, a kit or a match'], ['Support', 'a player who cannot pay'], ['Audited', 'accounts, every year'], ['Not for profit', 'a public charitable trust']]}
+      >
         <p>Put your name on an event, or help a player get to the start line.</p>
       </PageHead>
       <Packages />
       <Support />
-      <section className="section section--white">
-        <div className="wrap split">
-          <SectionHeading title="Talk to us">Tell us what you have in mind.</SectionHeading>
-          <EnquiryForm purpose="Sponsorship" />
-        </div>
-      </section>
+      <CtaBand title="Talk to us" text="Tell us what you have in mind. A short message is enough to start." to={contactLink('sponsor')} label="Write to us" />
     </>
   );
 }

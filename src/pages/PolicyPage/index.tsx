@@ -1,7 +1,7 @@
-import { useLocation } from 'react-router-dom';
+import { NavLink, useLocation } from 'react-router-dom';
 import PageHead from '../../components/ui/PageHead';
 import Seo from '../../components/ui/Seo';
-import { policyBySlug } from '../../data/policies';
+import { policies, policyBySlug } from '../../data/policies';
 import NotFound from '../NotFound';
 
 export default function PolicyPage() {
@@ -10,12 +10,17 @@ export default function PolicyPage() {
   return (
     <>
       <Seo title={policy.title} description={policy.description} noindex />
-      <PageHead title={policy.title} crumb={policy.title}><p>Draft, being reviewed by the foundation.</p></PageHead>
+      <PageHead art="cricket" title={policy.title} crumb={policy.title}><p>Draft, being reviewed by the foundation.</p></PageHead>
       <section className="section section--white">
-        <div className="wrap prose" data-motion="start">
+        <div className="wrap split split--policy">
+          <nav className="policy-nav" aria-label="All policies">
+            <ul>{policies.map(({ slug, title }) => <li key={slug}><NavLink to={`/${slug}`}>{title}</NavLink></li>)}</ul>
+          </nav>
+          <div className="prose" data-motion="start">
           {policy.sections.map(({ heading, text }) => (
             <div key={heading}><h2>{heading}</h2><p>{text}</p></div>
           ))}
+          </div>
         </div>
       </section>
     </>

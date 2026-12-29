@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import type { MouseEvent, ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 
 interface Props {
@@ -8,7 +8,7 @@ interface Props {
   to?: string;
   href?: string;
   type?: 'button' | 'submit';
-  onClick?: () => void;
+  onClick?: (event: MouseEvent) => void;
 }
 
 export default function Button({ children, look = 'line', to, href, type = 'button', onClick }: Props) {
@@ -17,7 +17,7 @@ export default function Button({ children, look = 'line', to, href, type = 'butt
   if (href) {
     const external = href.startsWith('http');
     return (
-      <a className={className} href={href} {...(external && { target: '_blank', rel: 'noopener noreferrer' })}>
+      <a className={className} href={href} onClick={onClick} {...(external && { target: '_blank', rel: 'noopener noreferrer' })}>
         {children}
       </a>
     );

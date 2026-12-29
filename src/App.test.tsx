@@ -1,6 +1,7 @@
-import { screen, waitFor } from '@testing-library/react';
+import { screen, waitFor, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { axe } from 'jest-axe';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { allPaths } from './data/seo';
 import { renderApp } from './test/renderApp';
 
@@ -25,4 +26,15 @@ it('shows the not-found page for an unknown event', () => {
 it('never shows the private parts of the deed', () => {
   const { container } = renderApp('/about');
   expect(container.textContent).not.toMatch(/\d{4}-\d{4}-\d{4}|aadhaar/i);
+});
+it('glides to a part of the same page, but opens another page at once', async () => {
+  const jump = vi.fn();
+  Element.prototype.scrollIntoView = jump;
+  const media = window.matchMedia;
+  window.matchMedia = (() => ({ matches: false, addEventListener: () => {}, removeEventListener: () => {} })) as unknown as typeof window.matchMedia;
+  renderApp('/services#coaching');
+  await waitFor(() => expect(jump).toHaveBeenLastCalledWith({ behavior: 'instant' }));
+  await userEvent.click(within(screen.getByRole('navigation', { name: /services on this page/i })).getByRole('link', { name: 'Injury and medical help' }));
+  await waitFor(() => expect(jump).toHaveBeenLastCalledWith({ behavior: 'smooth' }));
+  window.matchMedia = media;
 });
