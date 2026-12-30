@@ -13,6 +13,7 @@ Event dates, number of teams, prize money, fees and "TBA" placeholders. The site
 - Works across India. Non-profit, irrevocable. Accounts to be audited yearly by a chartered accountant.
 - Board: Jasvinder Singh (Founder & National President), Rajesh Kumar (General Secretary), Gurpreet Singh (National Organizing Secretary), Sukhvir Singh (Cashier), Raj Kumar (Joint Secretary), Satnam Singh (Vice-President), Gurcharan Kumar, Parvinder Pal Singh, Sumit Kumar (Executive Members).
 - Sports objects: promote sport and fitness; support talented players from weaker sections with scholarships, kit, coaching and travel; run academies and grounds; organise tournaments and camps; medical and injury support; inclusion of women, rural youth and differently-abled people.
+- Education in the deed (object 8b): support of schools, vocational training centres, coaching programs, digital literacy, scholarship schemes. An aim, no work confirmed yet.
 - Wider objects: education, health, women and child welfare, rural development, environment, disaster relief.
 
 ## First event (poster; year not printed)

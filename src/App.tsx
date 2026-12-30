@@ -3,6 +3,7 @@ import { Route, Routes, useLocation } from 'react-router-dom';
 import Layout from './components/layout/Layout';
 import PageMotion from './components/layout/PageMotion';
 import { policies } from './data/policies';
+import { glideTo } from './utils/glide';
 
 export type Pages = Record<
   | 'Home' | 'About' | 'Athletics' | 'Cricket' | 'Events' | 'Register' | 'Faq'
@@ -14,8 +15,10 @@ function ScrollToTop() {
   const { pathname, hash, key } = useLocation();
   const shown = useRef('');
   useEffect(() => {
-    const samePage = shown.current === pathname;
-    shown.current = pathname;
+    // The server opens a page as /services/, a link as /services.
+    const page = pathname.replace(/\/+$/, '');
+    const samePage = shown.current === page;
+    shown.current = page;
     const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const behavior = samePage && !calm ? 'smooth' : 'instant';
     // A link such as /services#coaching goes to that part. The page may still be loading, so look for a moment.
@@ -24,12 +27,17 @@ function ScrollToTop() {
       return;
     }
     let tries = 0;
+    let stop = () => {};
     const timer = window.setInterval(() => {
       const target = document.getElementById(hash.slice(1));
-      if (target) target.scrollIntoView({ behavior });
+      if (target && behavior === 'smooth') stop = glideTo(target);
+      else if (target) target.scrollIntoView({ behavior });
       if (target || ++tries > 40) window.clearInterval(timer);
     }, 50);
-    return () => window.clearInterval(timer);
+    return () => {
+      window.clearInterval(timer);
+      stop();
+    };
   }, [pathname, hash, key]);
   return null;
 }

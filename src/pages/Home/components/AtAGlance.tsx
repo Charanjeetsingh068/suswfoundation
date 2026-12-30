@@ -1,10 +1,10 @@
-import { ArrowRight, MapPin, Medal, Timer, Trophy } from 'lucide-react';
+import { ArrowRight, BookOpen, Medal, Timer, Trophy } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 const facts = [
   { Icon: Timer, term: 'Athletics', text: '100 m, 200 m and long jump.', to: '/athletics' },
   { Icon: Trophy, term: 'Cricket', text: 'Tournaments for local teams.', to: '/cricket' },
-  { Icon: MapPin, term: 'Saha, Ambala', text: 'Our office in Haryana. The trust works across India.', to: '/contact' },
+  { Icon: BookOpen, term: 'Education', text: 'An aim of our trust: school, skills and scholarships.', to: '/services#education' },
   { Icon: Medal, term: 'Two sports', text: 'Athletics and cricket, with equal weight.', to: '/events' },
 ];
 

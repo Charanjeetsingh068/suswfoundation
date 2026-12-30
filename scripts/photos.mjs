@@ -15,7 +15,7 @@ const TALL_WIDTHS = [480, 800];
 const LOW = 1200 / 630;
 const VIDEO_LIMIT = 2.5 * 1024 * 1024;
 
-/** Where the subject stands, as parts of the width and height: `at` for the wide cut, `tall` for the upright one. `low` is the flatter shape of a banner; the others are 3:2. */
+/** Where the subject stands, as parts of the width and height: `at` for the wide cut, `tall` for the upright one. `low` is the flatter shape of a banner; the others are 3:2. `skip` is a part at the top to leave out, `zoom` how much of the picture to keep around the subject. */
 const cuts = {
   'ball-on-the-grass': { low: true, at: [0.5, 0.62] },
   'bat-ball-and-helmet': { at: [0.5, 0.56], tall: [0.5, 0.42] },
@@ -23,22 +23,29 @@ const cuts = {
   'batter-waiting': { low: true, at: [0.4, 0.5] },
   'bowler-running-in': { low: true, at: [0.5, 0.45], tall: [0.7, 0.5] },
   'coach-and-cones': { low: true, at: [0.5, 0.45] },
-  'hands-together': { low: true },
+  'cricket-in-the-lane': { tall: [0.52, 0.5] },
+  'girl-on-the-trail': { tall: [0.68, 0.5] },
+  'hands-together': { low: true, skip: 0.16 }, // white sun glare, which ran into the white header
   'helmet-on-the-field': { low: true, at: [0.5, 0.72] },
   'knee-bandage': { tall: [0.42, 0.5] },
   'long-jump': { tall: [0.52, 0.5] },
   'on-the-start-line': { low: true, at: [0.5, 0.55] },
+  'ready-on-the-track': { at: [0.58, 0.6], zoom: 0.84 },
   'run-out': { low: true, at: [0.5, 0.46] },
+  'runner-holding-his-knee': { at: [0.55, 0.33], zoom: 0.69 },
   'running-shoes-on-grass': { at: [0.5, 0.36], tall: [0.5, 0.5] },
+  'two-brothers': { tall: [0.5, 0.5] },
   'two-runners-at-sunrise': { tall: [0.6, 0.5] },
 };
 
 /** The largest part of the picture with this shape, as close to the subject as the edges allow. */
-function cut({ width, height }, shape, [x, y]) {
-  const w = Math.min(width, Math.round(height * shape));
-  const h = Math.min(height, Math.round(width / shape));
+function cut({ width, height: full }, shape, [x, y], skip = 0, zoom = 1) {
+  const above = Math.round(full * skip);
+  const height = full - above;
+  const w = Math.round(Math.min(width, height * shape) * zoom);
+  const h = Math.round(Math.min(height, width / shape) * zoom);
   const place = (whole, part, at) => Math.round(Math.min(whole - part, Math.max(0, whole * at - part / 2)));
-  return { left: place(width, w, x), top: place(height, h, y), width: w, height: h };
+  return { left: place(width, w, x), top: above + place(height, h, y), width: w, height: h };
 }
 
 const isPicture = (file) => /\.(jpe?g|png|webp)$/i.test(file);
@@ -66,10 +73,12 @@ async function write(path, area, name, widths, quality) {
 
 for (const { name, path } of [...licensed, ...samples]) {
   const own = licensed.some((one) => one.name === name);
-  const { low, at = [0.5, 0.5], tall } = cuts[name] ?? {};
+  const { low, at = [0.5, 0.5], tall, skip, zoom } = cuts[name] ?? {};
   const { autoOrient: size } = await sharp(path).metadata();
-  await write(path, cut(size, low || !own ? LOW : 1.5, at), name, own ? WIDTHS : WIDTHS.slice(0, 3), own ? 74 : 60);
-  if (own && tall) await write(path, cut(size, TALL, tall), `${name}-tall`, TALL_WIDTHS, 74);
+  // The older samples only came in the flat shape.
+  const flat = !own && size.width / size.height > 1.75;
+  await write(path, cut(size, low || flat ? LOW : 1.5, at, skip, zoom), name, own ? WIDTHS : WIDTHS.slice(0, 3), own ? 74 : 60);
+  if (tall) await write(path, cut(size, TALL, tall), `${name}-tall`, TALL_WIDTHS, own ? 74 : 60);
 }
 
 // Width and height of every picture, so the page keeps its place while they load.

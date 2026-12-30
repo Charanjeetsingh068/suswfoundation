@@ -32,9 +32,11 @@ it('glides to a part of the same page, but opens another page at once', async ()
   Element.prototype.scrollIntoView = jump;
   const media = window.matchMedia;
   window.matchMedia = (() => ({ matches: false, addEventListener: () => {}, removeEventListener: () => {} })) as unknown as typeof window.matchMedia;
-  renderApp('/services#coaching');
+  renderApp('/services/#coaching'); // with the slash the server adds
   await waitFor(() => expect(jump).toHaveBeenLastCalledWith({ behavior: 'instant' }));
-  await userEvent.click(within(screen.getByRole('navigation', { name: /services on this page/i })).getByRole('link', { name: 'Injury and medical help' }));
-  await waitFor(() => expect(jump).toHaveBeenLastCalledWith({ behavior: 'smooth' }));
+  await userEvent.click(within(screen.getByRole('navigation', { name: /services on this page/i })).getByRole('link', { name: /injury and medical help/i }));
+  vi.mocked(window.scrollTo).mockClear();
+  await waitFor(() => expect(vi.mocked(window.scrollTo).mock.calls.length).toBeGreaterThan(5));
+  expect(jump).toHaveBeenCalledTimes(1);
   window.matchMedia = media;
 });

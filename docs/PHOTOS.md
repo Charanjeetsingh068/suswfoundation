@@ -4,6 +4,7 @@
 - **Samples:** watermarked files in `images/photos/`, marked "Sample photo" on the site. Replace them before the site goes live; the build lists how many are left. None is on Home or About.
 
 Our matches are played on open grounds: no indoor nets, turf boxes or stadium lights in the pictures.
+People should be Indian, or could be from here (owner, 2026-12-30). Nobody touches another person's skin in a treatment picture, and boys and girls are not mixed in the coaching picture (owner).
 
 | File | State | Where it shows | Envato ID | Address |
 |---|---|---|---|---|
@@ -13,12 +14,12 @@ Our matches are played on open grounds: no indoor nets, turf boxes or stadium li
 | `batter-on-an-open-ground.jpg` | **sample** | Events, Gallery | AZASGBE | https://elements.envato.com/player-batting-while-playing-cricket-on-field-AZASGBE |
 | `runner-on-the-grass.jpg` | **sample** | News, Gallery | A3ZA97H | https://elements.envato.com/healthy-morning-running-male-athlete-on-the-green--A3ZA97H |
 | `match-in-play.jpg` | licensed | Cricket header, Home: how to enter, Gallery | WQMUL8B | https://elements.envato.com/cricket-match-at-grassy-field-WQMUL8B |
-| `long-jump.jpg` | licensed | Home and Services: competitions, Gallery | 33J64K7 | https://elements.envato.com/long-jump-athlete-in-the-air-33J64K7 |
-| `running-shoes-on-grass.jpg` | licensed | Home and Services: coaching, Gallery | ELJ8DNE | https://elements.envato.com/running-is-always-a-great-exercise-ELJ8DNE |
-| `bat-ball-and-helmet.jpg` | licensed | Home and Services: player support, Get involved banner, Gallery | XHELEEJ | https://elements.envato.com/cricket-equipments-on-green-grass-XHELEEJ |
-| `knee-bandage.jpg` | licensed | Home and Services: injury help, About: third aim | PTUPYSF | https://elements.envato.com/sprain-PTUPYSF |
+| `long-jump.jpg` | licensed | Home: competitions, Services: lanes, Gallery | 33J64K7 | https://elements.envato.com/long-jump-athlete-in-the-air-33J64K7 |
+| `running-shoes-on-grass.jpg` | licensed | Home: coaching, Services: lanes, Gallery | ELJ8DNE | https://elements.envato.com/running-is-always-a-great-exercise-ELJ8DNE |
+| `bat-ball-and-helmet.jpg` | licensed | Home: player support, Services: lanes, Get involved banner, Gallery | XHELEEJ | https://elements.envato.com/cricket-equipments-on-green-grass-XHELEEJ |
+| `knee-bandage.jpg` | licensed | Home: injury help, Services: lanes, About: third aim | PTUPYSF | https://elements.envato.com/sprain-PTUPYSF |
 | `para-long-jump.jpg` | licensed | Services: sport for everyone, About: fourth aim, Gallery | 89AVMT3 | https://elements.envato.com/front-view-of-sport-man-athlete-prosthesis-legs-ju-89AVMT3 |
-| `matches-on-the-maidan.jpg` | **sample** | Gallery header, Services: community | BVQT5V8 | https://elements.envato.com/cricket-players-enjoying-a-game-on-a-hazy-morning--BVQT5V8 |
+| `matches-on-the-maidan.jpg` | **sample** | Gallery header | BVQT5V8 | https://elements.envato.com/cricket-players-enjoying-a-game-on-a-hazy-morning--BVQT5V8 |
 | `run-out.jpg` | licensed | Home gallery strip, Gallery | L8GQ4BU | https://elements.envato.com/cricketers-L8GQ4BU |
 | `two-runners-at-sunrise.jpg` | licensed | Home gallery strip, About: who we are, Get involved, Gallery | 9GMTJCZ | https://elements.envato.com/two-people-enjoying-a-run-in-the-serene-outdoors-a-9GMTJCZ |
 | `helmet-on-the-field.jpg` | licensed | Home gallery strip, policy page banners, Gallery | MKF2CFR | https://elements.envato.com/a-cricket-helmet-rests-on-a-lush-green-field-MKF2CFR |
@@ -32,9 +33,17 @@ Our matches are played on open grounds: no indoor nets, turf boxes or stadium li
 | `on-the-start-line.jpg` | licensed | Register banner, Home: how to enter, About: first aim | WQHLPTX | https://elements.envato.com/athlete-at-starting-line-readies-for-sprint-focusi-WQHLPTX |
 | `tying-the-laces.jpg` | **sample** | Athletics: what to bring | YPTZVV2 | https://elements.envato.com/girl-hands-tying-running-shoelaces-YPTZVV2 |
 | `coach-and-cones.jpg` | licensed | Services banner, About: second aim | KN6249X | https://elements.envato.com/coach-monitoring-schoolgirls-during-running-compet-KN6249X |
-| `hands-together.jpg` | licensed | About banner | 3862HAS | https://elements.envato.com/fitness-teamwork-and-hand-stack-with-people-on-cou-3862HAS |
+| `hands-together.jpg` | licensed | About banner, Services: lanes | 3862HAS | https://elements.envato.com/fitness-teamwork-and-hand-stack-with-people-on-cou-3862HAS |
 | `on-the-stand.jpg` | **sample** | Events: when is the next one | PXTZ4PN | https://elements.envato.com/missed-the-game-catch-up-online-PXTZ4PN |
 | `message-from-the-ground.jpg` | **sample** | Contact banner | QQHCAL3 | https://elements.envato.com/young-man-in-a-vibrant-orange-shirt-confidently-st-QQHCAL3 |
+| `runner-with-the-flag.jpg` | **sample** | Services: competitions | YH73JAS | https://elements.envato.com/celebration-portrait-and-man-with-flag-of-india-or-YH73JAS |
+| `ready-on-the-track.jpg` | **sample** | Services: coaching (chosen by the owner) | 9395Q6J | https://elements.envato.com/caucasian-young-man-athlete-running-exercise-on-a--9395Q6J |
+| `young-keeper.jpg` | **sample** | Services: player support | Z5D8GUR | https://elements.envato.com/cricket-is-his-game-Z5D8GUR |
+| `runner-holding-his-knee.jpg` | **sample** | Services: injury help | 22LFVB3 | https://elements.envato.com/young-runner-with-leg-injury-sitting-on-floor-of-r-22LFVB3 |
+| `girl-on-the-trail.jpg` | **sample** | Services: sport for everyone | R9F5YAU | https://elements.envato.com/kid-practicing-trail-running-in-the-forest-R9F5YAU |
+| `cricket-in-the-lane.jpg` | **sample** | Services: sport for everyone | MPPPJNH | https://elements.envato.com/two-boys-holding-skateboards-and-walking-down-a-na-MPPPJNH |
+| `hands-up-in-class.jpg` | **sample** | Services: education | BK2AWK6 | https://elements.envato.com/a-group-of-young-girls-and-boys-in-a-classroom-cla-BK2AWK6 |
+| `two-brothers.jpg` | **sample** | Services: sixth lane | B5PHJG3 | https://elements.envato.com/two-indian-brothers-going-to-school-in-goa-outdoor-B5PHJG3 |
 
 Films, each with the same Envato address as its still:
 - `images/videos/batter-and-bowler.mp4` (1600x900) and `batter-and-bowler-tall.mp4` (540x720, for phones held upright): Home banner and Gallery, licensed, seconds 1.3 to 10.8 of the original. The still is its first frame.

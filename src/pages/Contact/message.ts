@@ -16,5 +16,5 @@ export const messageRows = (topic: Topic, { name, mobile, extra }: ContactValues
 
 export function contactMessage(topic: Topic, values: ContactValues): string {
   const rows = messageRows(topic, values).filter(([, value]) => value.trim());
-  return ['Namaste,', topic.opening, rows.map(([label, value]) => `${label}: ${value.trim()}`).join('\n'), values.message.trim()].filter(Boolean).join('\n\n');
+  return ['Hello,', topic.opening, rows.map(([label, value]) => `${label}: ${value.trim()}`).join('\n'), values.message.trim()].filter(Boolean).join('\n\n');
 }

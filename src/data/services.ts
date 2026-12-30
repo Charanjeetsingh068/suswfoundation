@@ -9,6 +9,11 @@ export interface Service {
   intro: string;
   includes: string[];
   whoFor: string;
+  /** The same service in the words of someone who needs it. */
+  need: string;
+  /** The button, and the subject the contact form opens with. */
+  ask: string;
+  topic: string;
   onHome?: boolean;
   photo: Photo;
 }
@@ -17,6 +22,9 @@ export interface Service {
 export const services: Service[] = [
   {
     slug: 'competitions',
+    need: 'I want to compete',
+    ask: 'Ask about an event',
+    topic: 'athletics',
     photo: photos.longJump,
     title: 'Sports competitions',
     short: 'Athletics meets and cricket tournaments for local players.',
@@ -27,6 +35,9 @@ export const services: Service[] = [
   },
   {
     slug: 'coaching',
+    need: 'I want to train',
+    ask: 'Ask about coaching',
+    topic: 'other',
     photo: photos.shoes,
     title: 'Coaching and camps',
     short: 'Camps, workshops, academies and grounds for regular training.',
@@ -37,6 +48,9 @@ export const services: Service[] = [
   },
   {
     slug: 'player-support',
+    need: 'Kit and travel cost too much',
+    ask: 'Ask for support',
+    topic: 'support',
     photo: photos.kit,
     title: 'Support for talented players',
     short: 'Scholarships, kit, coaching and travel when money is the problem.',
@@ -47,6 +61,9 @@ export const services: Service[] = [
   },
   {
     slug: 'injury-care',
+    need: 'I am injured',
+    ask: 'Ask for injury help',
+    topic: 'support',
     photo: photos.knee,
     title: 'Injury and medical help',
     short: 'Medical help, insurance guidance and the way back to sport.',
@@ -57,6 +74,9 @@ export const services: Service[] = [
   },
   {
     slug: 'inclusion',
+    need: 'I was told sport is not for me',
+    ask: 'Ask how to join',
+    topic: 'support',
     photo: photos.paraJump,
     title: 'Sport for everyone',
     short: 'Women, rural youth and differently-abled people in sport.',
@@ -65,15 +85,20 @@ export const services: Service[] = [
     whoFor: 'Anyone who has been told that sport is not for them.',
   },
   {
-    slug: 'community',
-    photo: photos.maidan,
-    title: 'Community welfare',
-    short: 'Education, health, women and child welfare, rural development.',
-    intro: 'The trust deed also covers welfare work outside sport. It guides what the foundation takes up as it grows.',
-    includes: ['Education and health', 'Women and child welfare', 'Rural development and the environment', 'Relief after disasters'],
-    whoFor: 'Families and communities, first of all in rural areas.',
+    slug: 'education',
+    need: 'I need help with school or skills',
+    ask: 'Ask about education',
+    topic: 'education',
+    photo: photos.pupils,
+    title: 'Education and welfare',
+    short: 'Schooling, skills and scholarships, and welfare in villages.',
+    intro: 'A young player needs school as much as a ground. Our trust deed names education and skill training, with welfare work beside them. We take these up step by step as the trust grows.',
+    includes: ['Support for schools', 'Vocational and skill training', 'Digital literacy', 'Scholarships', 'Health, and women and child welfare', 'Rural development and the environment', 'Relief after disasters'],
+    whoFor: 'School children, young people and families, first of all in rural areas.',
   },
 ];
+
+export const serviceBySlug = (slug: string) => services.find((service) => service.slug === slug)!;
 
 /** From first message to help. */
 export const askSteps = [

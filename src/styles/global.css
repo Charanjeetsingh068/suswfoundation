@@ -510,12 +510,11 @@ h1 .word:nth-child(n + 4) > span {
   flex: 1;
   margin-right: 0;
   overflow: clip;
-  background: linear-gradient(var(--lime) 0 0) 0 100% / 100% 2px no-repeat;
 }
 .top-bar__sprint {
   display: flex;
   justify-content: end;
-  padding: 0.3rem 1rem 2px 0;
+  padding: 0.3rem 1rem 0 0; /* he runs on the edge of the bar; a line here looked like a gap above the header */
   animation: sprint 2.4s cubic-bezier(0.3, 0.1, 0.3, 1) 0.4s backwards;
 }
 .top-bar__sprint .runner {
@@ -641,7 +640,7 @@ h1 .word:nth-child(n + 4) > span {
   .read-lane {
     display: block;
     position: absolute;
-    inset: auto 0 -3px;
+    inset: auto 0 -2px; /* never below the header's own line: Chrome paints anything lower as a white hairline over the banner */
     overflow-x: clip;
     pointer-events: none;
   }
@@ -1078,11 +1077,14 @@ html:has(.drawer[open]) {
   width: 1.75rem;
   fill: currentcolor;
 }
-/* On a phone only WhatsApp floats, a little smaller, and not over the banner's own buttons. */
+/* On a phone the round buttons are a little smaller, and not over the banner's own buttons. */
 @media (max-width: 767px), (max-width: 1023px) and (max-height: 500px) {
-  .floating__top,
   .floating--start {
     display: none;
+  }
+  .floating__top {
+    width: 2.75rem;
+    height: 2.75rem;
   }
   .floating__whatsapp {
     width: 3rem;
@@ -1106,6 +1108,12 @@ html:has(.drawer[open]) {
   }
   .floating--bar.floating--start {
     display: none;
+  }
+  /* Back to top stands above the bar, at the edge of the page (owner). */
+  .floating--bar .floating__top {
+    position: absolute;
+    right: max(0.75rem, env(safe-area-inset-right));
+    bottom: calc(100% + 0.75rem);
   }
   .floating--bar > a {
     display: flex;
@@ -2777,24 +2785,28 @@ html:has(.drawer[open]) {
     display: none;
   }
 }
-/* On a phone only the title, across the whole width, and one button (owner, 2026-12-30). "Who we are" follows at once and says the rest. */
+/* On a phone the title across the whole width, one sentence and one button (owner, 2026-12-30). The words stand low, so the player stays clear above them. */
 @media (max-width: 639px) {
   .hero {
     --film: clamp(18rem, 62svh, 34rem);
   }
   .hero__film::after {
-    background: linear-gradient(to top, var(--navy-deep) 6%, rgb(7 31 92 / 0.82) 28%, rgb(7 31 92 / 0.4) 42%, transparent 62%);
+    background: linear-gradient(to top, var(--navy-deep) 8%, rgb(7 31 92 / 0.8) 27%, rgb(7 31 92 / 0.25) 38%, transparent 48%);
   }
   .hero__text {
-    padding-top: calc(var(--film) * 0.77);
+    padding-top: calc(var(--film) * 0.74);
   }
   .hero h1 {
     max-width: none;
-    margin-bottom: 1.25rem;
     font-size: clamp(1.625rem, 8.5vw, 2.25rem);
     text-wrap: wrap;
   }
-  .hero :is(.hero__lead, .type, .button--line-light) {
+  .hero__lead {
+    max-width: 38ch;
+    margin-block: 0.75rem 1.125rem;
+    line-height: 1.5;
+  }
+  .hero :is(.type, .button--line-light) {
     display: none;
   }
 }
@@ -3492,7 +3504,7 @@ html:has(.drawer[open]) {
 /* Cut this low, the picture is held by the runners' feet. */
 @media (max-width: 1023px) and (max-height: 500px) {
   .sports__photo:first-child img {
-    object-position: 50% 88%;
+    object-position: 50% 60%;
   }
 }
 .sports__words {
@@ -4326,6 +4338,9 @@ html:has(.drawer[open]) {
   grid-template-columns: 1fr 1fr;
   gap: 0.5rem;
 }
+.topics label:last-child:nth-child(even) {
+  grid-column: 1 / -1; /* seven subjects: the last takes the whole row */
+}
 .topics legend {
   margin-bottom: 0.75rem;
   font-weight: var(--w-strong);
@@ -4452,12 +4467,23 @@ html:has(.drawer[open]) {
   }
   .topics {
     grid-column: 1 / -1;
-    grid-template-columns: repeat(6, 1fr);
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .topics label:last-child:nth-child(even) {
+    grid-column: span 2;
   }
   .letter {
     align-self: start;
     position: sticky;
     top: 6.5rem;
+  }
+}
+@media (min-width: 1440px) {
+  .topics {
+    grid-template-columns: repeat(7, 1fr);
+  }
+  .topics label:last-child:nth-child(even) {
+    grid-column: auto;
   }
 }
 .policy-nav a {
@@ -4633,6 +4659,8 @@ html:has(.lightbox[open]) {
 .page-head {
   --shot: clamp(11rem, 33svh, 19rem); /* lower than the banner of Home (owner) */
   --focus: var(--white);
+  /* A bright sky must not run into the white header above it. */
+  --brow: linear-gradient(to bottom, rgb(7 31 92 / 0.5), transparent 26%);
   background: var(--navy-deep);
   color: var(--white);
 }
@@ -4655,7 +4683,7 @@ html:has(.lightbox[open]) {
   content: '';
   position: absolute;
   inset: 0 0 -2px;
-  background: linear-gradient(to top, var(--navy-deep) 6%, rgb(7 31 92 / 0.84) 30%, rgb(7 31 92 / 0.4) 46%, transparent 66%);
+  background: var(--brow), linear-gradient(to top, var(--navy-deep) 6%, rgb(7 31 92 / 0.84) 30%, rgb(7 31 92 / 0.4) 46%, transparent 66%);
 }
 .page-head__text {
   padding-block: 1rem 1.75rem;
@@ -4693,7 +4721,7 @@ html:has(.lightbox[open]) {
   }
   .page-head__photo::after {
     inset: 0 0 0 -2px;
-    background: linear-gradient(to right, var(--navy-deep), rgb(7 31 92 / 0.5) 18%, transparent 42%);
+    background: var(--brow), linear-gradient(to right, var(--navy-deep), rgb(7 31 92 / 0.5) 18%, transparent 42%);
   }
   .page-head__text,
   .page-head--photo .page-head__text {
@@ -4834,85 +4862,531 @@ html:has(.lightbox[open]) {
   }
 }
 
-/* Links to the parts of the page, right under the banner. */
-.jump {
-  background: var(--paper);
+/* Services: all of them by name before anything else, two by two and three by three, on thin lines. */
+.overview {
+  border-bottom: 1px solid var(--line);
 }
-.jump ul {
+.overview li {
+  border-top: 1px solid var(--line);
+}
+.overview a {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0 1.25rem;
-  padding-block: 0.5rem;
-}
-.jump a {
-  display: flex;
-  align-items: center;
+  grid-template-columns: 1fr 1.25rem;
+  gap: 0.125rem 0.5rem;
+  align-items: start;
   height: 100%;
-  min-height: 2.75rem;
-  color: var(--navy);
-  font-size: 0.875rem;
-  font-weight: var(--w-mid);
-  line-height: 1.3;
+  padding-block: 0.875rem;
+  color: var(--ink);
   text-decoration: none;
 }
-.jump a:hover {
-  color: var(--kesari);
+.overview__name {
+  color: var(--navy);
+  font-weight: var(--w-strong);
+  line-height: 1.3;
 }
-@media (min-width: 768px) {
-  .jump ul {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
+.overview__short {
+  grid-column: 1;
+  color: var(--muted);
+  font-size: var(--size-small);
+  line-height: 1.4;
+}
+.overview svg {
+  grid-area: 1 / 2;
+  width: 1.25rem;
+  color: var(--kesari);
+  transition: transform 0.2s;
+}
+.overview a:hover .overview__name {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.overview a:hover svg {
+  transform: translateY(4px);
+}
+@media (min-width: 640px) {
+  .overview {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 clamp(1.5rem, 3.5vw, 4rem);
   }
-  .jump a {
-    min-height: 3.5rem;
+  .overview a {
+    grid-template-columns: 1fr 1.5rem;
+    align-content: start;
+    padding-block: clamp(1.25rem, 1.9vw, 2.25rem);
+  }
+  .overview__name {
+    font-size: clamp(1.1875rem, 1rem + 0.5vw, 1.5rem);
+  }
+  .overview__short {
     font-size: 1rem;
   }
 }
+@media (min-width: 1024px) {
+  .overview {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
 
-/* One service: the photograph changes sides from one to the next. */
-.service-list {
-  display: grid;
-  gap: 2.5rem;
-}
-.service {
-  display: grid;
-  gap: 1rem clamp(2rem, 5vw, 6rem);
-  align-items: center;
-  scroll-margin-top: 1rem;
-}
-.service__photo {
-  height: clamp(11.5rem, 50vw, 20rem);
-  overflow: clip;
-}
-.service h2 {
+/* Services, near the end: six lanes side by side. The lane you point at opens; its picture is always as wide as the open lane, so nothing is stretched. */
+.lanes h2 {
   color: var(--navy);
 }
-.service__text > p {
-  margin-top: 0.5rem;
+.lanes__list li {
+  border-top: 1px solid var(--line);
 }
-.service .checks {
-  margin-top: 0.875rem;
+.lanes__list li:last-child {
+  border-bottom: 1px solid var(--line);
 }
-.service__who b {
+.lanes__list a {
+  display: grid;
+  grid-template-columns: 4.5rem 1fr 1.25rem;
+  gap: 0 0.875rem;
+  align-items: center;
+  padding-block: 0.625rem;
+  color: var(--ink);
+  text-decoration: none;
+}
+.lanes__photo {
+  height: 4rem;
+  overflow: clip;
+}
+.lanes__photo .picture__sample {
+  display: none;
+}
+.lanes__words b {
+  display: block;
+  color: var(--navy);
+  font-weight: var(--w-strong);
+  line-height: 1.3;
+}
+.lanes__words span {
+  color: var(--muted);
+  font-size: var(--size-small);
+}
+.lanes__list svg {
+  width: 1.25rem;
+  color: var(--kesari);
+}
+@media (min-width: 640px) {
+  .lanes__list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem 1rem;
+  }
+  .lanes__list li,
+  .lanes__list li:last-child {
+    border: 0;
+  }
+  .lanes__list a {
+    grid-template-columns: 1fr 1.25rem;
+    align-items: start;
+    padding: 0;
+  }
+  .lanes__photo {
+    grid-column: 1 / -1;
+    height: clamp(12rem, 30vw, 17rem);
+    margin-bottom: 0.875rem;
+  }
+  .lanes__photo .picture__sample {
+    display: block;
+  }
+  .lanes__words b {
+    font-size: 1.0625rem;
+  }
+}
+@media (min-width: 1024px) {
+  .lanes__box {
+    container-type: inline-size;
+  }
+  .lanes__list {
+    --gap: 0.5rem;
+    --one: calc((100cqw - 5 * var(--gap)) / 7.4);
+    --wide: calc(var(--one) * 2.4);
+    display: flex;
+    gap: var(--gap);
+  }
+  .lanes__list li {
+    flex: none;
+    width: var(--one);
+    transition: width 0.55s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .lanes__list .is-open {
+    width: var(--wide);
+  }
+  .lanes__list a {
+    display: block;
+    height: 100%;
+  }
+  .lanes__photo {
+    position: relative;
+    height: clamp(16rem, min(27vw, 100svh - 27rem), 32rem);
+    margin-bottom: 1rem;
+  }
+  .lanes__photo > .picture {
+    position: absolute;
+    left: 50%;
+    width: var(--wide);
+    translate: -50%;
+    transition: translate 0.55s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  /* While closed, these two show their left part: the shoe, the bandage. */
+  .lanes__list li:is(:nth-child(2), :nth-child(4)):not(.is-open) .picture {
+    translate: -30%;
+  }
+  .lanes__photo .picture__sample {
+    left: calc(50% - var(--one) / 2);
+    padding-inline: 0.375rem;
+    font-size: 0.75rem;
+    transition: left 0.55s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .is-open .picture__sample {
+    left: 0;
+  }
+  /* The lane line fills up in kesari when the lane is open. */
+  .lanes__photo::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0;
+    height: 5px;
+    background: var(--kesari);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .is-open .lanes__photo::after {
+    transform: none;
+  }
+  /* The words keep the width of a closed lane, so they never jump. */
+  .lanes__words {
+    display: block;
+    width: calc(var(--one) - 0.25rem);
+  }
+  .lanes__words span {
+    display: block;
+    margin-top: 0.25rem;
+    line-height: 1.35;
+  }
+  .lanes__list svg {
+    display: none;
+  }
+}
+
+/* Each service has its own layout; the words are the same everywhere. */
+.serve h2 {
+  color: var(--navy);
+}
+.serve .heading {
+  margin-bottom: 0.625rem;
+}
+.serve__say {
+  margin-bottom: 1.125rem;
+}
+.serve__who b {
   color: var(--navy);
   font-weight: var(--w-strong);
 }
-.service .button {
-  margin-top: 1.25rem;
+.serve :is(.checks, .stages) + .serve__ask {
+  margin-top: 1rem;
+}
+.serve__in {
+  display: grid;
+  gap: 1.5rem clamp(2rem, 5vw, 6rem);
+}
+.serve__photo {
+  height: clamp(13rem, 60vw, 26rem);
+  overflow: clip;
+}
+@media (min-width: 640px) {
+  .serve :is(.serve__who, .plain-rows li) {
+    font-size: var(--size-lead);
+  }
+}
+@media (min-width: 1024px) {
+  .serve__in {
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+  }
+}
+
+@media (min-width: 1024px) {
+  .serve--stages .serve__photo {
+    height: clamp(26rem, 32vw, 38rem);
+  }
+}
+.serve .checks li {
+  border-top: 1px solid var(--line);
+}
+
+/* Competitions: the photograph runs to the edge of the screen. */
+@media (min-width: 1024px) {
+  .serve--edge {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-block: 0;
+  }
+  .serve--edge .serve__photo {
+    height: auto;
+    min-height: clamp(34rem, 38vw, 46rem);
+    order: -1;
+  }
+  .serve--edge .serve__words {
+    align-self: center;
+    padding: var(--section) max(var(--gutter), 100% - var(--wrap) / 2) var(--section) clamp(2rem, 5vw, 6rem);
+  }
+}
+@media (max-width: 1023px) {
+  .serve--edge {
+    padding-bottom: 0;
+  }
+  .serve--edge .serve__words {
+    padding: 0 var(--gutter) 1.5rem;
+  }
+}
+
+/* Coaching: what comes first, and what comes as the trust grows. */
+.stages {
+  display: grid;
+}
+.stages > li {
+  display: grid;
+  gap: 0.125rem 1.5rem;
+  padding-block: 0.875rem;
+  border-top: 1px solid var(--line);
+}
+.stages b {
+  color: var(--kesari);
+  font: var(--w-head) var(--size-h3) / 1.4 var(--font-head);
+}
+.plain-rows li {
+  padding-block: 0.1875rem;
+}
+@media (min-width: 640px) {
+  .stages > li {
+    grid-template-columns: 8rem 1fr;
+    padding-block: 1.25rem;
+  }
+}
+
+/* Player support: words, an upright photograph, and the four things a player may lack. */
+.needs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 1.25rem;
+}
+.needs li {
+  display: grid;
+  gap: 0.625rem;
+  align-content: start;
+  padding-block: 1rem;
+  border-top: 1px solid var(--line);
+  color: var(--navy);
+  font-weight: var(--w-strong);
+  line-height: 1.3;
+}
+.needs svg {
+  width: 2rem;
+  height: 2rem;
+  color: var(--kesari);
+  stroke-width: 1.5;
+}
+@media (min-width: 640px) {
+  .needs li {
+    padding-block: 1.25rem;
+    font-size: 1.125rem;
+  }
+  .needs svg {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+}
+@media (min-width: 640px) and (max-width: 1279px) {
+  .needs {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .serve--three .needs {
+    grid-column: 1 / -1;
+  }
+}
+@media (min-width: 1024px) {
+  .serve--three .serve__photo {
+    height: clamp(26rem, 34vw, 40rem);
+  }
+}
+@media (min-width: 1280px) {
+  .serve--three .serve__in {
+    grid-template-columns: 1.15fr 1.2fr 0.65fr;
+    gap: 0 clamp(2rem, 3.5vw, 4.5rem);
+  }
+  .needs {
+    grid-template-columns: 1fr;
+  }
+  .needs li {
+    grid-template-columns: 2.75rem 1fr;
+    gap: 1.25rem;
+    align-items: center;
+    padding-block: clamp(1.25rem, 1.7vw, 2rem);
+  }
+  .needs li:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+}
+
+/* Injury: three stops on the way back to the ground. */
+.way {
+  position: relative;
+  margin-top: 1.75rem;
+}
+.way__line {
+  position: absolute;
+  inset: 0.5rem auto 1rem 0.4375rem;
+  width: 2px;
+  background: var(--line);
+}
+.way__line i {
+  position: absolute;
+  inset: 0;
+  background: var(--kesari);
+  transform-origin: 0 0;
+}
+.way__line .runner {
+  display: none;
+}
+.way li {
+  position: relative;
+  padding: 0 0 1rem 2rem;
+  color: var(--navy);
+  font-weight: var(--w-strong);
+}
+.way li:last-child {
+  padding-bottom: 0;
+}
+.way li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.25rem;
+  width: 1rem;
+  height: 1rem;
+  border: 3px solid var(--kesari);
+  border-radius: 50%;
+  background: var(--white);
 }
 @media (min-width: 768px) {
-  .service-list {
-    gap: clamp(3rem, 5vw, 5.5rem);
+  .way {
+    margin-top: clamp(5.5rem, 7vw, 7rem);
   }
-  .service {
+  .way__line {
+    inset: 0.4375rem 0 auto;
+    width: auto;
+    height: 2px;
+  }
+  .way__line .runner {
+    position: absolute;
+    right: 0;
+    bottom: 2px;
+    display: block;
+    height: clamp(3.5rem, 5vw, 5rem);
+  }
+  .way__line .runner__body {
+    fill: var(--navy);
+  }
+  .way ol {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+  .way li,
+  .way li:last-child {
+    padding: 2rem 0 0;
+    font-size: var(--size-h3);
+    line-height: 1.35;
+  }
+  .way li::before {
+    top: 0;
+  }
+}
+@media (min-width: 1024px) {
+  .serve--way .serve__in {
+    grid-template-columns: 1.35fr 1fr;
+  }
+  .serve--way .serve__photo {
+    height: clamp(20rem, 29vw, 36rem);
+    order: -1;
+  }
+}
+
+/* The runner sits in the upper half of the picture: keep his head in it. */
+.serve--way .picture img {
+  object-position: 50% 0;
+  transform-origin: 50% 0;
+}
+
+/* Sport for everyone: three upright photographs of one size, each with its line under it. */
+.trio {
+  display: grid;
+  gap: 0.75rem;
+}
+.trio__photo {
+  height: 31vw;
+  overflow: clip;
+}
+/* On a phone the line stands beside its picture, so the three fit on one screen. */
+@media (max-width: 639px) {
+  .trio li {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    gap: 1rem;
+    align-items: center;
+  }
+}
+.trio p {
+  color: var(--navy);
+  font-weight: var(--w-mid);
+  line-height: 1.4;
+}
+@media (min-width: 640px) {
+  .trio {
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(0.75rem, 1.5vw, 1.5rem);
+    margin-top: 1.75rem;
+  }
+  .trio__photo {
+    height: clamp(16rem, 27vw, 34rem);
+  }
+  .trio p {
+    margin-top: 0.625rem;
+    font-size: var(--size-lead);
+  }
+}
+
+/* The words are the first of four columns, so no corner stays empty. */
+@media (min-width: 1024px) {
+  .serve--four .serve__in {
+    grid-template-columns: 1.15fr 3fr;
+    gap: clamp(1.5rem, 3vw, 4rem);
+  }
+  .serve--four .trio {
+    margin-top: 0;
+  }
+}
+
+/* Education and welfare: words and picture side by side, then the two lists. */
+.serve--lists .picture img {
+  object-position: 50% 0;
+}
+.serve--lists .stages {
+  margin-top: 1.5rem;
+}
+@media (min-width: 768px) {
+  .serve--lists .stages {
+    display: grid;
     grid-template-columns: 1fr 1fr;
+    gap: 0 clamp(2rem, 5vw, 6rem);
   }
-  .service__photo {
-    height: clamp(18rem, 32vw, 34rem);
-  }
-  .service:nth-child(even) .service__photo {
-    order: 1;
+}
+@media (min-width: 1024px) {
+  .serve--lists .serve__photo {
+    height: clamp(20rem, 27vw, 32rem);
   }
 }
 
@@ -5021,7 +5495,7 @@ html:has(.lightbox[open]) {
   color: var(--navy);
 }
 @media (min-width: 640px) {
-  :is(.panel__text, .service__text, .duo__text) > p:not(.panel__list),
+  :is(.panel__text, .duo__text) > p:not(.panel__list),
   .run-order p {
     font-size: var(--size-lead);
   }
@@ -5170,11 +5644,12 @@ html:has(.lightbox[open]) {
   .faq [open] summary::after {
     background-size: 100% 2px, 2px 0;
   }
-  :is(.panel__text, .service__text, .duo__text, .story__text, .run-order, .aims, .prose) p,
+  :is(.panel__text, .duo__text, .serve, .story__text, .run-order, .aims, .prose) p,
   .checks li {
     font-size: 0.9375rem;
   }
-  :is(.panel__text, .service__text, .story__text, .aims) > p:not([class]),
+  :is(.panel__text, .story__text, .aims) > p:not([class]),
+  .serve .heading__lead,
   .aims p {
     color: var(--muted);
   }
@@ -5187,9 +5662,6 @@ html:has(.lightbox[open]) {
     width: 1.125rem;
     height: 1.125rem;
     stroke-width: 2.25;
-  }
-  .service h2 {
-    font-size: 1.1875rem;
   }
   .aims li,
   .aims--large li {

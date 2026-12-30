@@ -67,6 +67,12 @@ export const effects: Record<string, Effect> = {
       gsap.fromTo(item.querySelectorAll('.runner'), { yPercent: 0 }, { yPercent: -7, duration: 0.16, repeat: 25, yoyo: true, ease: 'sine.out', delay: i * 0.05, scrollTrigger: { trigger, start: 'top 90%', end: 'bottom top', toggleActions: 'restart none restart none' } });
     });
   },
+  /** The way back after an injury: the line is walked with the scroll, and the runner is on their feet at its end. */
+  recover: (gsap, items, trigger) => {
+    const scroll = { trigger, start: 'top 85%', end: 'top 35%', scrub: 0.6 };
+    gsap.from(items[0].querySelector('i'), { [window.innerWidth < 768 ? 'scaleY' : 'scaleX']: 0, ease: 'none', scrollTrigger: scroll });
+    gsap.from(items[0].querySelector('.runner'), { x: () => -trigger.clientWidth * 0.9, ease: 'none', scrollTrigger: { ...scroll, invalidateOnRefresh: true } });
+  },
   /** Icons are drawn line by line; the words beside them stay still. */
   draw: (gsap, items, trigger) =>
     items.forEach((item, i) => {

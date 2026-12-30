@@ -92,7 +92,7 @@ export default function ContactForm() {
 
       <div className="letter">
         <div className="letter__sheet" role="group" aria-label="Your message">
-          <p>Namaste,</p>
+          <p>Hello,</p>
           <p>{topic.opening}</p>
           <dl>
             {messageRows(topic, values).map(([label, value]) => (
