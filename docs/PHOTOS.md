@@ -31,7 +31,6 @@ People should be Indian, or could be from here (owner, 2026-12-30). Nobody touch
 | `batter-and-keeper.jpg` | **sample** | Cricket: what to bring, Gallery | KP5SHPP | https://elements.envato.com/high-angle-view-of-cricket-match-at-field-KP5SHPP |
 | `ball-in-hand.jpg` | **sample** | Questions banner | S5GGJA4 | https://elements.envato.com/cricket-player-holding-a-leather-ball-S5GGJA4 |
 | `on-the-start-line.jpg` | licensed | Register banner, Home: how to enter, About: first aim | WQHLPTX | https://elements.envato.com/athlete-at-starting-line-readies-for-sprint-focusi-WQHLPTX |
-| `tying-the-laces.jpg` | **sample** | Athletics: what to bring | YPTZVV2 | https://elements.envato.com/girl-hands-tying-running-shoelaces-YPTZVV2 |
 | `coach-and-cones.jpg` | licensed | Services banner, About: second aim | KN6249X | https://elements.envato.com/coach-monitoring-schoolgirls-during-running-compet-KN6249X |
 | `hands-together.jpg` | licensed | About banner, Services: lanes | 3862HAS | https://elements.envato.com/fitness-teamwork-and-hand-stack-with-people-on-cou-3862HAS |
 | `on-the-stand.jpg` | **sample** | Events: when is the next one | PXTZ4PN | https://elements.envato.com/missed-the-game-catch-up-online-PXTZ4PN |
@@ -44,6 +43,13 @@ People should be Indian, or could be from here (owner, 2026-12-30). Nobody touch
 | `cricket-in-the-lane.jpg` | **sample** | Services: sport for everyone | MPPPJNH | https://elements.envato.com/two-boys-holding-skateboards-and-walking-down-a-na-MPPPJNH |
 | `hands-up-in-class.jpg` | **sample** | Services: education | BK2AWK6 | https://elements.envato.com/a-group-of-young-girls-and-boys-in-a-classroom-cla-BK2AWK6 |
 | `two-brothers.jpg` | **sample** | Services: sixth lane | B5PHJG3 | https://elements.envato.com/two-indian-brothers-going-to-school-in-goa-outdoor-B5PHJG3 |
+| `off-the-blocks.jpg` | **sample** | Athletics: 100 metres | YKK9UYH | https://elements.envato.com/the-race-is-on-full-length-shot-of-a-handsome-youn-YKK9UYH |
+| `legs-on-the-bend.jpg` | **sample** | Athletics: 200 metres | TYM3WVU | https://elements.envato.com/group-male-runners-run-on-track-TYM3WVU |
+| `over-the-pit.jpg` | **sample** | Athletics: long jump | JNTZFK9 | https://elements.envato.com/young-female-long-jumper-jumping-mid-air-at-sport--JNTZFK9 |
+| `girl-on-the-line.jpg` | **sample** | Athletics: age groups | 3VMGVSN | https://elements.envato.com/children-having-sport-exercise-training-class-outd-3VMGVSN |
+| `stopwatch-at-the-track.jpg` | **sample** | Athletics: how a meet runs | 3SNZMEJ | https://elements.envato.com/sport-coach-and-closeup-of-hand-with-stopwatch-for-3SNZMEJ |
+| `bag-ready-to-go.jpg` | **sample** | Athletics: what to bring | YV7W9F2 | https://elements.envato.com/white-rollerskates-and-water-bottle-inside-open-bl-YV7W9F2 |
+| `feet-in-the-blocks.jpg` | **sample** | Athletics: practise your start | PS6ZFB3 | https://elements.envato.com/mens-feet-on-starting-block-ready-PS6ZFB3 |
 
 Films, each with the same Envato address as its still:
 - `images/videos/batter-and-bowler.mp4` (1600x900) and `batter-and-bowler-tall.mp4` (540x720, for phones held upright): Home banner and Gallery, licensed, seconds 1.3 to 10.8 of the original. The still is its first frame.

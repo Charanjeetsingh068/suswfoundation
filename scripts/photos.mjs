@@ -25,11 +25,13 @@ const cuts = {
   'coach-and-cones': { low: true, at: [0.5, 0.45] },
   'cricket-in-the-lane': { tall: [0.52, 0.5] },
   'girl-on-the-trail': { tall: [0.68, 0.5] },
+  'girl-on-the-line': { at: [0.55, 0.55], tall: [0.56, 0.5] },
   'hands-together': { low: true, skip: 0.16 }, // white sun glare, which ran into the white header
   'helmet-on-the-field': { low: true, at: [0.5, 0.72] },
   'knee-bandage': { tall: [0.42, 0.5] },
   'long-jump': { tall: [0.52, 0.5] },
   'on-the-start-line': { low: true, at: [0.5, 0.55] },
+  'over-the-pit': { at: [0.4, 0.5], zoom: 0.84 },
   'ready-on-the-track': { at: [0.58, 0.6], zoom: 0.84 },
   'run-out': { low: true, at: [0.5, 0.46] },
   'runner-holding-his-knee': { at: [0.55, 0.33], zoom: 0.69 },

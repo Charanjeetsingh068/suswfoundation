@@ -6,23 +6,40 @@ import RecordPace from './RecordPace';
 
 afterEach(() => vi.useRealTimers());
 
-it('runs the record race in real time and stops the clock on the last runner', () => {
+it('shows how far behind you are when the record holder finishes', () => {
+  render(<RecordPace />);
+  expect(screen.getByRole('status')).toHaveTextContent(/36 m behind Usain Bolt/i);
+  const lanes = screen.getByRole('list', { name: /lanes/i });
+  expect(within(lanes).getByText('100 m')).toBeInTheDocument();
+  expect(within(lanes).getByText('91 m')).toBeInTheDocument();
+  expect(within(lanes).getByText('64 m')).toBeInTheDocument();
+  fireEvent.change(screen.getByRole('slider', { name: /your time/i }), { target: { value: '12' } });
+  expect(screen.getByRole('status')).toHaveTextContent(/20 m behind/i);
+});
+
+it('tells you what to do in three steps', () => {
+  render(<RecordPace />);
+  const steps = within(screen.getByRole('list', { name: 'How it works' })).getAllByRole('listitem');
+  expect(steps.map((li) => li.querySelector('.play-step')!.textContent)).toEqual(['1Choose the distance', '2Slide to your time', '3Watch the race']);
+});
+
+it('runs the race in real time and stops when the record holder finishes', () => {
   vi.useFakeTimers();
   render(<RecordPace />);
-  fireEvent.click(screen.getByRole('button', { name: 'Start the race' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Run the race' }));
   act(() => vi.advanceTimersByTime(5000));
   expect(Number.parseFloat(screen.getByTestId('pace-clock').textContent!)).toBeCloseTo(5, 0);
   act(() => vi.advanceTimersByTime(20000));
-  expect(screen.getByTestId('pace-clock')).toHaveTextContent('15.00');
-  expect(screen.getByRole('status')).toHaveTextContent(/5.42 s behind/i);
+  expect(screen.getByTestId('pace-clock')).toHaveTextContent('9.58');
+  expect(screen.getByRole('button', { name: 'Run the race' })).toBeInTheDocument();
 });
 
 it('changes the records with the distance', async () => {
   render(<RecordPace />);
-  const lanes = screen.getByRole('list', { name: /lanes/i });
-  expect(within(lanes).getByText('9.58 s')).toBeInTheDocument();
   await userEvent.click(screen.getByRole('button', { name: '200 m' }));
-  expect(within(lanes).getByText('19.19 s')).toBeInTheDocument();
+  expect(screen.getByTestId('pace-clock')).toHaveTextContent('19.19');
+  expect(screen.getByRole('status')).toHaveTextContent(/80 m behind/i);
+  expect(screen.getByRole('slider', { name: /your time/i })).toHaveValue('32');
 });
 
 it('says where each bowling length pitches', async () => {
