@@ -53,29 +53,34 @@ export interface NewsItem {
   /** YYYY-MM-DD, or null until confirmed. */
   date: string | null;
   excerpt: string;
-  /** The drawing beside the story on the news page. */
-  picture: 'sports' | 'emblem';
+  photo: Photo;
   body: string[];
 }
 
 export interface Photo {
   name: string;
   src: string;
-  /** The same picture 640px wide, for phones. */
+  /** The same picture 480px wide, for thumbnails. */
   small: string;
+  /** Every width there is, for the browser to choose from. */
+  srcSet: string;
+  /** An upright cut of the same picture, for boxes taller than they are wide. */
+  tall?: string;
   alt: string;
   width: number;
   height: number;
   album: 'Athletics' | 'Cricket' | 'Ground' | 'Care';
   caption: string;
-  /** Keep this side when the box is narrower than the picture. */
-  keep?: 'left' | 'right';
+  /** Keep this side when the box cuts the picture. */
+  keep?: 'left' | 'right' | 'top';
   /** Page of the stock picture, while this is only a sample. */
   sample?: string;
 }
 
 export interface Film {
   src: string;
+  /** The upright cut, for a phone held upright. */
+  tall?: string;
   poster: Photo;
   title: string;
 }

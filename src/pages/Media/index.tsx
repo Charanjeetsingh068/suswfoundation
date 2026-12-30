@@ -2,18 +2,19 @@ import CtaBand from '../../components/ui/CtaBand';
 import PageHead from '../../components/ui/PageHead';
 import SectionHeading from '../../components/ui/SectionHeading';
 import Seo from '../../components/ui/Seo';
+import { photos } from '../../data/photos';
 import Stories from './components/Stories';
 
 export default function Media() {
   return (
     <>
       <Seo />
-      <PageHead art="camera" title="News from the foundation" crumb="News">
+      <PageHead photo={photos.runOut} title="News from the foundation" crumb="News">
         <p>What we are organising, and why we set up the trust.</p>
       </PageHead>
       <section className="section section--white">
         <div className="wrap">
-          <SectionHeading title="News" />
+          <SectionHeading title="Latest" />
           <Stories />
         </div>
       </section>

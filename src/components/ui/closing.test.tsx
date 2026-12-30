@@ -1,6 +1,7 @@
 import { render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { expect, it } from 'vitest';
+import { allPaths } from '../../data/seo';
 import { renderApp } from '../../test/renderApp';
 import CtaBand from './CtaBand';
 
@@ -10,17 +11,17 @@ it('still reads the closing title as one line, with its button', () => {
   expect(screen.getByRole('link', { name: 'Register now' })).toHaveAttribute('href', '/register');
 });
 it('offers a direct way to ask beside the questions', () => {
-  renderApp('/services');
+  renderApp('/faq');
   const panel = within(screen.getByRole('complementary', { name: /ask us/i }));
   expect(panel.getByRole('link', { name: /call/i })).toHaveAttribute('href', expect.stringMatching(/^tel:/));
   expect(panel.getByRole('link', { name: /whatsapp/i })).toHaveAttribute('href', expect.stringMatching(/^https:\/\/wa\.me/));
 });
-it('shows the photograph of Shaheed Udham Singh in his turban on Home, with its source, his years and the way to his story', () => {
+it('shows the portrait of Shaheed Udham Singh in his turban on Home, says how it was made, his years and the way to his story', () => {
   renderApp('/');
-  expect(screen.getByRole('img', { name: /photograph of udham singh in a turban/i })).toBeInTheDocument();
-  expect(screen.getByText(/Punjab State Archives/)).toBeInTheDocument();
+  expect(screen.getByRole('img', { name: /portrait of udham singh with a full beard, in a white turban/i })).toBeInTheDocument();
+  expect(screen.getByText('Portrait made with AI')).toBeInTheDocument();
   ['1899', '1919', '1940', '1974'].forEach((year) => expect(screen.getByText(year)).toBeInTheDocument());
-  expect(screen.getByRole('link', { name: 'Read his story' })).toHaveAttribute('href', '/about');
+  expect(screen.getByRole('link', { name: 'Read his story' })).toHaveAttribute('href', '/about#his-name');
 });
 it('has contact links in the footer and no large motto', () => {
   renderApp('/');
@@ -28,11 +29,9 @@ it('has contact links in the footer and no large motto', () => {
   expect(footer.queryByText(/jai hind/i)).toBeNull();
   ['Call', 'WhatsApp', 'Email'].forEach((name) => expect(footer.getByRole('link', { name: new RegExp(name, 'i') })).toBeInTheDocument());
 });
-it('shows the photograph, with its source, at the top of the About page', () => {
-  const { container } = renderApp('/about');
-  const head = within(container.querySelector<HTMLElement>('.page-head')!);
-  expect(head.getByRole('img', { name: /photograph of udham singh in a turban/i })).toBeInTheDocument();
-  expect(head.getByText(/Punjab State Archives/)).toBeInTheDocument();
+it.each(allPaths.map(({ path }) => path).filter((path) => path !== '/').concat('/no-such-page'))('opens %s with a picture beside the words, as on Home', (path) => {
+  const { container } = renderApp(path);
+  expect(container.querySelector('.page-head .page-head__photo img')).toBeInTheDocument();
 });
 it('closes with one bar: owner, registration number and every policy', () => {
   const { container } = renderApp('/');

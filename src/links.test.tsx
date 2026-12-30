@@ -1,5 +1,6 @@
 import { screen, within } from '@testing-library/react';
 import { expect, it } from 'vitest';
+import { deed } from './data/deed';
 import { allPaths } from './data/seo';
 import { site } from './data/site';
 import { renderApp } from './test/renderApp';
@@ -10,6 +11,7 @@ it.each(paths)('every link on %s leads somewhere real', (path) => {
   const { container } = renderApp(path);
   container.querySelectorAll('a').forEach((link) => {
     const href = link.getAttribute('href') ?? '';
+    if (href === deed.file) return; // the one file we hand out
     if (href.startsWith('/')) expect(paths).toContain(href.split(/[?#]/)[0]);
     else expect(href, link.outerHTML).toMatch(/^(https:\/\/|tel:\+?\d|mailto:.+@|#main$)/);
   });
@@ -40,8 +42,10 @@ it('claims no yearly audit before the first one, and no tax benefit', () => {
     unmount();
   });
 });
-it('names the trust documents and says which are still to come', () => {
+it('offers the public copy of the deed and nothing that is still to come', () => {
   renderApp('/about');
-  const list = within(screen.getByRole('list', { name: 'Trust documents' }));
-  ['Trust deed', 'Registration certificate', '12A and 80G', 'Audit report'].forEach((name) => expect(list.getByRole('heading', { name })).toBeInTheDocument());
+  const link = screen.getByRole('link', { name: /read the trust deed/i });
+  // Never the original: it holds an Aadhaar number, ages and home addresses.
+  expect(link.getAttribute('href')).toMatch(/trust-deed-public/);
+  expect(screen.queryByText(/coming soon/i)).not.toBeInTheDocument();
 });

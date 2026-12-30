@@ -3,6 +3,9 @@ import { useEffect, useRef, useState } from 'react';
 import type { Film } from '../../types';
 import Picture from './Picture';
 
+/** A phone held upright, where only the middle of a wide film would be seen. */
+export const UPRIGHT = '(max-width: 639px) and (orientation: portrait)';
+
 /** Not for people who asked for less motion, and not on a slow or data-saving connection: they keep the still. */
 function mayStart() {
   const { connection } = navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } };
@@ -14,11 +17,13 @@ function mayStart() {
 }
 
 /** A still first. The film is downloaded after the page has loaded, or when it is asked for, and rests while out of view. */
-export default function GroundFilm({ film, auto, sizes }: { film: Film; auto?: boolean; sizes?: string }) {
+export default function GroundFilm({ film, auto, sizes, upright }: { film: Film; auto?: boolean; sizes?: string; /** Width of the upright cut on a phone, where the box stands upright. */ upright?: string }) {
   const video = useRef<HTMLVideoElement>(null);
   const [loaded, setLoaded] = useState(false);
   const [wanted, setWanted] = useState(false);
   const [seen, setSeen] = useState(false);
+
+  const src = loaded && film.tall && window.matchMedia(UPRIGHT).matches ? film.tall : film.src;
 
   useEffect(() => {
     if (!auto || !mayStart()) return;
@@ -47,8 +52,8 @@ export default function GroundFilm({ film, auto, sizes }: { film: Film; auto?: b
 
   return (
     <div className={`film${auto ? ' film--auto' : ''}`}>
-      <Picture photo={film.poster} sizes={sizes} first={auto} />
-      {loaded && <video ref={video} className={seen ? 'is-seen' : undefined} src={film.src} muted loop playsInline aria-hidden="true" tabIndex={-1} onPlaying={() => setSeen(true)} />}
+      <Picture photo={film.poster} sizes={sizes} tall={upright ? { when: UPRIGHT, sizes: upright } : undefined} first={auto} />
+      {loaded && <video ref={video} className={seen ? 'is-seen' : undefined} src={src} muted loop playsInline aria-hidden="true" tabIndex={-1} onPlaying={() => setSeen(true)} />}
       <button type="button" className="film__button" aria-label={`${wanted ? 'Pause' : 'Play'} film: ${film.title}`} onClick={() => { setLoaded(true); setWanted(!wanted); }}>
         {wanted ? <Pause aria-hidden="true" /> : <Play aria-hidden="true" />}
       </button>

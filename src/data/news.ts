@@ -1,4 +1,5 @@
 import type { NewsItem } from '../types';
+import { photos } from './photos';
 
 export const news: NewsItem[] = [
   {
@@ -7,7 +8,7 @@ export const news: NewsItem[] = [
     category: 'Events',
     date: null, // TODO: publishing date.
     excerpt: 'An athletics meet for young runners and jumpers, and a cricket tournament for local teams, at the Open Ground, Ambala.',
-    picture: 'sports',
+    photo: photos.cricketFromAbove,
     body: [
       'The foundation organises two kinds of event in Ambala: an athletics meet for young runners and jumpers, and a cricket tournament for local teams.',
       'The athletics meet has the 100 metres, the 200 metres and the long jump. Boys and girls can enter in the Under 12, 14, 16, 18 and 20 age groups. No club or school team is needed.',
@@ -21,7 +22,7 @@ export const news: NewsItem[] = [
     category: 'About the foundation',
     date: null, // TODO: publishing date.
     excerpt: 'Nine people founded a public charitable trust to help players who have the talent but not the means.',
-    picture: 'emblem',
+    photo: photos.runner,
     body: [
       'Shaheed Udham Singh Sports Welfare Foundation (All India) is a public charitable trust, set up in Ambala by nine founding members.',
       'Its deed names the work: competitions and coaching camps, scholarships and kit for talented players from weaker sections, and medical help for those who are injured.',

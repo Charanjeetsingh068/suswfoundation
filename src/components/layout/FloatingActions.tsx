@@ -9,7 +9,6 @@ export default function FloatingActions({ number = site.whatsapp }: { number?: s
   const { pathname } = useLocation();
   const scrolled = useScrolledPast(400);
   const link = whatsappLink(number, messageFor(pathname));
-  const aboveBar = pathname.startsWith('/events/');
 
   const toTop = () => {
     const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -18,13 +17,13 @@ export default function FloatingActions({ number = site.whatsapp }: { number?: s
   };
 
   return (
-    <div className={`floating${aboveBar ? ' floating--above-bar' : ' floating--bar'}${scrolled ? '' : ' floating--start'}`}>
+    <div className={`floating floating--bar${scrolled ? '' : ' floating--start'}`}>
       {scrolled && (
         <button className="floating__top" type="button" aria-label="Back to top" onClick={toTop}>
           <ArrowUp aria-hidden="true" />
         </button>
       )}
-      {!aboveBar && site.phone && (
+      {site.phone && (
         <a className="floating__call" href={`tel:${site.phone.replace(/[^+\d]/g, '')}`} aria-label="Call us"><Phone aria-hidden="true" /><span>Call</span></a>
       )}
       {link && (

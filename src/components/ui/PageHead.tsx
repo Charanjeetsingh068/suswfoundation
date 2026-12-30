@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
-import HeadArt, { type Art } from '../drawings/HeadArt';
-import type { Photo } from '../../types';
+import type { Film, Photo } from '../../types';
+import GroundFilm from '../media/GroundFilm';
 import Picture from '../media/Picture';
 import Breadcrumbs from './Breadcrumbs';
 import Words from './Words';
@@ -9,35 +9,29 @@ interface Props {
   title: string;
   crumb: string;
   trail?: { label: string; to: string }[];
-  /** A drawing or a photograph. */
-  art?: Art;
+  /** One of these fills the banner; a photograph or a film. */
   photo?: Photo;
-  /** Key facts in a strip under the header. */
+  film?: Film;
+  /** Key facts in a strip under the banner. */
   facts?: [string, string][];
   children?: ReactNode;
 }
 
-const onTrack: Art[] = ['runner', 'relay', 'camera'];
-
-/** Page header: words on navy, and one picture beside them. */
-export default function PageHead({ title, crumb, trail, art, photo, facts, children }: Props) {
+/** The banner of an inner page, in the manner of Home: the picture runs out into the navy ground the words stand on. */
+export default function PageHead({ title, crumb, trail, photo, film, facts, children }: Props) {
+  const look = photo || film ? ' page-head--photo' : '';
   return (
-    <header className="page-head">
+    <header className={`page-head${look}`}>
       <div className="page-head__main">
-        <div className="wrap">
+        {film && <div className="page-head__photo" data-zoom><GroundFilm film={film} auto sizes="(min-width: 1024px) 68vw, 140vw" /></div>}
+        {photo && <div className="page-head__photo" data-zoom><Picture photo={photo} first sizes="(min-width: 1024px) 68vw, (min-width: 640px) 100vw, 140vw" /></div>}
+        <div className="wrap page-head__in">
           <div className="page-head__text">
             <Breadcrumbs trail={trail} current={crumb} />
             <h1><Words>{title}</Words></h1>
             {children && <div className="page-head__lead">{children}</div>}
           </div>
         </div>
-        {photo && <div className="page-head__photo"><Picture photo={photo} first sizes="(min-width: 768px) 46vw, 100vw" /></div>}
-        {art && (
-          <div className={`page-head__art page-head__art--${art}`}>
-            <div className={`ground ground--${onTrack.includes(art) ? 'track' : 'crowd'}`} data-depth="16" aria-hidden="true" />
-            <HeadArt art={art} />
-          </div>
-        )}
       </div>
       {facts && (
         <ul className="head-facts" aria-label="At a glance">

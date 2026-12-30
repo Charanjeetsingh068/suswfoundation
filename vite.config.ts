@@ -7,9 +7,10 @@ import { defineConfig } from 'vitest/config';
 const pageFolders: Plugin = {
   name: 'page-folders',
   configurePreviewServer(server) {
+    const { base, build } = server.config;
     server.middlewares.use((req, _res, next) => {
       const [path, query] = (req.url ?? '/').split('?');
-      if (!path.endsWith('/') && existsSync(`dist${path}/index.html`)) req.url = `${path}/${query ? `?${query}` : ''}`;
+      if (!path.endsWith('/') && existsSync(`${build.outDir}/${path.slice(base.length)}/index.html`)) req.url = `${path}/${query ? `?${query}` : ''}`;
       next();
     });
   },
@@ -18,7 +19,7 @@ const pageFolders: Plugin = {
 export default defineConfig({
   plugins: [react(), pageFolders],
   // The build writes these while the dev server may be running.
-  server: { watch: { ignored: ['**/dist/**', '**/dist-ssr/**'] } },
+  server: { watch: { ignored: ['**/dist/**', '**/dist-ssr/**', '**/dist-susw/**'] } },
   ssr: { noExternal: ['react-helmet-async'] },
   test: {
     environment: 'jsdom',

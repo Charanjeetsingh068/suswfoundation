@@ -10,7 +10,8 @@ import rajeshKumar from '../assets/images/team/rajesh-kumar.webp';
 import satnamSingh from '../assets/images/team/satnam-singh.webp';
 import sukhvirSingh from '../assets/images/team/sukhvir-singh.webp';
 import sumitKumar from '../assets/images/team/sumit-kumar.webp';
-import udhamSingh from '../assets/images/history/udham-singh.webp';
+import udhamSingh from '../assets/images/history/udham-singh-portrait-960.webp';
+import udhamSinghSmall from '../assets/images/history/udham-singh-portrait-480.webp';
 import { site } from './site';
 
 /** The only place images are imported. */
@@ -24,8 +25,8 @@ export const images = {
   logoSmall: { src: logoSmall, width: 112, height: 112, alt: '' },
   /** The header logo, about 160px wide on large screens. */
   logoHeader: { src: logoHeader, width: 320, height: 298, alt: site.name },
-  /** Public domain, Punjab State Archives, from commons.wikimedia.org/wiki/File:Sardar_Udham_Singh.jpg. Cropped only. */
-  udhamSingh: { src: udhamSingh, width: 960, height: 1200, alt: 'Photograph of Udham Singh in a turban and suit' },
+  /** The bearded face of the logo (owner, 2026-12-30). Made with AI, as the label inside the owner's file says: never call it a photograph, and keep the credit. */
+  udhamSingh: { src: udhamSingh, srcSet: `${udhamSinghSmall} 480w, ${udhamSingh} 960w`, width: 960, height: 1200, alt: 'Portrait of Udham Singh with a full beard, in a white turban and brown coat', credit: 'Portrait made with AI' },
   /** Portraits, all 240 x 280. */
   team: { gurcharanKumar, gurpreetSingh, jasvinderSingh, parvinderPalSingh, rajKumar, rajeshKumar, satnamSingh, sukhvirSingh, sumitKumar },
 };

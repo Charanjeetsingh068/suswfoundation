@@ -1,6 +1,9 @@
 node_modules
 dist
 dist-ssr
+dist-susw
+dist-susw.zip
 .env*
 trust-deed.pdf
 *.local
+images/licensed

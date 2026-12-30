@@ -3,6 +3,7 @@ import PageHead from '../../components/ui/PageHead';
 import SectionHeading from '../../components/ui/SectionHeading';
 import Seo from '../../components/ui/Seo';
 import { addressLine, site } from '../../data/site';
+import { photos } from '../../data/photos';
 import ContactForm from './components/ContactForm';
 import OfficeMap from './components/OfficeMap';
 import Ways from './components/Ways';
@@ -11,7 +12,7 @@ export default function Contact() {
   return (
     <>
       <Seo />
-      <PageHead art="pin" title="Contact the foundation" crumb="Contact">
+      <PageHead photo={photos.message} title="Contact the foundation" crumb="Contact">
         <p>Enter an event, ask about a ground, or ask for help for a player. It all starts here.</p>
       </PageHead>
       <Ways />

@@ -35,7 +35,7 @@ export default function PhotoWall({ photos, few }: { photos: Photo[]; /** A hand
         {photos.map((item, i) => (
           <li key={item.name}>
             <button type="button" aria-label={`Open photo: ${item.alt}`} onClick={() => { setOpen(i); dialog.current?.showModal(); }}>
-              <Picture photo={item} plain sizes="(min-width: 1024px) 45vw, 100vw" />
+              <Picture photo={item} plain sizes={`(min-width: 768px) ${i % 6 ? 46 : 63}vw, 90vw`} />
               <span className="wall__name">{item.caption}</span>
             </button>
           </li>
@@ -59,7 +59,7 @@ export default function PhotoWall({ photos, few }: { photos: Photo[]; /** A hand
             if (Math.abs(by) > SWIPE) move(by < 0 ? 1 : -1);
           }}
         >
-          <img key={photo.name} className={`lightbox__photo lightbox__photo--${way}`} src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} loading="lazy" />
+          <img key={photo.name} className={`lightbox__photo lightbox__photo--${way}`} src={photo.src} srcSet={photo.srcSet} sizes="92vw" alt={photo.alt} width={photo.width} height={photo.height} loading="lazy" />
           <figcaption aria-live="polite">
             <b>{photo.caption}</b>
             <span>{photo.album}{photo.sample && ', sample photo'}</span>

@@ -1,8 +1,3 @@
-import { athleticsResults, cricketFixtures } from '../../data/results';
-
-/** An empty page is not worth a link; it comes back with the first result. */
-const hasResults = athleticsResults.length + cricketFixtures.length > 0;
-
 export const mainNav = [
   { label: 'About', to: '/about' },
   { label: 'Services', to: '/services' },
@@ -18,6 +13,6 @@ export const mainNav = [
 export const allPages = [
   { label: 'Home', to: '/' },
   ...mainNav.filter(({ to }) => to !== '/services'),
-  ...(hasResults ? [{ label: 'Results', to: '/results' }] : []),
+  { label: 'Questions', to: '/faq' },
   { label: 'Register', to: '/register' },
 ];

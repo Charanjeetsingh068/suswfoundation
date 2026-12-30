@@ -71,7 +71,7 @@ export default function ServiceStack() {
               <ul className="stack__list">{includes.map((item) => <li key={item}>{item}</li>)}</ul>
               <Link className="text-link" to={`/services#${slug}`} aria-label={`${title}: details and how to ask`}>Details and how to ask</Link>
             </div>
-            <div className="stack__photo"><Picture photo={photo} sizes="(min-width: 1024px) 34vw, (min-width: 640px) 50vw, 82vw" /></div>
+            <div className="stack__photo"><Picture photo={photo} sizes="90vw" tall={{ when: '(min-width: 640px)', sizes: '(min-width: 1024px) 34vw, 46vw' }} /></div>
           </li>
         ))}
       </ol>

@@ -25,5 +25,9 @@ it('describes every photo', () => {
     expect(photo.alt.length).toBeGreaterThan(10);
     expect(photo.src, photo.name).toBeTruthy();
     expect(photo.small, photo.name).toBeTruthy();
+    expect(photo.srcSet, photo.name).toContain('1200w');
+    expect(photo.height, photo.name).toBeGreaterThan(600);
+    // Bought or our own pictures also have a file for large screens; a sample is not sharp enough for one.
+    expect(photo.srcSet.includes('1920w'), photo.name).toBe(!photo.sample);
   });
 });

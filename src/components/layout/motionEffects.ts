@@ -12,6 +12,9 @@ export const effects: Record<string, Effect> = {
     line.from(title.querySelectorAll('.word > span'), { yPercent: 115, duration: 0.6, stagger: 0.07, ease: 'power3.out', clearProps: 'all' });
     if (rest.length) line.from(rest, { opacity: 0, x: -24, duration: 0.4, stagger: 0.08, clearProps: 'all' }, '-=0.3');
   },
+  /** A statement is read out: its words come up to full strength one after another with the scroll. */
+  light: (gsap, items, trigger) =>
+    gsap.from(items, { opacity: 0.28, stagger: 0.1, duration: 0.3, ease: 'none', scrollTrigger: { trigger, start: 'top 85%', end: 'bottom 55%', scrub: 0.4 } }),
   /** Rows come in from the left like runners leaving the blocks. */
   start: (gsap, items, trigger) =>
     gsap.from(items, { x: -48, opacity: 0, duration: 0.5, stagger: 0.09, ease: 'power3.out', clearProps: 'all', scrollTrigger: once(trigger) }),
@@ -27,9 +30,11 @@ export const effects: Record<string, Effect> = {
       const runner = item.querySelector('.runner');
       if (runner) gsap.from(runner, { x: () => -(0.12 + ((i * 3) % 5) * 0.05) * item.clientWidth * (item.clientWidth < 768 ? 0.5 : 1), ease: 'none', scrollTrigger: { trigger, start: 'top 90%', end: 'top 15%', scrub: 0.5 } });
     }),
-  /** A photograph settles into its frame with the scroll. */
-  settle: (gsap, items, trigger) =>
-    gsap.from(items[0].querySelector('img'), { scale: 1.22, ease: 'none', scrollTrigger: { trigger, start: 'top bottom', end: 'bottom 60%', scrub: 0.5 } }),
+  /** A photograph opens to its full frame, then settles into it with the scroll. */
+  settle: (gsap, items, trigger) => {
+    gsap.from(trigger, { clipPath: 'inset(16% 12% 16% 12%)', duration: 1, ease: 'power3.out', clearProps: 'clipPath', scrollTrigger: once(trigger) });
+    gsap.from(items[0].querySelector('img'), { scale: 1.22, ease: 'none', scrollTrigger: { trigger, start: 'top bottom', end: 'bottom 60%', scrub: 0.5 } });
+  },
   /** A wall of photographs: each one slides inside its own frame at its own speed. */
   glide: (gsap, items) =>
     items.forEach((item, i) => {

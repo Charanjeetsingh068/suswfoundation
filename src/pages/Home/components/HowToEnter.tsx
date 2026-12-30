@@ -13,7 +13,7 @@ const sports = [
     id: 'athletics',
     label: 'Athlete',
     hint: 'You enter for yourself.',
-    photo: photos.runner,
+    photo: photos.startLine,
     know: ['100 m, 200 m or long jump', 'Boys and girls, Under 12 to Under 20', 'No club is needed'],
   },
   {

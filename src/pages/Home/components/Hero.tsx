@@ -12,7 +12,7 @@ export default function Hero() {
   return (
     <section className="hero">
       <div className="hero__stage">
-        <div className="hero__film" data-zoom><GroundFilm film={groundFilm} auto sizes="100vw" /></div>
+        <div className="hero__film" data-zoom><GroundFilm film={groundFilm} auto sizes="(min-width: 1024px) 86vw, 125vw" upright="100vw" /></div>
         <div className="wrap hero__text">
           <h1><Words>Athletics and cricket in Ambala</Words></h1>
           <p className="hero__lead">A public charitable trust for young players. We organise athletics meets and cricket tournaments.</p>

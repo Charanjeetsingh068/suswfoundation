@@ -33,3 +33,4 @@ Event dates, number of teams, prize money, fees and "TBA" placeholders. The site
 
 ## Private: never publish or commit
 - `trust-deed.pdf` contains an Aadhaar number, ages, parents' names and home addresses. Never put it in `public/` or `src/`. Publish only names, roles and photos; the user approved this on 2026-12-23. Photos were matched to names by their row in the deed table.
+- The site offers `src/assets/documents/trust-deed-public.pdf` instead (owner, 2026-12-30): pictures of the pages with parents' names, home addresses, ages, occupations and the ID number covered, and no text layer. The file the owner gave has no signature, stamp or registration seal. Page 3 dates the lease deed 02-12-2026, later than the deed itself (26 February 2026): ask the owner.

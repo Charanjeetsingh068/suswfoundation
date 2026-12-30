@@ -56,12 +56,8 @@ it('shows the emblem alone as the home link, and makes it compact after scrollin
   expect(header).toHaveClass('site-header--compact');
   Object.defineProperty(window, 'scrollY', { value: 0, configurable: true });
 });
-it('offers a call beside WhatsApp in the phone bar, but not where an event has its own bar', () => {
-  const { container, unmount } = floating('919999999999');
+it('offers a call beside WhatsApp in the phone bar', () => {
+  const { container } = floating('919999999999');
   expect(screen.getByRole('link', { name: 'Call us' })).toHaveAttribute('href', 'tel:+917009090997');
   expect(container.querySelector('.floating')).toHaveClass('floating--bar');
-  unmount();
-  const event = render(<MemoryRouter initialEntries={['/events/athletics-meet']}><FloatingActions number="919999999999" /></MemoryRouter>);
-  expect(event.container.querySelector('.floating')).not.toHaveClass('floating--bar');
-  expect(screen.queryByRole('link', { name: 'Call us' })).toBeNull();
 });

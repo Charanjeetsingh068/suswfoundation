@@ -16,7 +16,7 @@ const sports = [
   },
   {
     id: 'cricket',
-    photo: photos.batter,
+    photo: photos.bowlerRunning,
     title: 'Bring your team',
     text: 'A tournament for local sides. The captain sends one form with the names of the players.',
     facts: ['Local teams', 'Open ground', 'One form'],
@@ -33,7 +33,7 @@ export default function Sports() {
       <div className="sports__stage" data-motion="settle">
         {sports.map(({ id, photo }) => (
           <div key={id} className={`sports__photo${id === picked ? ' is-shown' : ''}`} aria-hidden={id !== picked}>
-            <Picture photo={photo} sizes="(min-width: 1024px) 58vw, 100vw" />
+            <Picture photo={photo} sizes="(min-width: 1440px) 98vw, (min-width: 1024px) 142vw, 115vw" />
           </div>
         ))}
       </div>

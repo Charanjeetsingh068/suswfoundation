@@ -9,6 +9,7 @@
     "photos": "node scripts/photos.mjs",
     "typecheck": "tsc --noEmit",
     "build": "tsc --noEmit && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs",
+    "build:susw": "tsc --noEmit && vite build --base=/susw/ --outDir dist-susw && vite build --base=/susw/ --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs dist-susw",
     "lint": "eslint .",
     "test": "vitest run",
     "test:watch": "vitest",

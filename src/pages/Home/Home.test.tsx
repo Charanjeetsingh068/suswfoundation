@@ -19,7 +19,7 @@ it('opens with a banner that has no logo and has both sports right under it', ()
 it('stays short: three questions, and a way to the rest and to the gallery', () => {
   const { container } = renderApp('/');
   expect(container.querySelectorAll('.faq details')).toHaveLength(3);
-  expect(screen.getByRole('link', { name: 'All questions' })).toHaveAttribute('href', '/services#questions');
+  expect(screen.getByRole('link', { name: 'All questions' })).toHaveAttribute('href', '/faq');
   expect(screen.getByRole('link', { name: 'Open the gallery' })).toHaveAttribute('href', '/gallery');
 });
 
@@ -52,4 +52,8 @@ it('keeps every section straight: no slanted cuts or stripes', () => {
 it('leaves the team to the About page', () => {
   renderApp('/');
   team.forEach(({ name }) => expect(screen.queryByText(name)).toBeNull());
+});
+it('shows no watermarked sample', () => {
+  renderApp('/');
+  expect(screen.queryByText('Sample photo')).toBeNull();
 });

@@ -22,11 +22,11 @@ it('shows one photograph at a time and changes it with the sport', async () => {
   await userEvent.click(screen.getByRole('button', { name: 'Bring your team' }));
   expect(screen.getByRole('button', { name: 'Bring your team' })).toHaveAttribute('aria-pressed', 'true');
   expect(screen.getByRole('button', { name: 'Two sprints and a jump' })).toHaveAttribute('aria-pressed', 'false');
-  expect(screen.getByRole('img')).toHaveAccessibleName(/batter in whites/i);
+  expect(screen.getByRole('img')).toHaveAccessibleName(/bowler in whites/i);
 });
 
 it('follows the keyboard: a link in the other sport brings up its photograph', async () => {
   show();
   screen.getByRole('link', { name: 'All about cricket' }).focus();
-  expect(await screen.findByRole('img', { name: /batter in whites/i })).toBeInTheDocument();
+  expect(await screen.findByRole('img', { name: /bowler in whites/i })).toBeInTheDocument();
 });

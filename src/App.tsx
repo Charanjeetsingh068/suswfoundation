@@ -5,7 +5,7 @@ import PageMotion from './components/layout/PageMotion';
 import { policies } from './data/policies';
 
 export type Pages = Record<
-  | 'Home' | 'About' | 'Athletics' | 'Cricket' | 'Events' | 'EventDetail' | 'Register' | 'Results'
+  | 'Home' | 'About' | 'Athletics' | 'Cricket' | 'Events' | 'Register' | 'Faq'
   | 'Services' | 'GetInvolved' | 'Gallery' | 'Media' | 'NewsDetail' | 'Contact' | 'PolicyPage' | 'NotFound',
   ComponentType
 >;
@@ -47,9 +47,8 @@ export default function App({ pages: P }: { pages: Pages }) {
           <Route path="/athletics" element={<P.Athletics />} />
           <Route path="/cricket" element={<P.Cricket />} />
           <Route path="/events" element={<P.Events />} />
-          <Route path="/events/:slug" element={<P.EventDetail />} />
           <Route path="/register" element={<P.Register />} />
-          <Route path="/results" element={<P.Results />} />
+          <Route path="/faq" element={<P.Faq />} />
           <Route path="/get-involved" element={<P.GetInvolved />} />
           <Route path="/gallery" element={<P.Gallery />} />
           <Route path="/media" element={<P.Media />} />

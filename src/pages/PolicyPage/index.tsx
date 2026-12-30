@@ -1,5 +1,6 @@
 import { NavLink, useLocation } from 'react-router-dom';
 import PageHead from '../../components/ui/PageHead';
+import { photos } from '../../data/photos';
 import Seo from '../../components/ui/Seo';
 import { policies, policyBySlug } from '../../data/policies';
 import NotFound from '../NotFound';
@@ -10,7 +11,7 @@ export default function PolicyPage() {
   return (
     <>
       <Seo title={policy.title} description={policy.description} noindex />
-      <PageHead art="cricket" title={policy.title} crumb={policy.title}><p>Draft, being reviewed by the foundation.</p></PageHead>
+      <PageHead photo={photos.helmet} title={policy.title} crumb={policy.title}><p>Draft, being reviewed by the foundation.</p></PageHead>
       <section className="section section--white">
         <div className="wrap split split--policy">
           <nav className="policy-nav" aria-label="All policies">

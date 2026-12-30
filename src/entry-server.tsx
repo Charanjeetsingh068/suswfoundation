@@ -11,11 +11,12 @@ export { site } from './data/site';
 export { buildRobots, buildSitemap } from './utils/sitemap';
 
 export function render(path: string) {
+  const base = import.meta.env.BASE_URL;
   const context: { helmet?: HelmetServerState } = {};
   const html = renderToString(
     <StrictMode>
       <HelmetProvider context={context}>
-        <StaticRouter location={path}>
+        <StaticRouter basename={base} location={base.replace(/\/$/, '') + path}>
           <App pages={eagerPages} />
         </StaticRouter>
       </HelmetProvider>

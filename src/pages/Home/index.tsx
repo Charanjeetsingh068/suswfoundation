@@ -47,7 +47,7 @@ export default function Home() {
         <div className="wrap split">
           <div>
             <SectionHeading title="Common questions" />
-            <p><Link className="text-link" to="/services#questions">All questions</Link></p>
+            <p><Link className="text-link" to="/faq">All questions</Link></p>
           </div>
           <Faq items={generalQuestions.filter(({ onHome }) => onHome)} />
         </div>
