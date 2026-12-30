@@ -9,7 +9,7 @@ const few = [photos.runOut, photos.sunrise, photos.ball, photos.waiting, photos.
 export default function GalleryPreview() {
   return (
     <section className="section section--white">
-      <div className="wrap">
+      <div className="wrap gallery-preview">
         <div className="heading-row">
           <SectionHeading title="On the open ground" />
           <Button to="/gallery">Open the gallery</Button>

@@ -47,14 +47,14 @@ Never weaken or skip a test to make it pass. jsdom has no layout, so responsive 
 - No gold in the UI. Gold appears only inside the logo image. Green and saffron appear together only in TricolorDivider, at most twice per page.
 - About 80% white and pale blue, 15% navy, 5% kesari. At most one filled kesari CTA on screen: the header CTA is outlined while the hero CTA is visible.
 - Kesari buttons use white text (5.2:1). Kesari on navy is 2.3:1, so give the button a white outline there and never use kesari text on navy. LIVE is white text on solid red.
-- One font, self-hosted: Archivo (owner asked for a more professional look, 2026-12-29). Weight 800 for headings and numbers, 400 to 700 for the rest. Headings in normal letters; capitals only for the motto.
+- One font, self-hosted: Archivo (owner asked for a more professional look, 2026-12-29). Weights come from `--w-head`, `--w-strong` and `--w-mid`: 800, 700, 600, and one step lighter on a phone (owner, 2026-12-30). Phone sizes: 22px section title, 17px title inside it, 15px text, 14px small print. Headings in normal letters; capitals only for the motto.
 - One idea per section, generous white space, one icon style (lucide outline), one card style, one radius, at most one soft shadow.
 - Solid panels and drawings stay, now with photographs and one film of open grounds (owner, 2026-12-29). For now they are watermarked samples, marked "Sample photo"; replace all before going live (`docs/PHOTOS.md`). No nets, turf boxes or indoor scenes.
 - Creativity comes from drawings, solid colour panels, large type, photos and motion, not from extra colours.
 - Logo source: `sussw-logo.png` (400x372, no SVG yet). Serve compressed WebP.
 
 ## UX and accessibility
-- WCAG AA contrast, visible focus rings, touch targets at least 44px, body text at least 16px on mobile.
+- WCAG AA contrast, visible focus rings, touch targets at least 44px, body text 15px on a phone and 16px from 640px (owner, 2026-12-30); form fields stay 16px, so iPhones do not zoom in.
 - Menus, drawer and lightbox work by keyboard, trap focus and close on Esc.
 - Wide tables scroll inside their own box; the page never scrolls sideways.
 - Forms show errors inline at the field, and going back never loses data.

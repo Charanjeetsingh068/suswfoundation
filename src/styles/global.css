@@ -31,6 +31,10 @@
   --font-head: 'Archivo', 'Archivo Fallback', system-ui, sans-serif;
   --font-body: 'Archivo', 'Archivo Fallback', system-ui, sans-serif;
 
+  --w-head: 800; /* titles and numbers */
+  --w-strong: 700; /* links, buttons, names */
+  --w-mid: 600; /* rows of facts */
+
   --size-display: clamp(2.125rem, 1.2rem + 3.7vw, 5rem);
   --size-h1: clamp(2rem, 1.35rem + 2.8vw, 3.5rem);
   --size-page: clamp(2.125rem, 1rem + 3.7vw, 4.5rem);
@@ -63,6 +67,22 @@
 @media (min-width: 1024px) {
   :root {
     --section: 5rem;
+  }
+}
+
+/* On a phone everything is a step smaller and a step lighter: small bold letters run together (owner, 2026-12-30). */
+@media (max-width: 639px) {
+  :root {
+    --w-head: 700;
+    --w-strong: 600;
+    --w-mid: 500;
+    --size-display: 1.75rem;
+    --size-h1: 1.75rem;
+    --size-page: 1.75rem;
+    --size-h2: 1.375rem;
+    --size-h3: 1.0625rem;
+    --size-lead: 0.9375rem;
+    --size-small: 0.875rem;
   }
 }
 
@@ -137,6 +157,11 @@ body {
   font: 400 1rem/1.6 var(--font-body);
   overflow-x: clip;
 }
+@media (max-width: 639px) {
+  body {
+    font-size: 0.9375rem;
+  }
+}
 img,
 svg {
   display: block;
@@ -157,6 +182,10 @@ textarea {
 }
 a {
   color: inherit;
+}
+b,
+strong {
+  font-weight: var(--w-strong);
 }
 address {
   font-style: normal;
@@ -185,7 +214,7 @@ h2:focus {
 h1,
 h2 {
   font-family: var(--font-head);
-  font-weight: 800;
+  font-weight: var(--w-head);
   letter-spacing: -0.02em;
   line-height: 1.1;
   text-wrap: balance;
@@ -198,7 +227,7 @@ h2 {
 }
 h3 {
   font-size: var(--size-h3);
-  font-weight: 700;
+  font-weight: var(--w-strong);
   line-height: 1.3;
 }
 p {
@@ -234,7 +263,7 @@ h1 .word:nth-child(n + 4) > span {
 .text-link {
   display: inline-block;
   padding-block: 0.6rem;
-  font-weight: 700;
+  font-weight: var(--w-strong);
   text-underline-offset: 0.3em;
   text-decoration-thickness: 2px;
 }
@@ -362,7 +391,7 @@ h1 .word:nth-child(n + 4) > span {
   border: 2px solid currentcolor;
   border-radius: var(--radius);
   background: transparent;
-  font-weight: 700;
+  font-weight: var(--w-strong);
   text-align: center;
   text-decoration: none;
   cursor: pointer;
@@ -419,7 +448,7 @@ h1 .word:nth-child(n + 4) > span {
 }
 .field label,
 .choices legend {
-  font-weight: 700;
+  font-weight: var(--w-strong);
 }
 .field input:not([type='radio'], [type='checkbox']),
 .field select,
@@ -446,7 +475,7 @@ h1 .word:nth-child(n + 4) > span {
 }
 .field__error {
   color: var(--red);
-  font-weight: 700;
+  font-weight: var(--w-strong);
   font-size: var(--size-small);
 }
 .choices legend {
@@ -495,7 +524,7 @@ h1 .word:nth-child(n + 4) > span {
 .top-bar__motto {
   align-self: center;
   margin-right: 1rem;
-  font: 800 clamp(1rem, 0.72rem + 0.32vw, 1rem) / 1.2 var(--font-head);
+  font: var(--w-head) clamp(1rem, 0.72rem + 0.32vw, 1rem) / 1.2 var(--font-head);
   text-transform: uppercase;
   letter-spacing: 0.03em;
 }
@@ -678,7 +707,7 @@ h1 .word:nth-child(n + 4) > span {
   display: grid;
   align-items: center;
   font-size: 1rem;
-  font-weight: 700;
+  font-weight: var(--w-strong);
   white-space: nowrap;
   text-decoration: none;
   box-shadow: inset 0 0 0 var(--navy);
@@ -721,18 +750,30 @@ h1 .word:nth-child(n + 4) > span {
   max-width: none;
   height: 100dvh;
   max-height: none;
+  position: fixed;
+  inset: 0;
   margin: 0;
   padding: 0;
   border: 0;
-  background: transparent;
+  background: rgb(7 31 92 / 0);
   color: var(--ink);
-  overflow: hidden;
+  overflow: clip; /* not hidden: the focus on the close button would scroll the panel in at once */
+  pointer-events: none;
+  /* It stays on screen until the panel has left. The dialog itself darkens the page, as some browsers drop ::backdrop at once. */
+  transition: background-color 0.28s, display 0.28s allow-discrete, overlay 0.28s allow-discrete;
 }
-html:has(.drawer[open]) {
-  overflow: hidden;
+.drawer[open] {
+  background: rgb(7 31 92 / 0.6);
+  pointer-events: auto;
+  transition-duration: 0.4s;
 }
 .drawer::backdrop {
-  background: rgb(7 31 92 / 0.7);
+  background: none;
+}
+/* The room of the scrollbar is kept, so the page does not jump sideways. */
+html:has(.drawer[open]) {
+  overflow: hidden;
+  scrollbar-gutter: stable;
 }
 .drawer__panel {
   display: grid;
@@ -741,9 +782,21 @@ html:has(.drawer[open]) {
   height: 100%;
   margin-left: auto;
   background: var(--white);
+  transform: translateX(100%);
+  transition: transform 0.28s cubic-bezier(0.4, 0, 0.8, 0.4);
 }
+/* In from the right: quick at first, then it settles. Out the same way, a little faster. */
 .drawer[open] .drawer__panel {
-  animation: drawer-in 0.25s ease-out;
+  transform: none;
+  transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@starting-style {
+  .drawer[open] {
+    background: rgb(7 31 92 / 0);
+  }
+  .drawer[open] .drawer__panel {
+    transform: translateX(100%);
+  }
 }
 .drawer__head {
   display: flex;
@@ -754,13 +807,13 @@ html:has(.drawer[open]) {
 }
 .drawer__head img {
   width: auto;
-  height: 4.5rem;
+  height: 3.5rem;
 }
 .drawer__body {
   display: grid;
   align-content: start;
-  gap: 0.75rem;
-  padding: 0.5rem 1.25rem 1.25rem;
+  gap: 0.5rem;
+  padding: 0.25rem 1.25rem 0.75rem;
   overflow-y: auto;
   overscroll-behavior: contain;
 }
@@ -770,10 +823,9 @@ html:has(.drawer[open]) {
 .drawer nav a {
   display: grid;
   align-items: center;
-  min-height: 3rem;
+  min-height: 2.75rem;
   border-bottom: 1px solid var(--line);
-  font: 800 1rem/1.3 var(--font-head);
-  letter-spacing: 0.02em;
+  font: var(--w-strong) 0.9375rem/1.3 var(--font-head);
   text-decoration: none;
 }
 .drawer nav a.active {
@@ -781,9 +833,15 @@ html:has(.drawer[open]) {
   color: var(--navy);
   box-shadow: inset 4px 0 0 var(--navy);
 }
-.drawer .contact-links {
-  display: grid;
-  font-size: 0.875rem;
+.drawer nav a:hover {
+  background: var(--paper);
+}
+/* On a very low screen the pages stand two by two, so all of them stay in view. */
+@media (max-height: 640px) {
+  .drawer nav {
+    grid-template-columns: 1fr 1fr;
+    column-gap: 1.25rem;
+  }
 }
 .drawer__foot {
   padding: 0.75rem 1.25rem calc(0.75rem + env(safe-area-inset-bottom));
@@ -817,14 +875,14 @@ html:has(.drawer[open]) {
 .site-footer__name {
   margin-bottom: 0.375rem;
   color: var(--navy);
-  font: 800 clamp(1.125rem, 1rem + 0.5vw, 1.5rem) / 1.2 var(--font-head);
+  font: var(--w-head) clamp(1.125rem, 1rem + 0.5vw, 1.5rem) / 1.2 var(--font-head);
   letter-spacing: -0.01em;
   text-wrap: balance;
 }
 .site-footer h2 {
   margin-bottom: 0.375rem;
   color: var(--navy);
-  font: 800 1.0625rem/1.3 var(--font-head);
+  font: var(--w-head) 1.0625rem/1.3 var(--font-head);
   letter-spacing: 0;
 }
 .site-footer li a {
@@ -858,7 +916,7 @@ html:has(.drawer[open]) {
 .site-footer .footer-ways a {
   width: fit-content;
   font-size: clamp(0.875rem, 0.3rem + 2.7vw, 1rem);
-  font-weight: 700;
+  font-weight: var(--w-strong);
 }
 /* On a phone: who we are, how to reach us, the services. The menu already lists every page. */
 @media (max-width: 767px) {
@@ -963,7 +1021,7 @@ html:has(.drawer[open]) {
   display: inline-block;
   padding-block: 0.65rem;
   margin-block: -0.65rem;
-  font-weight: 700;
+  font-weight: var(--w-strong);
 }
 .site-footer__legal li a:hover {
   text-decoration: underline;
@@ -1053,6 +1111,62 @@ html:has(.drawer[open]) {
   .floating__whatsapp {
     width: 3rem;
     height: 3rem;
+  }
+}
+/* A phone held upright: Call and WhatsApp share a slim bar, so no button lies over the words. */
+.floating__call,
+.floating__whatsapp span {
+  display: none;
+}
+@media (max-width: 767px) and (min-height: 501px) {
+  .floating--bar {
+    inset: auto 0 0;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    padding-bottom: env(safe-area-inset-bottom);
+    background: var(--white);
+    border-top: 2px solid var(--navy);
+    animation: appear 0.2s;
+  }
+  .floating--bar.floating--start {
+    display: none;
+  }
+  .floating--bar > a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    width: 100%;
+    height: 3.25rem;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    color: var(--navy);
+    font-weight: var(--w-strong);
+    text-decoration: none;
+  }
+  .floating--bar > a + a {
+    border-left: 1px solid var(--line);
+    color: var(--green);
+  }
+  .floating--bar span {
+    display: inline;
+  }
+  .floating--bar svg {
+    width: 1.375rem;
+  }
+  .floating--bar > a:focus-visible {
+    outline-offset: -4px;
+  }
+  /* The last lines of the page and anything reached by keyboard stay clear of the bar. */
+  html {
+    scroll-padding-bottom: 4.5rem;
+  }
+  body:has(.floating--bar) .site-footer__base {
+    padding-bottom: calc(3.375rem + env(safe-area-inset-bottom));
+  }
+  body:has(.floating--bar) .site-footer__legal nav {
+    margin-right: 0;
   }
 }
 
@@ -1170,7 +1284,7 @@ html:has(.drawer[open]) {
   border-width: 0 1px 1px 0;
 }
 .head-facts b {
-  font: 800 clamp(1rem, 0.8rem + 1.04vw, 1.8rem) / 1.2 var(--font-head);
+  font: var(--w-head) clamp(1rem, 0.8rem + 1.04vw, 1.8rem) / 1.2 var(--font-head);
 }
 @media (min-width: 768px) {
   .page-head__main {
@@ -1235,10 +1349,10 @@ html:has(.drawer[open]) {
   position: absolute;
   left: 0;
   top: 0.75rem;
-  font: 800 3.6rem/1 var(--font-head);
+  font: var(--w-head) 3.6rem/1 var(--font-head);
 }
 .run-order h3 {
-  font: 800 clamp(1.3rem, 1.04rem + 0.8vw, 1.8rem) / 1.2 var(--font-head);
+  font: var(--w-head) clamp(1.3rem, 1.04rem + 0.8vw, 1.8rem) / 1.2 var(--font-head);
 }
 @media (min-width: 640px) {
   .run-order {
@@ -1280,12 +1394,6 @@ html:has(.drawer[open]) {
 .section--mown .checks li {
   padding-block: 1rem;
   border-top: 2px solid var(--navy);
-}
-.duo__links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 2rem;
-  margin-top: 1rem;
 }
 
 /* A row whose own top line is run: it turns kesari from the left and a ball rolls along it. */
@@ -1470,7 +1578,7 @@ html:has(.drawer[open]) {
   text-transform: capitalize;
   position: relative;
   z-index: 1;
-  font: 800 clamp(1.4rem, 0.96rem + 1.28vw, 2.2rem) / 1 var(--font-head);
+  font: var(--w-head) clamp(1.4rem, 0.96rem + 1.28vw, 2.2rem) / 1 var(--font-head);
 }
 
 .ticket__art {
@@ -1506,7 +1614,7 @@ html:has(.drawer[open]) {
   padding: 1.5rem var(--gutter);
 }
 .ticket__name {
-  font: 800 clamp(1.4rem, 0.96rem + 1.92vw, 2.8rem) / 1.1 var(--font-head);
+  font: var(--w-head) clamp(1.4rem, 0.96rem + 1.92vw, 2.8rem) / 1.1 var(--font-head);
   color: var(--navy);
 }
 .ticket__name a {
@@ -1542,7 +1650,7 @@ html:has(.drawer[open]) {
 }
 
 .status {
-  font-weight: 700;
+  font-weight: var(--w-strong);
 }
 .status--upcoming {
   color: var(--green);
@@ -1589,13 +1697,13 @@ html:has(.drawer[open]) {
   background: var(--navy);
 }
 .fact-board dd {
-  font: 800 clamp(1.2rem, 0.96rem + 0.96vw, 1.8rem) / 1.2 var(--font-head);
+  font: var(--w-head) clamp(1.2rem, 0.96rem + 0.96vw, 1.8rem) / 1.2 var(--font-head);
 }
 .facts dt {
   color: var(--muted);
 }
 .facts dd {
-  font-weight: 700;
+  font-weight: var(--w-strong);
   overflow-wrap: anywhere;
 }
 @media (min-width: 480px) {
@@ -1620,7 +1728,7 @@ html:has(.drawer[open]) {
   justify-content: space-between;
   gap: 1rem;
   padding-block: 1.25rem;
-  font-weight: 700;
+  font-weight: var(--w-strong);
   font-size: clamp(1.25rem, 1.1rem + 0.7vw, 1.625rem);
   line-height: 1.3;
   cursor: pointer;
@@ -1652,7 +1760,7 @@ html:has(.drawer[open]) {
   border-top: 2px solid var(--navy);
 }
 .aims--large h3 {
-  font: 800 clamp(1.3rem, 0.96rem + 1.44vw, 2.2rem) / 1.15 var(--font-head);
+  font: var(--w-head) clamp(1.3rem, 0.96rem + 1.44vw, 2.2rem) / 1.15 var(--font-head);
 }
 .aims--large p,
 .run-order p,
@@ -1666,7 +1774,7 @@ html:has(.drawer[open]) {
   font-size: var(--size-lead);
 }
 .plain-list--large {
-  font: 800 clamp(1.2rem, 0.88rem + 1.28vw, 2rem) / 1.2 var(--font-head);
+  font: var(--w-head) clamp(1.2rem, 0.88rem + 1.28vw, 2rem) / 1.2 var(--font-head);
 }
 .plain-list li {
   padding-block: 0.6rem;
@@ -1695,7 +1803,7 @@ html:has(.drawer[open]) {
   border: 2px solid currentcolor;
   background: transparent;
   color: var(--navy);
-  font-weight: 700;
+  font-weight: var(--w-strong);
   cursor: pointer;
 }
 .filter button[aria-pressed='true'] {
@@ -1864,7 +1972,7 @@ html:has(.drawer[open]) {
   padding: 0.25rem 0.625rem;
   background: var(--navy-deep);
   color: var(--white);
-  font: 700 0.875rem / 1.4 var(--font-body);
+  font: var(--w-strong) 0.875rem / 1.4 var(--font-body);
 }
 /* The still stays under the film, so nothing flashes while it loads. */
 .film {
@@ -1978,7 +2086,7 @@ html:has(.drawer[open]) {
   padding: 0.375rem 0.75rem;
   background: var(--white);
   color: var(--navy);
-  font-weight: 700;
+  font-weight: var(--w-strong);
 }
 .wall__note {
   max-width: 62ch;
@@ -2007,17 +2115,49 @@ html:has(.drawer[open]) {
 }
 .films p {
   padding-block: 0.75rem;
-  font-weight: 700;
+  font-weight: var(--w-strong);
 }
 /* On a phone the names wait in the large view, so the pictures stay clear. */
 @media (max-width: 639px) {
   .wall__name {
     display: none;
   }
-  /* One row to swipe; the next picture always looks in from the edge. */
+  /* On Home all five at once: one across the top, a standing one on the right, three around it. */
+  .wall--few {
+    display: grid;
+    grid-template: 50vw 30vw 27vw / repeat(3, 1fr);
+    gap: 0.375rem;
+  }
+  .wall--few li,
+  .wall--few li:nth-child(5n + 1) {
+    height: auto;
+  }
+  .wall--few li:nth-child(1) {
+    grid-column: 1 / -1;
+  }
+  .wall--few li:nth-child(2) {
+    grid-column: span 2;
+  }
+  .wall--few li:nth-child(4) {
+    grid-area: 2 / 3 / span 2;
+  }
+  /* The way to the rest stands under the pictures. */
+  .gallery-preview {
+    display: grid;
+  }
+  .gallery-preview .heading-row {
+    display: contents;
+  }
+  .gallery-preview .button {
+    order: 1;
+    justify-self: start;
+    margin-top: 0.75rem;
+  }
+}
+/* A phone held sideways gets the same row, low enough to see whole. */
+@media (min-width: 640px) and (max-width: 1023px) and (max-height: 500px) {
   .wall--few {
     flex-wrap: nowrap;
-    gap: 0.75rem;
     margin-inline: calc(-1 * var(--gutter));
     padding-inline: var(--gutter);
     overflow-x: auto;
@@ -2027,8 +2167,8 @@ html:has(.drawer[open]) {
   }
   .wall--few li,
   .wall--few li:nth-child(5n + 1) {
-    flex: 0 0 80%;
-    height: 56vw;
+    flex: 0 0 44%;
+    height: 52svh;
     scroll-snap-align: start;
   }
 }
@@ -2057,7 +2197,7 @@ html:has(.drawer[open]) {
   background: var(--navy) var(--crowd);
 }
 .places-map text {
-  font: 800 24px var(--font-head);
+  font: var(--w-head) 24px var(--font-head);
   fill: var(--white);
   text-anchor: middle;
 }
@@ -2135,7 +2275,7 @@ html:has(.drawer[open]) {
   overflow: visible;
 }
 .track-plan text {
-  font: 800 20.8px var(--font-head);
+  font: var(--w-head) 20.8px var(--font-head);
   fill: var(--white);
   text-anchor: middle;
 }
@@ -2208,7 +2348,7 @@ html:has(.drawer[open]) {
   stroke-width: 5;
 }
 .stopwatch text {
-  font: 800 43.2px var(--font-head);
+  font: var(--w-head) 43.2px var(--font-head);
   fill: var(--white);
   text-anchor: middle;
 }
@@ -2227,7 +2367,7 @@ html:has(.drawer[open]) {
   stroke-width: 7;
 }
 .jersey text {
-  font-weight: 800;
+  font-weight: var(--w-head);
   font-family: var(--font-head);
   fill: var(--pure);
   text-anchor: middle;
@@ -2283,7 +2423,7 @@ html:has(.drawer[open]) {
   outline-offset: 6px;
   background: var(--lane-edges), var(--navy);
   color: var(--white);
-  font: 800 clamp(1.6rem, 1.12rem + 2.4vw, 3rem) / 1.1 var(--font-head);
+  font: var(--w-head) clamp(1.6rem, 1.12rem + 2.4vw, 3rem) / 1.1 var(--font-head);
   cursor: pointer;
   touch-action: manipulation;
   user-select: none;
@@ -2331,7 +2471,7 @@ html:has(.drawer[open]) {
   font-size: var(--size-lead);
 }
 .gun__result b {
-  font: 800 1.8rem/1.2 var(--font-head);
+  font: var(--w-head) 1.8rem/1.2 var(--font-head);
   color: var(--navy);
 }
 
@@ -2361,7 +2501,7 @@ html:has(.drawer[open]) {
 }
 .pace__own {
   display: grid;
-  font-weight: 700;
+  font-weight: var(--w-strong);
 }
 .pace__own input {
   width: 9rem;
@@ -2374,7 +2514,7 @@ html:has(.drawer[open]) {
 }
 .pace__clock {
   margin-left: auto;
-  font: 800 clamp(2.8rem, 1.6rem + 4.8vw, 5.6rem) / 1 var(--font-head);
+  font: var(--w-head) clamp(2.8rem, 1.6rem + 4.8vw, 5.6rem) / 1 var(--font-head);
   font-variant-numeric: tabular-nums;
 }
 .pace__track {
@@ -2394,7 +2534,7 @@ html:has(.drawer[open]) {
   display: block;
 }
 .pace__track strong {
-  font: 800 1.4rem/1 var(--font-head);
+  font: var(--w-head) 1.4rem/1 var(--font-head);
 }
 .pace__lane {
   order: 1;
@@ -2478,7 +2618,7 @@ html:has(.drawer[open]) {
 }
 .bowl text {
   dominant-baseline: hanging;
-  font: 700 18px var(--font-body);
+  font: var(--w-strong) 18px var(--font-body);
   fill: var(--white);
   text-anchor: middle;
 }
@@ -2533,11 +2673,11 @@ html:has(.drawer[open]) {
   background: var(--navy);
   border-color: var(--white);
   color: var(--white);
-  font: 800 4.8rem/1 var(--font-head);
+  font: var(--w-head) 4.8rem/1 var(--font-head);
 }
 .toss__result {
   min-height: 2rem;
-  font: 800 1.4rem/1.2 var(--font-head);
+  font: var(--w-head) 1.4rem/1.2 var(--font-head);
 }
 
 .scale {
@@ -2550,7 +2690,7 @@ html:has(.drawer[open]) {
   gap: 0.35rem;
 }
 .scale__name {
-  font: 800 clamp(1.4rem, 0.96rem + 1.92vw, 2.4rem) / 1 var(--font-head);
+  font: var(--w-head) clamp(1.4rem, 0.96rem + 1.92vw, 2.4rem) / 1 var(--font-head);
 }
 /* A mark every 10 m. */
 .scale__track {
@@ -2674,7 +2814,7 @@ html:has(.drawer[open]) {
   transform: none;
 }
 .steps__label b {
-  font: 800 clamp(1.125rem, 0.8rem + 1.4vw, 2rem) / 1.2 var(--font-head);
+  font: var(--w-head) clamp(1.125rem, 0.8rem + 1.4vw, 2rem) / 1.2 var(--font-head);
 }
 .steps__label small {
   grid-column: 1;
@@ -2772,7 +2912,7 @@ html:has(.drawer[open]) {
 .steps h3 {
   margin-bottom: 0.375rem;
   color: var(--navy);
-  font: 800 clamp(1.4rem, 1.1rem + 1vw, 2rem) / 1.2 var(--font-head);
+  font: var(--w-head) clamp(1.4rem, 1.1rem + 1vw, 2rem) / 1.2 var(--font-head);
 }
 .steps h3::before {
   content: counter(step) '. ';
@@ -2793,19 +2933,19 @@ html:has(.drawer[open]) {
   padding-block: 0.5rem;
   border-top: 1px solid var(--line);
   color: var(--navy);
-  font-weight: 600;
+  font-weight: var(--w-mid);
 }
 .steps__rows--two {
   grid-template-columns: 1fr 1fr;
   column-gap: 1.25rem;
 }
-/* On a phone both pictures are the same size, and the steps start right under them. */
+/* On a phone the sports section above has just shown both pictures, so the choice is two plain buttons. */
 @media (max-width: 639px) {
   .steps__pick button[aria-pressed='true'] {
     flex-grow: 1;
   }
   .steps__pick .picture {
-    height: 38vw;
+    display: none;
   }
   .steps__label small,
   .steps__line {
@@ -2816,6 +2956,73 @@ html:has(.drawer[open]) {
   }
   .steps__rows li {
     padding-block: 0.375rem;
+  }
+  /* The choice is one box in two halves. */
+  .steps__pick {
+    gap: 0;
+    border: 1px solid var(--line);
+  }
+  .steps__pick button + button {
+    border-left: 1px solid var(--line);
+  }
+  .steps__label {
+    align-items: center;
+    align-content: center;
+    height: 100%;
+    min-height: 2.75rem;
+    padding: 0.375rem 0.75rem;
+    border-top: 0;
+  }
+  .steps__label::before {
+    inset: auto 0 -1px;
+    height: 3px;
+  }
+  .steps__label i {
+    grid-row: 1;
+    width: 1.25rem;
+    height: 1.25rem;
+    border-width: 1.5px;
+  }
+  .steps__label i svg {
+    width: 0.75rem;
+  }
+  /* The number stands in the ring, once, in place of the tick. */
+  .steps h3::before,
+  .steps__mark svg {
+    content: none;
+    display: none;
+  }
+  .steps__mark,
+  .steps--live .steps__step:not(.is-reached) .steps__mark {
+    width: 1.75rem;
+    height: 1.75rem;
+    border: 1.5px solid var(--kesari);
+    background: var(--white);
+    color: var(--kesari);
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+  .steps--live .steps__step:not(.is-reached) .steps__mark {
+    border-color: var(--line);
+    color: var(--muted);
+  }
+  .steps__mark::before {
+    content: counter(step);
+  }
+  .steps__step {
+    padding: 0.125rem 0 0 2.75rem;
+  }
+  .steps__step:not(:last-child)::before {
+    left: 0.875rem;
+    top: 1.75rem;
+    width: 1px;
+  }
+  .steps h3 {
+    margin-bottom: 0.125rem;
+  }
+  /* The sports above have said this already; what to keep ready stays. */
+  .steps__rows:not(.steps__rows--two) {
+    display: none;
   }
 }
 @media (min-width: 768px) {
@@ -2877,19 +3084,19 @@ html:has(.drawer[open]) {
   padding: 0.5rem 2rem;
   background: var(--navy);
   color: var(--white);
-  font-weight: 700;
+  font-weight: var(--w-strong);
 }
 .bib__figure {
   max-width: none;
   padding-block: 1rem;
-  font: 800 clamp(4rem, 19.2vw, 6.8rem) / 1.1 var(--font-head);
+  font: var(--w-head) clamp(4rem, 19.2vw, 6.8rem) / 1.1 var(--font-head);
   color: var(--navy);
 }
 .bib__name {
   max-width: none;
   padding: 0.5rem 2rem 0.6rem;
   border-top: 2px solid var(--navy);
-  font-weight: 700;
+  font-weight: var(--w-strong);
   overflow-wrap: anywhere;
 }
 
@@ -2897,8 +3104,8 @@ html:has(.drawer[open]) {
 /* Home */
 /* The film fills the whole width. The match stays clear; only the ground behind the words is darkened; the facts stand under it. */
 .hero {
-  --film: clamp(8rem, 26svh, 15rem);
-  --hero-room: 1.75rem; /* the same above and under the words */
+  --film: clamp(17rem, 52svh, 30rem);
+  --hero-room: 1.75rem;
   background: var(--navy-deep);
   color: var(--white);
 }
@@ -2912,19 +3119,19 @@ html:has(.drawer[open]) {
 .hero__film {
   position: absolute;
   inset: 0 0 auto;
-  height: var(--film); /* a phone shows the match first and the words under it */
+  height: var(--film); /* the match fills the top; its lower part runs out into the dark ground the words stand on */
   z-index: -1;
 }
 .hero__film::after {
   content: '';
   position: absolute;
-  inset: 0;
-  background: none;
+  inset: 0 0 -2px;
+  background: linear-gradient(to top, var(--navy-deep) 8%, rgb(7 31 92 / 0.84) 32%, rgb(7 31 92 / 0.45) 50%, transparent 74%);
 }
 /* A typed line keeps the room of its full text. */
 .type {
   margin-bottom: 1.25rem;
-  font: 700 clamp(1rem, 0.75rem + 1.1vw, 1.375rem) / 1.4 var(--font-head);
+  font: var(--w-strong) clamp(1rem, 0.75rem + 1.1vw, 1.375rem) / 1.4 var(--font-head);
 }
 .type__box {
   position: relative;
@@ -2947,7 +3154,7 @@ html:has(.drawer[open]) {
   background: var(--white);
 }
 .hero__text {
-  padding-block: calc(var(--film) + var(--hero-room)) var(--hero-room);
+  padding-block: calc(var(--film) * 0.66) var(--hero-room);
 }
 .hero h1 {
   max-width: 13ch;
@@ -2962,7 +3169,7 @@ html:has(.drawer[open]) {
 .hero__tagline {
   display: none; /* the emblem says it on a phone */
   margin-top: 2rem;
-  font-weight: 600;
+  font-weight: var(--w-mid);
 }
 /* The banner film plays by itself (owner). Its pause button shows only to someone moving with the keyboard. */
 .film--auto .film__button:not(:focus-visible) {
@@ -2978,8 +3185,21 @@ html:has(.drawer[open]) {
 }
 @media (min-width: 640px) {
   .hero {
-    --film: clamp(12rem, 34svh, 24rem);
+    --film: clamp(20rem, 56svh, 40rem);
     --hero-room: 3rem;
+  }
+  .hero h1 {
+    max-width: 21ch;
+  }
+  .hero__lead {
+    max-width: 52ch;
+  }
+  .hero .type {
+    display: flex;
+    gap: 0.35em;
+  }
+  .type__box {
+    flex: 1;
   }
   .hero__lead {
     margin-block: 1.5rem 1rem;
@@ -2989,6 +3209,15 @@ html:has(.drawer[open]) {
   }
   .hero__tagline {
     display: block;
+  }
+}
+/* A low tablet window: a lower film, so the buttons are in view. */
+@media (min-width: 640px) and (max-width: 1023px) and (max-height: 850px) {
+  .hero {
+    --film: 20rem;
+  }
+  .hero .hero__tagline {
+    display: none;
   }
 }
 /* Side by side on a wide screen, and on a phone held sideways. */
@@ -3001,6 +3230,15 @@ html:has(.drawer[open]) {
   .hero__film {
     inset: 0 0 0 max(26%, 19rem);
     height: auto;
+  }
+  .hero h1 {
+    max-width: 13ch;
+  }
+  .hero__lead {
+    max-width: 40ch;
+  }
+  .hero .type {
+    display: block;
   }
   .hero__film::after {
     left: -2px;
@@ -3033,8 +3271,24 @@ html:has(.drawer[open]) {
     display: none;
   }
 }
-@media (max-width: 639px) and (max-height: 600px) {
-  .hero .type {
+/* On a phone only the title, across the whole width, and one button (owner, 2026-12-30). "Who we are" follows at once and says the rest. */
+@media (max-width: 639px) {
+  .hero {
+    --film: clamp(18rem, 62svh, 34rem);
+  }
+  .hero__film::after {
+    background: linear-gradient(to top, var(--navy-deep) 6%, rgb(7 31 92 / 0.82) 28%, rgb(7 31 92 / 0.4) 42%, transparent 62%);
+  }
+  .hero__text {
+    padding-top: calc(var(--film) * 0.77);
+  }
+  .hero h1 {
+    max-width: none;
+    margin-bottom: 1.25rem;
+    font-size: clamp(1.625rem, 8.5vw, 2.25rem);
+    text-wrap: wrap;
+  }
+  .hero :is(.hero__lead, .type, .button--line-light) {
     display: none;
   }
 }
@@ -3094,7 +3348,7 @@ html:has(.drawer[open]) {
   justify-content: space-between;
   gap: 0.5rem;
   color: var(--navy);
-  font: 800 clamp(1.25rem, 1.1rem + 0.5vw, 1.625rem) / 1.25 var(--font-head);
+  font: var(--w-head) clamp(1.25rem, 1.1rem + 0.5vw, 1.625rem) / 1.25 var(--font-head);
   text-decoration: none;
 }
 .fact a::after {
@@ -3144,6 +3398,25 @@ html:has(.drawer[open]) {
     grid-area: auto;
   }
   .fact a svg {
+    display: none;
+  }
+}
+/* On a phone held upright only the names: the sports, further down, say the rest. */
+@media (max-width: 639px) and (min-height: 501px) {
+  .fact {
+    grid-template-columns: 1.5rem 1fr;
+    align-items: center;
+    column-gap: 0.625rem;
+    padding-block: 0.875rem;
+  }
+  .fact dt > svg {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+  .fact a {
+    font-size: 1.125rem;
+  }
+  .fact dd {
     display: none;
   }
 }
@@ -3235,13 +3508,13 @@ html:has(.drawer[open]) {
 }
 .tribute__years b {
   color: var(--navy);
-  font: 800 clamp(2.5rem, 1.6rem + 3vw, 5rem) / 1 var(--font-head);
+  font: var(--w-head) clamp(2.5rem, 1.6rem + 3vw, 5rem) / 1 var(--font-head);
   letter-spacing: -0.03em;
 }
 .tribute__years span {
   margin-top: 0.25rem;
   font-size: 1.0625rem;
-  font-weight: 600;
+  font-weight: var(--w-mid);
 }
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
@@ -3323,7 +3596,7 @@ html:has(.drawer[open]) {
   padding-block: 0.5rem;
   border-bottom: 1px solid var(--line);
   color: var(--navy);
-  font-weight: 600;
+  font-weight: var(--w-mid);
 }
 @media (min-width: 1024px) {
   .support__in {
@@ -3364,7 +3637,7 @@ html:has(.drawer[open]) {
 }
 .ask__title {
   margin-bottom: 0.5rem;
-  font: 800 clamp(1.4rem, 1.12rem + 0.96vw, 2rem) / 1.15 var(--font-head);
+  font: var(--w-head) clamp(1.4rem, 1.12rem + 0.96vw, 2rem) / 1.15 var(--font-head);
 }
 .ask ul {
   display: grid;
@@ -3414,14 +3687,10 @@ html:has(.drawer[open]) {
   }
 }
 
-/* The two sports each stand clear of what is above them. */
-.duo--sport {
-  border-top: var(--section) solid var(--white);
-}
-
 /* One section: title and index on the left, services sliding over each other beside them. */
 .services {
   container-type: inline-size; /* cqw leaves the scrollbar out, so the edges meet .wrap */
+  padding-bottom: calc(var(--section) - 2.5rem); /* the last panel has 2.5rem of its own */
   background: var(--white);
 }
 .services h2 {
@@ -3444,7 +3713,7 @@ html:has(.drawer[open]) {
 .stack h3 {
   color: var(--navy);
   max-width: 13ch;
-  font: 800 clamp(1.5rem, 1.2rem + 1vw, 2.25rem) / 1.15 var(--font-head);
+  font: var(--w-head) clamp(1.5rem, 1.2rem + 1vw, 2.25rem) / 1.15 var(--font-head);
   text-wrap: balance;
 }
 .stack p {
@@ -3459,14 +3728,97 @@ html:has(.drawer[open]) {
 .stack__list li {
   padding-block: 0.5rem;
   border-top: 1px solid var(--line);
-  font-weight: 600;
+  font-weight: var(--w-mid);
 }
-/* On a phone the services stand in one row to swipe, picture first. The full list is one tap away. */
-@media (max-width: 639px), (max-width: 1023px) and (max-height: 500px) {
+.stack__toggle {
+  display: none;
+}
+/* On a phone four rows, one of them open with its picture. The title is the button's own row; opening is smooth both ways. */
+@media (max-width: 639px) {
+  .stack {
+    margin: 0 var(--gutter) 2.5rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .stack > li {
+    position: relative;
+    display: block;
+    max-height: 3.375rem;
+    padding: 0;
+    overflow: clip;
+    transition: max-height 0.45s cubic-bezier(0.3, 0.7, 0.2, 1);
+  }
+  .stack > .is-open {
+    max-height: 30rem;
+  }
+  .stack__toggle {
+    position: absolute;
+    z-index: 1;
+    inset: 0 0 auto;
+    display: grid;
+    justify-items: end;
+    align-items: center;
+    height: 3.3125rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--navy);
+    cursor: pointer;
+  }
+  .stack__toggle:focus-visible {
+    outline-offset: -3px;
+  }
+  .stack__toggle svg {
+    width: 1.25rem;
+    transition: transform 0.45s, color 0.3s;
+  }
+  .is-open > .stack__toggle svg {
+    color: var(--kesari);
+    transform: rotate(180deg);
+  }
+  .stack__words {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .stack h3 {
+    display: grid;
+    align-items: center;
+    max-width: none;
+    height: 3.3125rem;
+    padding-right: 2rem;
+  }
+  .stack p {
+    max-width: none;
+    margin: 0;
+  }
+  .stack .text-link {
+    margin-bottom: 0.75rem;
+  }
+  .stack__list {
+    display: none;
+  }
+  .stack .stack__photo {
+    height: 46vw;
+    margin-bottom: 1.25rem;
+  }
+  /* What is folded away cannot be reached by keyboard either. */
+  .stack :is(p, .text-link, .stack__photo) {
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 0.3s, visibility 0s 0.45s;
+  }
+  .stack > .is-open :is(p, .text-link, .stack__photo) {
+    visibility: visible;
+    opacity: 1;
+    transition: opacity 0.45s 0.1s;
+  }
+}
+/* A phone held sideways: one row to swipe, picture first. */
+@media (min-width: 640px) and (max-width: 1023px) and (max-height: 500px) {
   .stack {
     display: flex;
     gap: 1rem;
-    padding: 0 var(--gutter) 2rem;
+    padding: 0 var(--gutter) 2.5rem;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
     scroll-padding-inline: var(--gutter);
@@ -3510,12 +3862,6 @@ html:has(.drawer[open]) {
     height: 10rem;
   }
 }
-/* On a phone the two sports are already in the facts, the services and "How to enter". */
-@media (max-width: 639px), (max-width: 1023px) and (max-height: 500px) {
-  .duo.duo--sport {
-    display: none;
-  }
-}
 .stack__photo {
   position: relative;
   align-self: stretch;
@@ -3526,12 +3872,6 @@ html:has(.drawer[open]) {
   .stack__photo {
     height: 100%;
   }
-}
-.services__more {
-  max-width: none;
-  padding: 1.5rem var(--gutter);
-  background: var(--paper);
-  font-size: var(--size-lead);
 }
 @media (min-width: 640px) {
   .stack > li {
@@ -3545,6 +3885,7 @@ html:has(.drawer[open]) {
     padding-top: calc(var(--section) / 2 - 2rem);
   }
   .services {
+    padding-bottom: calc(var(--section) - 2rem);
     display: grid;
     grid-template-columns: minmax(22rem, 4fr) 8fr;
   }
@@ -3569,7 +3910,7 @@ html:has(.drawer[open]) {
     border: 0;
     background: none;
     color: var(--muted);
-    font: 700 1.125rem / 1.3 var(--font-body);
+    font: var(--w-strong) 1.125rem / 1.3 var(--font-body);
     text-align: left;
     cursor: pointer;
     transition: transform 0.3s;
@@ -3581,7 +3922,7 @@ html:has(.drawer[open]) {
   .services__index [aria-current] {
     color: var(--navy);
     transform: translateX(0.75rem);
-    font: 800 1.2rem / 1.2 var(--font-head);
+    font: var(--w-head) 1.2rem / 1.2 var(--font-head);
     }
   .services__ball {
     position: absolute;
@@ -3612,16 +3953,130 @@ html:has(.drawer[open]) {
     padding: 2rem max(var(--gutter), (100cqw - var(--wrap)) / 2) 2rem clamp(2rem, 4vw, 4rem);
     border-top: 0;
   }
-  .services__more {
-    grid-column: 1 / -1;
-    padding-inline: max(var(--gutter), (100cqw - var(--wrap)) / 2);
-    border-top: 1px solid var(--line);
-  }
 }
 /* On a low screen the panels are taller than the window, so nothing stops. */
 @media (min-width: 1024px) and (max-height: 635px) {
   .stack > li {
     position: static;
+  }
+}
+
+/* Both sports in one section on the pale ground: one photograph to the edge of the screen, and the words of both beside it. */
+.sports {
+  container-type: inline-size;
+  background: var(--paper);
+}
+.sports__stage {
+  position: relative;
+  height: min(clamp(14rem, 56vw, 26rem), 50svh); /* half a screen at most, also on a phone held sideways */
+  overflow: clip;
+}
+/* The new photograph is wiped across from the left; the old one stays under it until it is covered. */
+.sports__photo {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 0s 0.7s;
+}
+.sports__photo.is-shown {
+  z-index: 1;
+  clip-path: inset(0);
+  transition: clip-path 0.7s cubic-bezier(0.65, 0, 0.2, 1);
+}
+/* Cut this low, the picture is held by the runners' feet. */
+@media (max-width: 1023px) and (max-height: 500px) {
+  .sports__photo:first-child img {
+    object-position: 50% 88%;
+  }
+}
+.sports__words {
+  padding: 2rem var(--gutter) var(--section);
+}
+.sports h2,
+.sports h3 {
+  color: var(--navy);
+}
+.sports__list {
+  display: grid;
+  gap: 1.75rem clamp(2rem, 5vw, 4rem);
+}
+.sports__list > li {
+  position: relative;
+  padding-top: 1rem;
+  border-top: 3px solid var(--line);
+}
+/* The line above the sport on show is drawn in kesari. */
+.sports__list > li::before {
+  content: '';
+  position: absolute;
+  inset: -3px 0 auto;
+  height: 3px;
+  background: var(--kesari);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.7s cubic-bezier(0.65, 0, 0.2, 1);
+}
+.sports__list > .is-picked::before {
+  transform: none;
+}
+.sports h3 button {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: var(--w-head) clamp(1.375rem, 1.1rem + 1vw, 2rem) / 1.2 var(--font-head);
+  text-align: left;
+  cursor: pointer;
+}
+/* Three facts on one line, parted by thin upright lines. */
+.sports__facts {
+  display: flex;
+  margin-block: 0.25rem 0.75rem;
+  color: var(--navy);
+  font-weight: var(--w-strong);
+}
+.sports__facts li {
+  padding-inline: clamp(0.5rem, 1.2vw, 1.125rem);
+  border-left: 2px solid var(--line);
+  font-size: clamp(0.9375rem, 0.85rem + 0.3vw, 1.0625rem);
+  line-height: 1.3;
+  white-space: nowrap;
+}
+.sports__facts li:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+.sports__list p {
+  max-width: 46ch;
+}
+.sports__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+  margin-top: 0.5rem;
+}
+@media (min-width: 768px) {
+  .sports__list {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (min-width: 1024px) {
+  .sports {
+    display: grid;
+    grid-template-columns: 7fr 5fr;
+  }
+  .sports__stage {
+    height: auto;
+    min-height: min(46rem, 100svh - 5.75rem);
+  }
+  .sports__words {
+    align-self: center;
+    padding: var(--section) max(var(--gutter), (100cqw - var(--wrap)) / 2) var(--section) clamp(2.5rem, 4vw, 5rem);
+  }
+  .sports__list {
+    grid-template-columns: 1fr;
   }
 }
 
@@ -3654,7 +4109,7 @@ html:has(.drawer[open]) {
 }
 .life h3 b {
   display: block;
-  font: 800 clamp(3.2rem, 2rem + 4vw, 4.8rem) / 1 var(--font-head);
+  font: var(--w-head) clamp(3.2rem, 2rem + 4vw, 4.8rem) / 1 var(--font-head);
   color: var(--navy);
 }
 @media (min-width: 640px) {
@@ -3743,7 +4198,7 @@ html:has(.drawer[open]) {
   grid-column: 2;
 }
 .documents__state {
-  font-weight: 700;
+  font-weight: var(--w-strong);
 }
 @media (min-width: 768px) {
   .documents li {
@@ -3767,13 +4222,13 @@ html:has(.drawer[open]) {
   padding: 0 var(--gutter);
   overflow: clip;
   border-top: 3px solid var(--white);
-  font-weight: 700;
+  font-weight: var(--w-strong);
 }
 .age-lanes p {
   align-self: center;
 }
 .age-lanes b {
-  font: 800 clamp(3rem, 1.6rem + 5.6vw, 6.4rem) / 1.15 var(--font-head);
+  font: var(--w-head) clamp(3rem, 1.6rem + 5.6vw, 6.4rem) / 1.15 var(--font-head);
 }
 .age-lanes .runner {
   width: auto;
@@ -3864,7 +4319,7 @@ html:has(.drawer[open]) {
 }
 .choose h3 {
   margin-block: 0.25rem 0.75rem;
-  font: 800 clamp(1.6rem, 1.12rem + 2.08vw, 3.2rem) / 1.08 var(--font-head);
+  font: var(--w-head) clamp(1.6rem, 1.12rem + 2.08vw, 3.2rem) / 1.08 var(--font-head);
 }
 .choose h3 a {
   text-decoration: none;
@@ -3994,7 +4449,7 @@ html:has(.drawer[open]) {
 }
 .sponsor-spots button b {
   grid-column: 1 / -1;
-  font: 800 clamp(1.3rem, 0.96rem + 1.12vw, 2rem) / 1.2 var(--font-head);
+  font: var(--w-head) clamp(1.3rem, 0.96rem + 1.12vw, 2rem) / 1.2 var(--font-head);
 }
 .sponsor-spots button:hover {
   background: var(--paper);
@@ -4073,12 +4528,12 @@ html:has(.drawer[open]) {
 .story__kind {
   padding-left: 0.75rem;
   border-left: 4px solid var(--kesari);
-  font-weight: 700;
+  font-weight: var(--w-strong);
   line-height: 1.3;
 }
 .story h3 {
   max-width: 24ch;
-  font: 800 clamp(1.4rem, 1.04rem + 1.2vw, 2.2rem) / 1.12 var(--font-head);
+  font: var(--w-head) clamp(1.4rem, 1.04rem + 1.2vw, 2.2rem) / 1.12 var(--font-head);
   color: var(--navy);
 }
 .story h3 a {
@@ -4095,7 +4550,7 @@ html:has(.drawer[open]) {
   gap: 0.5rem;
   margin-top: auto;
   padding-top: 0.5rem;
-  font-weight: 700;
+  font-weight: var(--w-strong);
   color: var(--kesari);
 }
 .story__more svg {
@@ -4152,10 +4607,10 @@ html:has(.drawer[open]) {
   text-decoration: none;
 }
 .ways span {
-  font-weight: 700;
+  font-weight: var(--w-strong);
 }
 .ways b {
-  font: 800 clamp(1rem, 0.28rem + 2.64vw, 3.2rem) / 1.15 var(--font-head);
+  font: var(--w-head) clamp(1rem, 0.28rem + 2.64vw, 3.2rem) / 1.15 var(--font-head);
   overflow-wrap: anywhere;
 }
 @media (min-width: 768px) {
@@ -4179,7 +4634,7 @@ html:has(.drawer[open]) {
 }
 .topics legend {
   margin-bottom: 0.75rem;
-  font-weight: 700;
+  font-weight: var(--w-strong);
 }
 .topics label {
   position: relative;
@@ -4217,7 +4672,7 @@ html:has(.drawer[open]) {
   display: block;
   line-height: 1.35;
   color: var(--navy);
-  font-weight: 700;
+  font-weight: var(--w-strong);
 }
 .topics small {
   display: block;
@@ -4275,7 +4730,7 @@ html:has(.drawer[open]) {
   color: var(--muted);
 }
 .letter__sheet dd {
-  font-weight: 700;
+  font-weight: var(--w-strong);
   overflow-wrap: anywhere;
 }
 .letter a[href^='tel'] {
@@ -4329,7 +4784,7 @@ html:has(.drawer[open]) {
   display: block;
   padding: 0.7rem 1rem;
   border-left: 4px solid var(--line);
-  font-weight: 700;
+  font-weight: var(--w-strong);
   text-decoration: none;
 }
 .policy-nav a:hover {
@@ -4497,6 +4952,126 @@ html:has(.lightbox[open]) {
   margin-top: 1.5rem;
 }
 
+/* Text on a phone. Four steps only: section title 22px, title inside it 17px, text 15px, small print 14px.
+   Titles are bold, small titles and links half bold, everything else plain; text beside a title is grey. */
+@media (max-width: 639px) {
+  h1,
+  h2 {
+    letter-spacing: -0.012em;
+    line-height: 1.2;
+  }
+  .heading {
+    margin-bottom: 1.25rem;
+  }
+  .heading__lead {
+    margin-top: 0.375rem;
+  }
+  :is(.heading__lead, .glance__who p, .stack p, .steps__step > p, .sports__list p:not(.sports__links), .cta-band p, .tribute__words p, .faq p) {
+    color: var(--muted);
+    font-size: 0.9375rem;
+  }
+  :is(.steps, .stack, .story, .run-order) h3,
+  .sports h3 button,
+  .aims--large h3,
+  .ask__title,
+  .ticket__sport,
+  .ticket__name,
+  .ticket__name a,
+  .scale__name,
+  .choose a,
+  .sponsor-spots button b {
+    font-size: 1.0625rem;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+  .run-row :is(h3, b),
+  .fact a,
+  .steps__label b,
+  .faq summary,
+  .fact-board dd,
+  .plain-list--large,
+  .notice {
+    font-size: 0.9375rem;
+    font-weight: 600;
+  }
+  .page-head__lead,
+  .hero__lead,
+  .text-link,
+  .tribute__years span {
+    font-size: 0.9375rem;
+  }
+  .sports__facts,
+  .type,
+  .steps__rows,
+  .support__uses {
+    font-size: 0.875rem;
+  }
+  .steps__rows li,
+  .support__uses li {
+    color: var(--ink);
+    font-weight: 400;
+  }
+  .tribute__years b {
+    font-size: 1.375rem;
+    letter-spacing: 0;
+  }
+  /* 40px to look at, 44px to touch. */
+  .button,
+  .site-header .button,
+  .drawer__foot .button {
+    position: relative;
+    min-height: 2.5rem;
+    padding: 0.375rem 1rem;
+    border-width: 1.5px;
+    font-size: 0.875rem;
+  }
+  .button::after {
+    content: '';
+    position: absolute;
+    inset: -4px;
+  }
+  .picture__sample {
+    padding: 0.125rem 0.375rem;
+    font-size: 0.6875rem;
+    font-weight: 500;
+  }
+  .sports__links {
+    color: var(--ink);
+  }
+  /* Thin lines and a lighter plus go with the lighter letters. */
+  .faq details,
+  .faq details:last-child,
+  .support__in {
+    border-color: var(--line);
+    border-width: 1px 0 0;
+  }
+  .faq details:last-child,
+  .support__in {
+    border-bottom-width: 1px;
+  }
+  .faq summary {
+    padding-block: 0.875rem;
+  }
+  .faq summary::after {
+    width: 1rem;
+    height: 1rem;
+    background-size: 100% 2px, 2px 100%;
+  }
+  .faq [open] summary::after {
+    background-size: 100% 2px, 2px 0;
+  }
+  /* iPhones zoom into a field with smaller text. */
+  :is(input, select, textarea) {
+    font-size: 1rem;
+  }
+}
+/* The phone footer ends with the owner and the registration number. */
+@media (max-width: 767px) {
+  .site-footer__legal nav {
+    display: none;
+  }
+}
+
 /* 10 Keyframes ============================================================= */
 @keyframes slide {
   from {
@@ -4541,11 +5116,6 @@ html:has(.lightbox[open]) {
   }
   to {
     stroke-dashoffset: 0;
-  }
-}
-@keyframes drawer-in {
-  from {
-    transform: translateX(100%);
   }
 }
 @keyframes appear {

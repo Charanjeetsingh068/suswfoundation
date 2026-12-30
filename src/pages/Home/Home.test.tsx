@@ -3,6 +3,7 @@ import { screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { expect, it } from 'vitest';
 import { services } from '../../data/services';
+import { team } from '../../data/team';
 import { renderApp } from '../../test/renderApp';
 
 it('opens with a banner that has no logo and has both sports right under it', () => {
@@ -46,4 +47,9 @@ it('leads with the services and links each one to its details', () => {
 it('keeps every section straight: no slanted cuts or stripes', () => {
   const css = readFileSync('src/styles/global.css', 'utf8');
   expect(css).not.toMatch(/polygon\(|\d+deg, var|^\s*rotate:|skew/m);
+});
+
+it('leaves the team to the About page', () => {
+  renderApp('/');
+  team.forEach(({ name }) => expect(screen.queryByText(name)).toBeNull());
 });

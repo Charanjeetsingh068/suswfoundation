@@ -14,3 +14,17 @@ it('keeps the title, the index and the panels in one section', async () => {
   await userEvent.click(within(index).getByRole('button', { name: main[2].title }));
   expect(window.scrollTo).toHaveBeenCalled();
 });
+
+it('ends with the last service: no extra strip under it', () => {
+  renderApp('/');
+  expect(within(screen.getByRole('region', { name: 'Our services' })).queryByText(/we also work on/i)).toBeNull();
+});
+it('opens one service at a time on a phone, the first to begin with', async () => {
+  renderApp('/');
+  const section = within(screen.getByRole('region', { name: 'Our services' }));
+  const [first, , third] = services.filter(({ onHome }) => onHome).map(({ title }) => section.getByRole('button', { name: `Show ${title}` }));
+  expect(first).toHaveAttribute('aria-expanded', 'true');
+  await userEvent.click(third);
+  expect(third).toHaveAttribute('aria-expanded', 'true');
+  expect(first).toHaveAttribute('aria-expanded', 'false');
+});

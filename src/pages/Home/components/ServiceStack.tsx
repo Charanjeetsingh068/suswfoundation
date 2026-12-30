@@ -1,3 +1,4 @@
+import { ChevronDown } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Ball from '../../../components/drawings/Ball';
@@ -6,7 +7,6 @@ import SectionHeading from '../../../components/ui/SectionHeading';
 import { services } from '../../../data/services';
 
 const main = services.filter(({ onHome }) => onHome);
-const rest = services.filter(({ onHome }) => !onHome);
 /** Height of the sticky header; the panels stop under it. */
 const HEADER = 92;
 
@@ -24,6 +24,8 @@ function starts(list: HTMLElement): number[] {
 export default function ServiceStack() {
   const list = useRef<HTMLOListElement>(null);
   const [current, setCurrent] = useState(0);
+  /** On a phone the services are four rows, and this one is open. */
+  const [open, setOpen] = useState(0);
 
   useEffect(() => {
     let frame = 0;
@@ -60,8 +62,9 @@ export default function ServiceStack() {
         </div>
       </div>
       <ol className="stack" aria-label="Our services" ref={list}>
-        {main.map(({ slug, title, short, includes, photo }) => (
-          <li key={slug}>
+        {main.map(({ slug, title, short, includes, photo }, i) => (
+          <li key={slug} className={i === open ? 'is-open' : undefined}>
+            <button type="button" className="stack__toggle" aria-label={`Show ${title}`} aria-expanded={i === open} onClick={() => setOpen(i)}><ChevronDown aria-hidden="true" /></button>
             <div className="stack__words">
               <h3>{title}</h3>
               <p>{short}</p>
@@ -72,7 +75,6 @@ export default function ServiceStack() {
           </li>
         ))}
       </ol>
-      <p className="services__more">We also work on {rest.map(({ slug, title }, i) => <span key={slug}>{i > 0 && ' and '}<Link to={`/services#${slug}`}>{title.toLowerCase()}</Link></span>)}.</p>
     </section>
   );
 }

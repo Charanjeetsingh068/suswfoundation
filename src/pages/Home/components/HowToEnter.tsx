@@ -73,7 +73,7 @@ export default function HowToEnter() {
             <li className="steps__step">
               <Mark />
               <h3>Choose</h3>
-              <p>Tap a picture above: yourself, or your team.</p>
+              <p>Pick one above: yourself, or your team.</p>
               <ul className="steps__rows">{know.map((line) => <li key={line}>{line}</li>)}</ul>
             </li>
             <li className="steps__step">
