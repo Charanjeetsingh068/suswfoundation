@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest';
 import { events } from './events';
-import { photos } from './gallery';
+import { photos } from './photos';
 import { athleticsResults, cricketFixtures } from './results';
 import { allPaths, pageMeta } from './seo';
 
@@ -21,5 +21,9 @@ it('links every result to a real event', () => {
   [...athleticsResults, ...cricketFixtures].forEach((row) => expect(slugs).toContain(row.eventSlug));
 });
 it('describes every photo', () => {
-  photos.forEach((photo) => expect(photo.alt.length).toBeGreaterThan(10));
+  Object.values(photos).forEach((photo) => {
+    expect(photo.alt.length).toBeGreaterThan(10);
+    expect(photo.src, photo.name).toBeTruthy();
+    expect(photo.small, photo.name).toBeTruthy();
+  });
 });

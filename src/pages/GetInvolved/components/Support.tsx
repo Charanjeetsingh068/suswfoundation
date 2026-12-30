@@ -1,7 +1,8 @@
 import { useState } from 'react';
-import HeadArt from '../../../components/drawings/HeadArt';
+import Picture from '../../../components/media/Picture';
 import Button from '../../../components/ui/Button';
 import SectionHeading from '../../../components/ui/SectionHeading';
+import { photos } from '../../../data/photos';
 import { donationAmounts } from '../../../data/sponsors';
 import { site } from '../../../data/site';
 import { rupees } from '../../../utils/format';
@@ -15,7 +16,7 @@ export default function Support() {
 
   return (
     <section className="duo duo--navy">
-      <div className="duo__art duo__art--track" aria-hidden="true"><div data-drift="10"><HeadArt art="relay" /></div></div>
+      <div className="duo__photo" data-motion="settle"><Picture photo={photos.sunrise} /></div>
       <div className="duo__text">
         <div>
           <SectionHeading title="Help a player">Our deed lets us spend support only on the aims of the trust.</SectionHeading>

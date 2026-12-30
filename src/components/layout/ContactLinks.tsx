@@ -1,3 +1,4 @@
+import { Fragment } from 'react';
 import { Mail, Phone } from 'lucide-react';
 import { site } from '../../data/site';
 
@@ -13,7 +14,7 @@ export default function ContactLinks({ phone = site.phone, email = site.email }:
       {rows.map(({ label, value, href, Icon }) => (
         <li key={label}>
           {value ? (
-            <a href={href}><Icon aria-hidden="true" /><span>{value}</span></a>
+            <a href={href} aria-label={value}><Icon aria-hidden="true" /><span>{value.split('@').map((part, i) => <Fragment key={part}>{i > 0 && <><wbr />@</>}{part}</Fragment>)}</span></a>
           ) : (
             <div><Icon aria-hidden="true" /><span>{label}: TBA</span></div>
           )}

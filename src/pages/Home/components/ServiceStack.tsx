@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Ball from '../../../components/drawings/Ball';
-import ServiceArt from '../../../components/drawings/ServiceArt';
+import Picture from '../../../components/media/Picture';
 import SectionHeading from '../../../components/ui/SectionHeading';
 import { services } from '../../../data/services';
 
@@ -60,15 +60,15 @@ export default function ServiceStack() {
         </div>
       </div>
       <ol className="stack" aria-label="Our services" ref={list}>
-        {main.map(({ slug, title, short, includes }) => (
+        {main.map(({ slug, title, short, includes, photo }) => (
           <li key={slug}>
             <div className="stack__words">
               <h3>{title}</h3>
               <p>{short}</p>
               <ul className="stack__list">{includes.map((item) => <li key={item}>{item}</li>)}</ul>
-              <Link className="text-link" to={`/services#${slug}`}>{title}: details and how to ask</Link>
+              <Link className="text-link" to={`/services#${slug}`} aria-label={`${title}: details and how to ask`}>Details and how to ask</Link>
             </div>
-            <div className="stack__art" aria-hidden="true"><ServiceArt slug={slug} /></div>
+            <div className="stack__photo"><Picture photo={photo} sizes="(min-width: 1024px) 34vw, (min-width: 640px) 50vw, 82vw" /></div>
           </li>
         ))}
       </ol>

@@ -6,7 +6,7 @@ import { policies } from './data/policies';
 
 export type Pages = Record<
   | 'Home' | 'About' | 'Athletics' | 'Cricket' | 'Events' | 'EventDetail' | 'Register' | 'Results'
-  | 'Services' | 'GetInvolved' | 'Media' | 'NewsDetail' | 'Contact' | 'PolicyPage' | 'NotFound',
+  | 'Services' | 'GetInvolved' | 'Gallery' | 'Media' | 'NewsDetail' | 'Contact' | 'PolicyPage' | 'NotFound',
   ComponentType
 >;
 
@@ -51,6 +51,7 @@ export default function App({ pages: P }: { pages: Pages }) {
           <Route path="/register" element={<P.Register />} />
           <Route path="/results" element={<P.Results />} />
           <Route path="/get-involved" element={<P.GetInvolved />} />
+          <Route path="/gallery" element={<P.Gallery />} />
           <Route path="/media" element={<P.Media />} />
           <Route path="/news/:slug" element={<P.NewsDetail />} />
           <Route path="/contact" element={<P.Contact />} />

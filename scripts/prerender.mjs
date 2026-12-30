@@ -1,6 +1,6 @@
 // Turns every page into a ready HTML file, so search engines and WhatsApp previews see full content.
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
-import { allPaths, buildRobots, buildSitemap, render, site } from '../dist-ssr/entry-server.js';
+import { allPaths, buildRobots, buildSitemap, render, samples, site } from '../dist-ssr/entry-server.js';
 
 const template = await readFile('dist/index.html', 'utf8');
 const page = (path) => {
@@ -21,6 +21,8 @@ if (sitemap) await writeFile('dist/sitemap.xml', sitemap);
 else console.warn('No domain in src/data/site.ts: sitemap.xml and canonical links were left out.');
 
 if (/0{5}/.test(site.phone) || site.email.endsWith('@example.com')) console.warn('DUMMY phone or email in src/data/site.ts: replace before going live.');
+
+if (samples.length) console.warn(`${samples.length} SAMPLE photos with a watermark: replace them before going live (docs/PHOTOS.md).`);
 
 await rm('dist-ssr', { recursive: true });
 console.log(`${allPaths.length} pages written.`);

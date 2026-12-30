@@ -1,15 +1,37 @@
 import { readFileSync } from 'node:fs';
 import { screen, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { expect, it } from 'vitest';
 import { services } from '../../data/services';
 import { renderApp } from '../../test/renderApp';
 
-it('opens with a banner that has no logo and leads to both sports', () => {
+it('opens with a banner that has no logo and has both sports right under it', () => {
   const { container } = renderApp('/');
   const hero = container.querySelector<HTMLElement>('.hero')!;
-  expect(hero.querySelector('img')).toBeNull();
-  expect(within(hero).getByRole('link', { name: 'Athletics' })).toHaveAttribute('href', '/athletics');
-  expect(within(hero).getByRole('link', { name: 'Cricket' })).toHaveAttribute('href', '/cricket');
+  expect(within(hero).queryByRole('img', { name: /emblem|foundation/i })).toBeNull();
+  expect(within(hero).getByRole('button', { name: /play film/i })).toBeInTheDocument();
+  const row = within(container.querySelector<HTMLElement>('.glance')!);
+  expect(row.getByRole('link', { name: 'Athletics' })).toHaveAttribute('href', '/athletics');
+  expect(row.getByRole('link', { name: 'Cricket' })).toHaveAttribute('href', '/cricket');
+});
+
+it('stays short: three questions, and a way to the rest and to the gallery', () => {
+  const { container } = renderApp('/');
+  expect(container.querySelectorAll('.faq details')).toHaveLength(3);
+  expect(screen.getByRole('link', { name: 'All questions' })).toHaveAttribute('href', '/services#questions');
+  expect(screen.getByRole('link', { name: 'Open the gallery' })).toHaveAttribute('href', '/gallery');
+});
+
+it('opens a gallery photo large with one tap', async () => {
+  renderApp('/');
+  await userEvent.click(screen.getAllByRole('button', { name: /open photo/i })[0]);
+  expect(screen.getByRole('dialog', { name: 'Photo' })).toBeInTheDocument();
+});
+
+it('has a way in for people who want to help a player', () => {
+  renderApp('/');
+  const strip = within(screen.getByRole('region', { name: 'Support a player' }));
+  expect(strip.getByRole('link', { name: 'How to support' })).toHaveAttribute('href', '/get-involved');
 });
 
 it('leads with the services and links each one to its details', () => {

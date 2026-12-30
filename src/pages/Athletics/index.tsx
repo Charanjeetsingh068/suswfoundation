@@ -11,6 +11,7 @@ import RunOrder from '../../components/ui/RunOrder';
 import SectionHeading from '../../components/ui/SectionHeading';
 import Seo from '../../components/ui/Seo';
 import { eventsBySport } from '../../data/events';
+import { photos } from '../../data/photos';
 import { athleticsGuide } from '../../data/sports';
 import { contactLink } from '../../data/topics';
 import AgeGroups from './components/AgeGroups';
@@ -22,7 +23,7 @@ export default function Athletics() {
     <>
       <Seo />
       <PageHead
-        art="runner"
+        photo={photos.runner}
         title="Athletics in Ambala"
         crumb="Athletics"
         facts={[['3 events', '100 m, 200 m, long jump'], ['Under 12 to 20', 'five age groups'], ['Boys and girls', 'separate events'], ['Open Ground', 'Ambala']]}

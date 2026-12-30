@@ -17,7 +17,7 @@ export default function FloatingActions({ number = site.whatsapp }: { number?: s
   };
 
   return (
-    <div className={`floating${aboveBar ? ' floating--above-bar' : ''}`}>
+    <div className={`floating${aboveBar ? ' floating--above-bar' : ''}${scrolled ? '' : ' floating--start'}`}>
       {scrolled && (
         <button className="floating__top" type="button" aria-label="Back to top" onClick={toTop}>
           <ArrowUp aria-hidden="true" />

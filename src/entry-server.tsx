@@ -6,6 +6,7 @@ import App from './App';
 import { eagerPages } from './routes/eagerPages';
 
 export { allPaths } from './data/seo';
+export { samples } from './data/gallery';
 export { site } from './data/site';
 export { buildRobots, buildSitemap } from './utils/sitemap';
 

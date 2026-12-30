@@ -1,22 +1,21 @@
-import HeadArt from '../../components/drawings/HeadArt';
-import Runner from '../../components/drawings/Runner';
-import ScaleBars from '../../components/drawings/ScaleBars';
-import AskPanel from '../../components/ui/AskPanel';
+import { Link } from 'react-router-dom';
 import CtaBand from '../../components/ui/CtaBand';
 import Faq from '../../components/ui/Faq';
 import SectionHeading from '../../components/ui/SectionHeading';
 import Seo from '../../components/ui/Seo';
+import { photos } from '../../data/photos';
 import { generalQuestions } from '../../data/services';
 import { site } from '../../data/site';
 import { contactLink } from '../../data/topics';
 import AtAGlance from './components/AtAGlance';
+import GalleryPreview from './components/GalleryPreview';
 import Hero from './components/Hero';
 import HowToEnter from './components/HowToEnter';
 import Legacy from './components/Legacy';
-import Programme from './components/Programme';
 import ServiceStack from './components/ServiceStack';
 import SponsorNames from './components/SponsorNames';
-import SportBlock from './components/SportBlock';
+import SupportStrip from './components/SupportStrip';
+import SportScene from './components/SportScene';
 
 const organization = {
   '@type': 'SportsOrganization',
@@ -41,33 +40,30 @@ export default function Home() {
       <Hero />
       <AtAGlance />
       <ServiceStack />
-      <Programme />
-      <SportBlock
+      <SportScene
+        photo={photos.runners}
         title="Two sprints and a jump"
-        text="For boys and girls, Under 12 to Under 20. Here is how far each event is, all drawn to one scale."
-        ground="track"
-        art={<div data-drift="12"><Runner who="woman" echoes={3} /></div>}
+        text="The 100 m, the 200 m and the long jump, for boys and girls from Under 12 to Under 20. You enter for yourself; no club is needed."
         links={[{ label: 'All about athletics', to: '/athletics' }, { label: 'Register as an athlete', to: contactLink('athletics') }]}
-      >
-        <ScaleBars />
-      </SportBlock>
-      <SportBlock
+      />
+      <SportScene
+        flip
+        photo={photos.batter}
         title="Bring your team"
-        text="A tournament for local sides. One captain, one form, and we take it from there."
-        ground="wicket"
-        art={<HeadArt art="cricket" />}
-        checks={['Team name and village or city', 'Captain’s name and mobile number', 'The names of your players']}
+        text="A tournament for local sides on an open ground. The captain sends one form with the names of the players."
         links={[{ label: 'All about cricket', to: '/cricket' }, { label: 'Enter a cricket team', to: contactLink('cricket') }]}
       />
       <HowToEnter />
+      <GalleryPreview />
+      <SupportStrip />
       <Legacy />
       <section className="section">
-        <div className="wrap split split--ask">
+        <div className="wrap split">
           <div>
             <SectionHeading title="Common questions" />
-            <AskPanel />
+            <p><Link className="text-link" to="/services#questions">All questions</Link></p>
           </div>
-          <Faq items={generalQuestions} />
+          <Faq items={generalQuestions.filter(({ onHome }) => onHome)} />
         </div>
       </section>
       <SponsorNames />

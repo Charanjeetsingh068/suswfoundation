@@ -25,7 +25,23 @@ it('has a footer with the logo, the services, the office and every page', () => 
   const footer = within(screen.getByRole('contentinfo'));
   expect(footer.getByRole('img', { name: site.name })).toBeInTheDocument();
   expect(footer.getByRole('navigation', { name: /services/i })).toBeInTheDocument();
-  expect(footer.getByRole('link', { name: 'Results' })).toHaveAttribute('href', '/results');
+  const maker = footer.getByRole('link', { name: 'Entec Media' });
+  expect(maker).toHaveAttribute('href', 'https://entecmedia.com/');
+  expect(maker).toHaveAttribute('rel', expect.stringContaining('noopener'));
+  expect(footer.getByRole('link', { name: 'Gallery' })).toHaveAttribute('href', '/gallery');
   expect(footer.getByText(new RegExp(site.address.street))).toBeInTheDocument();
   expect(footer.getByRole('link', { name: new RegExp(site.email) })).toBeInTheDocument();
+});
+
+it('claims no yearly audit before the first one, and no tax benefit', () => {
+  paths.forEach((path) => {
+    const { container, unmount } = renderApp(path);
+    expect(container.textContent).not.toMatch(/accounts audited every year|audited yearly|audits its accounts/i);
+    unmount();
+  });
+});
+it('names the trust documents and says which are still to come', () => {
+  renderApp('/about');
+  const list = within(screen.getByRole('list', { name: 'Trust documents' }));
+  ['Trust deed', 'Registration certificate', '12A and 80G', 'Audit report'].forEach((name) => expect(list.getByRole('heading', { name })).toBeInTheDocument());
 });

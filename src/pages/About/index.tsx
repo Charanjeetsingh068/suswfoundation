@@ -6,6 +6,7 @@ import SectionHeading from '../../components/ui/SectionHeading';
 import Seo from '../../components/ui/Seo';
 import { aims } from '../../data/legacy';
 import { addressLine, site } from '../../data/site';
+import Documents from './components/Documents';
 import LifeDates from './components/LifeDates';
 import TeamList from './components/TeamList';
 
@@ -17,7 +18,7 @@ export default function About() {
         art="portrait"
         title="The legacy of Shaheed Udham Singh"
         crumb="About"
-        facts={[['Public trust', 'not for profit'], ['Ambala', 'where it was founded'], ['All of India', 'area of work'], ['Audited yearly', 'by a chartered accountant']]}
+        facts={[['Public trust', 'not for profit'], ['Ambala', 'where it was founded'], ['All of India', 'area of work'], ['Yearly audit', 'required by our deed']]}
       >
         <p>He waited twenty-one years to answer for Jallianwala Bagh. We carry his name onto the sports field.</p>
       </PageHead>
@@ -39,10 +40,16 @@ export default function About() {
               ['Founded', 'Ambala, 2026'],
               ['Regd. No.', site.regdNo],
               ['Area of work', 'All of India'],
-              ['Accounts', 'Audited every year by a chartered accountant, as the deed requires'],
+              ['Accounts', 'The deed requires a yearly audit by a chartered accountant'],
               ['Office', addressLine],
             ]}
           /></div>
+        </div>
+      </section>
+      <section className="section section--white">
+        <div className="wrap">
+          <SectionHeading title="Trust documents">What we can show today, and what is still to come.</SectionHeading>
+          <Documents />
         </div>
       </section>
       <CtaBand title="Join us at the ground" text="See what we can do for a player, a parent or a team." to="/services" label="See our services" />

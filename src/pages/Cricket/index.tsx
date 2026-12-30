@@ -11,6 +11,7 @@ import RunOrder from '../../components/ui/RunOrder';
 import SectionHeading from '../../components/ui/SectionHeading';
 import Seo from '../../components/ui/Seo';
 import { eventsBySport } from '../../data/events';
+import { photos } from '../../data/photos';
 import { cricketGuide } from '../../data/sports';
 import { contactLink } from '../../data/topics';
 
@@ -21,7 +22,7 @@ export default function Cricket() {
     <>
       <Seo />
       <PageHead
-        art="cricket"
+        photo={photos.match}
         title="Cricket tournaments in Ambala"
         crumb="Cricket"
         facts={[['Team entry', 'one form, by the captain'], ['11 a side', 'plus your reserves'], ['Local teams', 'villages, schools, clubs'], ['Open Ground', 'Ambala']]}

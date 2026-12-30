@@ -1,26 +1,36 @@
-# Photos: slot numbers and how to swap them
+# Photos and the film: sample files and how to swap them
 
-**Not in use now.** The owner went back to the design with drawings (2026-12-29), so the photo files were taken out of `src`. This list is kept for the numbers and sources only.
+All of these are watermarked samples from Envato (owner, 2026-12-29), for looking at the design only. **Replace every one with a licensed file or our own photo before the site goes live.** `npm run build` lists how many are left. They are not our own events or players, so each shows "Sample photo".
+Our matches are played on open grounds: no indoor nets, turf boxes or stadium lights in the pictures.
 
-All photos below are CC0 (free to use, no watermark, no credit needed), found through openverse.org. They show grounds and equipment, not our own events or players. The owner wants to swap some for high-resolution photos from magnific.com (Freepik); its site does not allow automated search, so pick them by hand and write their number in the last column.
+| File in `images/photos/` | Where it shows | Envato ID | Address |
+|---|---|---|---|
+| `batter-and-bowler.jpg` | Home banner (film and its still), Gallery | 6X96YTM | https://elements.envato.com/bowler-delivering-ball-during-cricket-match-6X96YTM |
+| `cricket-from-above.jpg` | Gallery (still of the second film) | H79SM3M | https://elements.envato.com/a-drone-shot-of-cricket-players-playing-a-practice-H79SM3M |
+| `runners-on-the-ridge.jpg` | Home athletics, Gallery | 3BQQ8P3 | https://elements.envato.com/group-of-runners-training-in-a-park-side-view-3BQQ8P3 |
+| `batter-on-an-open-ground.jpg` | Home cricket, Gallery | AZASGBE | https://elements.envato.com/player-batting-while-playing-cricket-on-field-AZASGBE |
+| `runner-on-the-grass.jpg` | Athletics header, Home: how to enter, Gallery | A3ZA97H | https://elements.envato.com/healthy-morning-running-male-athlete-on-the-green--A3ZA97H |
+| `match-in-play.jpg` | Cricket header, Home: how to enter, Gallery | WQMUL8B | https://elements.envato.com/cricket-match-at-grassy-field-WQMUL8B |
+| `long-jump.jpg` | Home and Services: competitions, Gallery | 33J64K7 | https://elements.envato.com/long-jump-athlete-in-the-air-33J64K7 |
+| `running-shoes-on-grass.jpg` | Home and Services: coaching, Gallery | ELJ8DNE | https://elements.envato.com/running-is-always-a-great-exercise-ELJ8DNE |
+| `bat-ball-and-helmet.jpg` | Home and Services: player support, Gallery | XHELEEJ | https://elements.envato.com/cricket-equipments-on-green-grass-XHELEEJ |
+| `knee-bandage.jpg` | Home and Services: injury help | PTUPYSF | https://elements.envato.com/sprain-PTUPYSF |
+| `para-long-jump.jpg` | Services: sport for everyone, Gallery | 89AVMT3 | https://elements.envato.com/front-view-of-sport-man-athlete-prosthesis-legs-ju-89AVMT3 |
+| `matches-on-the-maidan.jpg` | Gallery header, Services: community | BVQT5V8 | https://elements.envato.com/cricket-players-enjoying-a-game-on-a-hazy-morning--BVQT5V8 |
+| `run-out.jpg` | Home gallery strip, Gallery | L8GQ4BU | https://elements.envato.com/cricketers-L8GQ4BU |
+| `two-runners-at-sunrise.jpg` | Home gallery strip, Get involved, Gallery | 9GMTJCZ | https://elements.envato.com/two-people-enjoying-a-run-in-the-serene-outdoors-a-9GMTJCZ |
+| `helmet-on-the-field.jpg` | Home gallery strip, Gallery | MKF2CFR | https://elements.envato.com/a-cricket-helmet-rests-on-a-lush-green-field-MKF2CFR |
+| `batter-waiting.jpg` | Home gallery strip, Gallery | NDZH6MS | https://elements.envato.com/side-view-of-cricket-player-batting-while-playing--NDZH6MS |
+| `ball-on-the-grass.jpg` | Home gallery strip, Gallery | UUW38X9 | https://elements.envato.com/red-cricket-ball-seen-on-grass-UUW38X9 |
 
-| Slot | File in `src/assets/images/photos/` | Where it shows | Search words for Magnific | Source now | Magnific number |
-|---|---|---|---|---|---|
-| P01 | `start-line-1200.webp`, `start-line-640.webp` | Not in a header now; free for use | running track lane numbers start line | https://www.rawpixel.com/image/3283350/free-photo-image-track-running-athletic | |
-| P02 | `cricket-ball-1200.webp`, `cricket-ball-640.webp` | Results (scorecard), News | hand holding red cricket ball | https://www.rawpixel.com/image/5927134/photo-image-public-domain-hand-person | |
-| P03 | `bend-arrows-1200.webp`, `bend-arrows-640.webp` | Not used now | running track bend close up | https://stocksnap.io/photo/track-field-9UFYJ2MX5M | |
-| P04 | `lane-corner-1200.webp`, `lane-corner-640.webp` | Athletics ticket | track lane numbers top view | https://www.rawpixel.com/image/5905245/photo-image-public-domain-blue-line | |
-| P05 | `blue-lane-1200.webp`, `blue-lane-640.webp` | Home athletics half, Register | blue running track lane one | https://www.rawpixel.com/image/5923525/photo-image-public-domain-blue-line | |
-| P06 | `evening-ground-1200.webp`, `evening-ground-640.webp` | Home cricket half, Cricket ticket, Register, community service | cricket ground stumps evening india | https://wordpress.org/photos/photo/73569d3f38/ | |
-| P07 | `worn-lanes-1200.webp`, `worn-lanes-640.webp` | Coaching service, News | running track finish line | https://www.rawpixel.com/image/5803558/photo-image-public-domain-line-rug | |
-| P08 | `mist-lanes-1200.webp`, `mist-lanes-640.webp` | Home banner track | running track morning fog | https://www.rawpixel.com/image/5921881/photo-image-public-domain-line-free | |
-| P09 | `starting-blocks-1200.webp`, `starting-blocks-640.webp` | Sport for everyone, Help a player | para athlete running blade starting blocks | https://www.rawpixel.com/image/3388430/free-photo-image-shoe-handicap-running-track-2015-department-defense-warrior-games | |
-| P10 | `stadium-track-1200.webp`, `stadium-track-640.webp` | Competitions service, News header | athletics stadium track field | https://stocksnap.io/photo/track-field-FS9BIZ43US | |
-| P11 | `start-1500-1200.webp`, `start-1500-640.webp` | Results, News | track start line close up | https://stocksnap.io/photo/running-track-TTPC0MC6RF | |
+Films, each with the same Envato address as its still:
+- `images/videos/batter-and-bowler.mp4`: Home banner and Gallery, 6X96YTM (seconds 1.3 to 10.8 of the clip).
+- `images/videos/cricket-from-above.mp4`: Gallery, H79SM3M.
 
 ## To swap one
-1. Use a licensed file without a watermark, at least 1600px wide. Turn on the "exclude AI-generated" filter.
-2. Save it as WebP at 1200px and 640px wide under the same two names, under about 130 KB.
-3. If its shape or subject changed, update width, height and alt text in `src/data/images.ts` (`photos`).
+1. Put the new file in `images/photos/` under the **same name** (.jpg, .png or .webp; delete the old one). At least 1200px wide, main subject near the middle. Film: same name in `images/videos/`, .mp4, 960px wide, 10 to 15 seconds, no sound, under 2.5 MB.
+2. Run `npm run photos`. It cuts and shrinks everything for the site.
+3. In `src/data/photos.ts` delete the Envato address at the end of that line, so "Sample photo" goes away. If the picture shows something else, change its caption and description there too.
 
-Our own photos from the ground are better than any of these. Avoid stock faces: visitors would take them for our players.
+To add a new gallery photo: put it in `images/photos/`, run the command, add a line in `src/data/photos.ts` and its name to the list in `src/data/gallery.ts`.
+Photos of children need the written permission of a parent.

@@ -4,6 +4,8 @@ export type EventStatus = 'upcoming' | 'ongoing' | 'completed';
 export interface Question {
   question: string;
   answer: string;
+  /** Also asked on Home. */
+  onHome?: boolean;
 }
 
 export interface SportEvent {
@@ -57,15 +59,24 @@ export interface NewsItem {
 }
 
 export interface Photo {
+  name: string;
   src: string;
+  /** The same picture 640px wide, for phones. */
+  small: string;
   alt: string;
   width: number;
   height: number;
-  album: string;
+  album: 'Athletics' | 'Cricket' | 'Ground' | 'Care';
+  caption: string;
+  /** Keep this side when the box is narrower than the picture. */
+  keep?: 'left' | 'right';
+  /** Page of the stock picture, while this is only a sample. */
+  sample?: string;
 }
 
-export interface Video {
-  youtubeId: string;
+export interface Film {
+  src: string;
+  poster: Photo;
   title: string;
 }
 

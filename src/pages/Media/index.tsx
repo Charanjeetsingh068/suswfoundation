@@ -1,20 +1,15 @@
+import CtaBand from '../../components/ui/CtaBand';
 import PageHead from '../../components/ui/PageHead';
 import SectionHeading from '../../components/ui/SectionHeading';
 import Seo from '../../components/ui/Seo';
-import { photos, videos } from '../../data/gallery';
-import PhotoGrid from './components/PhotoGrid';
 import Stories from './components/Stories';
-import VideoList from './components/VideoList';
-
-/** Empty frames, one for each thing there will be to photograph. */
-const frames = ['100 m', '200 m', 'Long jump', 'Cricket'];
 
 export default function Media() {
   return (
     <>
       <Seo />
-      <PageHead art="camera" title="News and gallery" crumb="News">
-        <p>Announcements now. Photos and films from the ground once we have played.</p>
+      <PageHead art="camera" title="News from the foundation" crumb="News">
+        <p>What we are organising, and why we set up the trust.</p>
       </PageHead>
       <section className="section section--white">
         <div className="wrap">
@@ -22,22 +17,7 @@ export default function Media() {
           <Stories />
         </div>
       </section>
-      <section className="section">
-        <div className="wrap">
-          <SectionHeading title="Photos" />
-          {photos.length ? <PhotoGrid photos={photos} /> : (
-            <>
-              <ul className="frames" data-motion="shutter" aria-hidden="true">{frames.map((name) => <li key={name}>{name}</li>)}</ul>
-              <p className="notice">We publish photos from the ground after each event.</p>
-            </>
-          )}
-        </div>
-      </section>
-      {videos.length > 0 && (
-        <section className="section section--white">
-          <div className="wrap"><SectionHeading title="Videos" /><VideoList videos={videos} /></div>
-        </section>
-      )}
+      <CtaBand title="See the ground" text="Photos and films are in the gallery." to="/gallery" label="Open the gallery" />
     </>
   );
 }

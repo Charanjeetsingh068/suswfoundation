@@ -10,10 +10,11 @@ import EventDetail from '../pages/EventDetail';
 import Register from '../pages/Register';
 import Results from '../pages/Results';
 import GetInvolved from '../pages/GetInvolved';
+import Gallery from '../pages/Gallery';
 import Media from '../pages/Media';
 import NewsDetail from '../pages/NewsDetail';
 import Contact from '../pages/Contact';
 import PolicyPage from '../pages/PolicyPage';
 import NotFound from '../pages/NotFound';
 
-export const eagerPages: Pages = { Home, About, Services, Athletics, Cricket, Events, EventDetail, Register, Results, GetInvolved, Media, NewsDetail, Contact, PolicyPage, NotFound };
+export const eagerPages: Pages = { Home, About, Services, Athletics, Cricket, Events, EventDetail, Register, Results, GetInvolved, Gallery, Media, NewsDetail, Contact, PolicyPage, NotFound };

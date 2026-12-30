@@ -1,10 +1,13 @@
 import { render, screen } from '@testing-library/react';
+import { MemoryRouter } from 'react-router-dom';
 import { expect, it } from 'vitest';
 import AtAGlance from './AtAGlance';
 
-it('states four plain facts, each with one icon and nothing extra to read', () => {
-  const { container } = render(<AtAGlance />);
-  expect(screen.getAllByRole('term').map((term) => term.textContent)).toEqual(['Public charitable trust', 'Saha, Ambala', 'Boys and girls', 'Two sports']);
+it('says who we are, then four plain facts, each with one icon and a way to more', () => {
+  const { container } = render(<MemoryRouter><AtAGlance /></MemoryRouter>);
+  expect(screen.getAllByRole('term').map((term) => term.textContent)).toEqual(['Athletics', 'Cricket', 'Saha, Ambala', 'Two sports']);
   expect(screen.getAllByRole('definition')).toHaveLength(4);
-  expect(container.querySelectorAll('dt svg[aria-hidden="true"]')).toHaveLength(4);
+  expect(container.querySelectorAll('dt > a')).toHaveLength(4);
+  expect(screen.getByRole('link', { name: 'About the foundation' })).toHaveAttribute('href', '/about');
+  expect(container.querySelectorAll('dt > svg[aria-hidden="true"]')).toHaveLength(4);
 });

@@ -1,4 +1,5 @@
-import type { Question } from '../types';
+import type { Photo, Question } from '../types';
+import { photos } from './photos';
 
 export interface Service {
   slug: string;
@@ -9,12 +10,14 @@ export interface Service {
   includes: string[];
   whoFor: string;
   onHome?: boolean;
+  photo: Photo;
 }
 
 /** Work named in the trust deed (docs/FACTS.md). Keep to what the deed says; do not add results or numbers. */
 export const services: Service[] = [
   {
     slug: 'competitions',
+    photo: photos.longJump,
     title: 'Sports competitions',
     short: 'Athletics meets and cricket tournaments for local players.',
     intro: 'We organise athletics meets and cricket tournaments in Ambala, so that players from villages and towns can compete close to home under proper rules.',
@@ -24,6 +27,7 @@ export const services: Service[] = [
   },
   {
     slug: 'coaching',
+    photo: photos.shoes,
     title: 'Coaching and camps',
     short: 'Camps, workshops, academies and grounds for regular training.',
     intro: 'Competing once is not enough. Our aim is regular training: coaching camps and workshops first, then academies and grounds where players can train all year.',
@@ -33,6 +37,7 @@ export const services: Service[] = [
   },
   {
     slug: 'player-support',
+    photo: photos.kit,
     title: 'Support for talented players',
     short: 'Scholarships, kit, coaching and travel when money is the problem.',
     intro: 'Good players drop out because shoes, travel or coaching cost too much. This support is for talented players from families that cannot pay.',
@@ -42,6 +47,7 @@ export const services: Service[] = [
   },
   {
     slug: 'injury-care',
+    photo: photos.knee,
     title: 'Injury and medical help',
     short: 'Medical help, insurance guidance and the way back to sport.',
     intro: 'An injury should not end a sporting life. We help injured players find treatment, understand insurance and return to training.',
@@ -51,6 +57,7 @@ export const services: Service[] = [
   },
   {
     slug: 'inclusion',
+    photo: photos.paraJump,
     title: 'Sport for everyone',
     short: 'Women, rural youth and differently-abled people in sport.',
     intro: 'Sport in our name is open to all, whatever their caste, creed or region. We give special attention to people who are usually left out.',
@@ -59,6 +66,7 @@ export const services: Service[] = [
   },
   {
     slug: 'community',
+    photo: photos.maidan,
     title: 'Community welfare',
     short: 'Education, health, women and child welfare, rural development.',
     intro: 'The trust deed also covers welfare work outside sport. It guides what the foundation takes up as it grows.',
@@ -76,10 +84,10 @@ export const askSteps = [
 
 export const generalQuestions: Question[] = [
   { question: 'What does the foundation do?', answer: 'We organise athletics meets and cricket tournaments, and support players with coaching, kit, travel, scholarships and help after injury. The foundation is a public charitable trust and does not work for profit.' },
-  { question: 'Who can take part in your events?', answer: 'Athletics is for boys and girls from Under 12 to Under 20. Cricket is for teams; the captain fills in one form for everyone.' },
+  { onHome: true, question: 'Who can take part in your events?', answer: 'Athletics is for boys and girls from Under 12 to Under 20. Cricket is for teams; the captain fills in one form for everyone.' },
   { question: 'Where do you work?', answer: 'Our office is in Saha, Ambala, Haryana, and our events are held in Ambala. The trust deed allows us to work anywhere in India.' },
-  { question: 'How do I find out when the next event is?', answer: 'Send us a WhatsApp message. We share the date, the ground and the reporting time directly with players and captains.' },
-  { question: 'How can I ask for support for a player?', answer: 'Call or send a WhatsApp message with the player’s name, age, sport and what is needed. Please do not send Aadhaar numbers or identity documents.' },
+  { onHome: true, question: 'How do I find out when the next event is?', answer: 'Send us a WhatsApp message. We share the date, the ground and the reporting time directly with players and captains.' },
+  { onHome: true, question: 'How can I ask for support for a player?', answer: 'Call or send a WhatsApp message with the player’s name, age, sport and what is needed. Please do not send Aadhaar numbers or identity documents.' },
   { question: 'Can I book a ground?', answer: 'Send an enquiry from the Contact page with the sport, the day and the time. We reply and tell you what is possible.' },
   { question: 'Can a company or a shop sponsor an event?', answer: 'Yes. You can back a whole event, the playing kit, the boundary boards or a single match. Tell us what you have in mind and we will talk it through.' },
 ];

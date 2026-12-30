@@ -2,7 +2,7 @@
 
 Location: Ambala, Haryana. Never state fees, dates, prizes, team counts or a stadium (owner’s decision, see `docs/FACTS.md`).
 
-## 11 main pages
+## 12 main pages
 | Route | Title | H1 | Main phrase |
 |---|---|---|---|
 | `/` | Shaheed Udham Singh Sports Welfare Foundation (All India) | Athletics and Cricket in Ambala | foundation name |
@@ -14,7 +14,8 @@ Location: Ambala, Haryana. Never state fees, dates, prizes, team counts or a sta
 | `/register` | Athlete and Team Registration | Register for an Event | sports event registration ambala |
 | `/results` | Fixtures and Results | Fixtures and Results | event name + results |
 | `/get-involved` | Sponsor or Support Young Athletes | Sponsor or Support Us | sports sponsorship haryana |
-| `/media` | Sports News, Photos and Videos | News and Gallery | event name + photos |
+| `/media` | Sports News from Ambala | News from the Foundation | sports news ambala |
+| `/gallery` | Photos and Videos | Gallery | event name + photos |
 | `/contact` | Contact Us, Saha, Ambala | Contact the Foundation | foundation name + contact |
 
 Every title except Home ends with " | Shaheed Udham Singh Foundation".
@@ -31,7 +32,8 @@ Templates, not counted: `/events/:slug`, `/news/:slug`, five policy pages, 404.
 - Register: Register as an athlete or enter your cricket team in Ambala. See what to keep ready, how to send your entry and what happens next.
 - Results: Results of our athletics and cricket events in Ambala, and how to read them: times, distances, scores and net run rate.
 - Get involved: Sponsor an event or help young athletes and cricketers with kit, coaching and travel. See where your name goes and what support pays for.
-- Media: News, photos and videos from the foundation's athletics and cricket events in Ambala.
+- Media: News from the foundation: the athletics meets and cricket tournaments we organise in Ambala, and why we set up a sports trust.
+- Gallery: Photos and videos of athletics and cricket on open grounds. Filter by sport, open a picture large and swipe through the rest.
 - Contact: Call, WhatsApp or visit our office in Saha, Ambala about events, registration or sponsorship.
 
 ## Markup

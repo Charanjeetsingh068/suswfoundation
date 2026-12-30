@@ -26,7 +26,7 @@ export const news: NewsItem[] = [
       'Shaheed Udham Singh Sports Welfare Foundation (All India) is a public charitable trust, set up in Ambala by nine founding members.',
       'Its deed names the work: competitions and coaching camps, scholarships and kit for talented players from weaker sections, and medical help for those who are injured.',
       'It also asks us to include women, rural youth and differently-abled people, whatever their caste, creed or region.',
-      'The trust does not work for profit. A chartered accountant audits its accounts every year, as the deed requires.',
+      'The trust does not work for profit. The deed requires a chartered accountant to audit the accounts every year.',
     ],
   },
 ];

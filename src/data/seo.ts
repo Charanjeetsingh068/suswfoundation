@@ -18,7 +18,8 @@ export const pageMeta: Record<string, PageMeta> = {
   '/register': { title: 'Athlete and Team Registration', description: 'Register as an athlete or enter your cricket team in Ambala. See what to keep ready, how to send your entry and what happens next.' },
   '/results': { title: 'Fixtures and Results', description: 'Results of our athletics and cricket events in Ambala, and how to read them: times, distances, scores and net run rate.' },
   '/get-involved': { title: 'Sponsor or Support Young Athletes', description: 'Sponsor an event or help young athletes and cricketers with kit, coaching and travel. See where your name goes and what support pays for.' },
-  '/media': { title: 'Sports News, Photos and Videos', description: "News, photos and videos from the foundation's athletics and cricket events in Ambala." },
+  '/media': { title: 'Sports News from Ambala', description: 'News from the foundation: the athletics meets and cricket tournaments we organise in Ambala, and why we set up a sports trust.' },
+  '/gallery': { title: 'Photos and Videos', description: 'Photos and videos of athletics and cricket on open grounds. Filter by sport, open a picture large and swipe through the rest.' },
   '/contact': { title: 'Contact Us, Saha, Ambala', description: 'Call, WhatsApp or visit our office in Saha, Ambala about events, registration or sponsorship.' },
 };
 

@@ -13,7 +13,7 @@ export default function GetInvolved() {
         art="jersey"
         title="Sponsor or support us"
         crumb="Get involved"
-        facts={[['Sponsor', 'an event, a kit or a match'], ['Support', 'a player who cannot pay'], ['Audited', 'accounts, every year'], ['Not for profit', 'a public charitable trust']]}
+        facts={[['Sponsor', 'an event, a kit or a match'], ['Support', 'a player who cannot pay'], ['Yearly audit', 'required by our deed'], ['Not for profit', 'a public charitable trust']]}
       >
         <p>Put your name on an event, or help a player get to the start line.</p>
       </PageHead>

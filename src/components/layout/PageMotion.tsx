@@ -30,8 +30,12 @@ export default function PageMotion() {
         // Artwork tied to the scroll: sideways drift in percent, or turning in degrees.
         // A page header is on screen from the start, so its artwork begins at rest.
         const scrub = (el: Element) => ({ trigger: el.closest('section, header') ?? el, start: el.closest('header, .hero') ? 'top top' : 'top bottom', end: 'bottom top', scrub: 0.5 });
-        document.querySelectorAll<HTMLElement>('main [data-drift]').forEach((el) => {
+        document.querySelectorAll<HTMLElement>('main [data-drift], .site-footer [data-drift]').forEach((el) => {
           gsap.to(el, { xPercent: Number(el.dataset.drift), ease: 'none', scrollTrigger: scrub(el) });
+        });
+        // The banner film comes closer as the page leaves it.
+        document.querySelectorAll<HTMLElement>('main [data-zoom] img, main [data-zoom] video').forEach((el) => {
+          gsap.to(el, { scale: 1.18, transformOrigin: '50% 100%', ease: 'none', scrollTrigger: scrub(el) });
         });
         document.querySelectorAll<SVGElement | HTMLElement>('main [data-spin]').forEach((el) => {
           const isHand = el.matches('.stopwatch__hand');

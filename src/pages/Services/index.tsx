@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import ServiceArt from '../../components/drawings/ServiceArt';
+import Picture from '../../components/media/Picture';
 import AskPanel from '../../components/ui/AskPanel';
 import Button from '../../components/ui/Button';
 import CheckList from '../../components/ui/CheckList';
@@ -33,11 +33,11 @@ export default function Services() {
             <ul>{services.map(({ slug, title }) => <li key={slug}><Link to={`/services#${slug}`}>{title}</Link></li>)}</ul>
           </nav>
           <div className="service-list">
-            {services.map(({ slug, title, intro, includes, whoFor }) => {
+            {services.map(({ slug, title, intro, includes, whoFor, photo }) => {
               const topic = topicFor[slug] ?? 'support';
               return (
                 <article key={slug} id={slug} className="service">
-                  <div className="service__art" aria-hidden="true"><ServiceArt slug={slug} /></div>
+                  <div className="service__photo" data-motion="settle"><Picture photo={photo} sizes="(min-width: 1024px) 32vw, 100vw" /></div>
                   <div className="service__text">
                     <h2>{title}</h2>
                     <p className="service__intro">{intro}</p>
@@ -59,7 +59,7 @@ export default function Services() {
           <RunOrder steps={askSteps} label="How to ask for help" />
         </div>
       </section>
-      <section className="section">
+      <section className="section" id="questions">
         <div className="wrap split split--ask">
           <div>
             <SectionHeading title="Common questions" />

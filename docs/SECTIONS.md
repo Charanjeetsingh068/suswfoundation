@@ -12,25 +12,30 @@ Hide a section that has no real content yet (testimonials, sponsors, counters, n
 ## Sections by page
 The site is information first (owner, 2026-12-29). No event dates, team counts, prizes, fees or "TBA" on any page; `src/links.test.tsx` guards this. People ask for the date on WhatsApp.
 Services come from the trust deed and live in `src/data/services.ts`.
-1. Home: Hero > Who we are (4 facts with outline icons in one plain open row; the owner found boxes and hanging cards too much) > Our services (one section: title and index stay on the left with a ball marking the service on show, 4 panels slide over each other beside them) > Programme line > Athletics half (distances to scale) > Cricket half (what a team needs) > How to enter > Legacy (public domain photograph in a turban, Punjab State Archives; owner, 2026-12-29, four years on a line) > Common questions (with the Ask us panel under the title) > Sponsors (once there are any) > Final CTA
-2. About: Head > Life in four moments > Aims > Team > The trust on paper > CTA to Services
+1. Home: Hero (full-width film of a match on an open ground, words on its dark side, a line that types itself once) > Who we are in one breath, with four plain facts on thin lines beside it, two by two on a phone, and no pictures (the owner found photo tiles too much here): Athletics, Cricket, Saha Ambala, Two sports (owner, 2026-12-29) > Our services (title and index stay on the left with a ball marking the service on show; panels with a photograph slide over each other; on a phone one row to swipe) > Athletics half and Cricket half (photographs; left out on a phone, where the facts, the services and How to enter already say it) > How to enter (two photographs, the chosen one opens wide and sets the questions and the link; under them the runner ticks three marks on one line, each step with its own thin rows of information that follow the choice) > Gallery strip (one tap opens a photo large; one row to swipe on a phone) > Support a player (what a gift pays for, one button to Get involved) > Legacy, on white as the owner asked (his archive photograph large in the middle, why we carry his name on the left, his four years on a drawn line on the right) > Three questions, with a link to the rest on Services > Sponsors (once there are any) > Final CTA (words on white above the last metres of a race) > Footer (one navy ground: name and contact, then lists)
+2. About: Head > Life in four moments > Aims > Team > The trust on paper > Trust documents (`src/data/documents.ts`; only real copies, never a sample certificate) > CTA to Services
 3. Services: Head > One block per service (what it includes, who it is for, ask on WhatsApp) with a jump list > How to ask for help > Common questions > CTA to Contact
 4. Athletics: Head > Distances > Events explained > Age groups > How a meet runs > What to bring > Race the record > Event ticket > Questions > Practise your start > CTA
 5. Cricket: Head > Pitch and bowling lengths > Tournament ticket > The game in short > How a match day runs > What to bring > Questions > Toss > CTA
 6. Events: Filters > Tickets > When is the next one > CTA. Event detail: Head > At a glance > Events or game explained > How the day runs > What to bring > Questions > sticky Register bar on mobile
 7. Register: two large panels with what to keep ready, each opening the Contact form with its subject picked > What happens next. No form here
-8. Results (linked from the footer and Events): tables once there are results > How to read a race result > How to read a scorecard > CTA
+8. Results (linked from the footer once there are results): tables once there are results > How to read a race result > How to read a scorecard > CTA
 9. Get involved: Head > Sponsor places > Help a player > Last call to the Contact form
-10. News: Stories as a front page (first one large, each with its own picture) > Photos
+10. News: Stories as a front page (first one large, each with its own picture) > CTA to Gallery
+12. Gallery: Head > Filters > Wall of photos, opens large with buttons, arrow keys and swipe > Film > CTA
 11. Contact: Call, WhatsApp, email > The one form of the site with the message writing itself beside it, sent by WhatsApp or email > Office and map
 Only the Contact page has a form (owner, 2026-12-29). Subjects and fields live in `src/data/topics.ts`; link with `contactLink(id)`.
-Footer on every page: logo on white with full name and what we do, office, services, all pages, policies, registration number. Call, WhatsApp and email stand in one row above the lists; services and pages stand in two columns each; a ball rolls along one thin line to the stumps, and one bar below it holds the owner, the registration number and the policies. No large motto in the footer (owner, 2026-12-29); it stays in the top bar.
-Last call on every page (`CtaBand`): the title runs in three numbered lanes up to a finish line. Social icons appear only once their address is in `site.ts`.
+Space between sections, on every page: `--section`, 48px on a phone, 64px on a tablet, 80px on a desktop (owner, 2026-12-29). Two sections on the same ground share one gap, half from each; where the ground changes, each side has the full gap.
+
+On a phone (under 768px, or held sideways) there is no top bar and no back-to-top button; the menu holds the phone number and email. WhatsApp shows after the first scroll, so it never covers the banner's buttons.
+
+Footer on every page: light (`--paper`) and short (owner, 2026-12-29). One row: logo with full name and what we do, services, all pages, contact. Under it the edge of an open ground (`Maidan.tsx`: trees, floodlights, pavilion) with a ball rolling to the stumps, then one navy bar with the owner, the registration number and the policies. No large motto; it stays in the top bar.
+Last call on every page (`CtaBand`): runners cross three plain lanes towards one kesari finish line; no chequered strip (owner). Social icons appear only once their address is in `site.ts`.
 
 ## Responsive behaviour
 | Part | 360-639 | 640-1023 | 1024+ |
 |---|---|---|---|
-| Top bar | Full width. Runner, phone number, email icon | Motto, phone number, email icon; social icons from 768px | Motto, runner sprinting along a lane, phone, email (icon until 1280px), social icons. No event dates here |
+| Top bar | Hidden; phone and email are in the menu | Motto, phone number, email icon; social icons from 768px | Motto, runner sprinting along a lane, phone, email (icon until 1280px), social icons. No event dates here |
 | Header | Emblem only (no name beside it), 84px tall; Register, menu button | Same, 104px from 768px | Full nav; emblem 128px from 1440px. Shrinks once the page scrolls |
 | Hero | Logo, text, buttons stacked; one athlete image | Text and logo | Runner, logo, batter in 3 columns |
 | Cards | 1 column | 2 columns | 3 columns (sport cards 2) |
@@ -43,7 +48,8 @@ Last call on every page (`CtaBand`): the title runs in three numbered lanes up t
 Mechanics follow React Bits (split text, rolling counter, scroll stack, stepper), rebuilt with our own GSAP and CSS. No extra library.
 - Every page: titles rise word by word; a runner on the header's lower edge shows how much of the page is read (`.read-lane`, CSS scroll timeline).
 - Page header: the lanes or crowd behind the drawing lean a little with the mouse (`data-depth`); key facts sit in a strip below (`facts`).
-- Home hero: panels rise, a darker sheet comes up on hover, the ball turns and the runner moves with the scroll.
+- Home hero: the film fades in over its still after the page has loaded (on every screen, not on slow or data-saving connections; the banner has no visible pause button (owner), only one that appears for keyboard users) and comes closer on scroll; the help line types itself once, under 5 seconds.
+- Photographs settle into their frame with the scroll (`settle`); gallery pictures open from the bottom edge (`shutter`).
 - Distances: runner and bar cover 200 m, 100 m and 8.95 m to one scale, a mark every 10 m.
 - Age groups: five lanes, one runner each, at different speeds (`lanes`).
 - Race the record (Athletics): world records in real time beside the visitor's own time. Check the records each season.

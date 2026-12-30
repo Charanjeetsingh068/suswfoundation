@@ -1,3 +1,4 @@
+import { Fragment } from 'react';
 import { Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { images } from '../../data/images';
@@ -6,8 +7,8 @@ import { services } from '../../data/services';
 import { site } from '../../data/site';
 import { messageFor, whatsappLink } from '../../utils/whatsapp';
 import Ball from '../drawings/Ball';
+import Maidan from '../drawings/Maidan';
 import Wicket from '../drawings/Wicket';
-import Button from '../ui/Button';
 import TricolorDivider from '../ui/TricolorDivider';
 import { allPages } from './nav';
 import SocialLinks from './SocialLinks';
@@ -23,36 +24,14 @@ export default function Footer() {
   return (
     <footer className="site-footer">
       <TricolorDivider />
-      <div className="site-footer__brand">
-        <div className="wrap">
+      <div className="wrap site-footer__in" data-motion="start">
+        <div className="site-footer__brand">
           <Link to="/"><img src={logo.src} width={logo.width} height={logo.height} alt={site.name} loading="lazy" /></Link>
           <div>
             <p className="site-footer__name">{site.name}</p>
             <p>{site.about}</p>
           </div>
-          <div className="actions">
-            <Button to="/register">Register</Button>
-            <Button to="/get-involved">Support a player</Button>
-          </div>
         </div>
-      </div>
-      <ul className="footer-ways" aria-label="Contact" data-motion="flap">
-        {ways.map(({ label, value, href, Icon }) => (
-          <li key={label}>
-            <a href={href!} {...(label === 'WhatsApp' && { target: '_blank', rel: 'noopener noreferrer' })}>
-              <Icon aria-hidden="true" />
-              <span>{label} <b>{value}</b></span>
-            </a>
-          </li>
-        ))}
-      </ul>
-      <div className="wrap site-footer__in" data-motion="start">
-        <address>
-          <h2>Office</h2>
-          <p className="site-footer__place"><MapPin aria-hidden="true" /><span>{site.address.street}<br />{site.address.city}, {site.address.state} {site.address.pin}</span></p>
-          <p><Link to="/contact#form">Write to us</Link></p>
-          <SocialLinks />
-        </address>
         <nav aria-label="Services" className="site-footer__services">
           <h2>Services</h2>
           <ul>{services.map(({ slug, title }) => <li key={slug}><Link to={`/services#${slug}`}>{title}</Link></li>)}</ul>
@@ -61,17 +40,33 @@ export default function Footer() {
           <h2>Pages</h2>
           <ul>{allPages.map(({ label, to }) => <li key={to}><Link to={to}>{label}</Link></li>)}</ul>
         </nav>
+        <address>
+          <h2>Contact</h2>
+          <ul className="footer-ways">
+            {ways.map(({ label, value, href, Icon }) => (
+              <li key={label}>
+                <a href={href!} aria-label={`${label}: ${value}`} {...(label === 'WhatsApp' && { target: '_blank', rel: 'noopener noreferrer' })}><Icon aria-hidden="true" /><span>{value.split('@').map((part, i) => <Fragment key={part}>{i > 0 && <><wbr />@</>}{part}</Fragment>)}</span></a>
+              </li>
+            ))}
+          </ul>
+          <p className="site-footer__place"><MapPin aria-hidden="true" /><span>{site.address.street}<br />{site.address.city}, {site.address.state} {site.address.pin}</span></p>
+          <SocialLinks />
+        </address>
       </div>
-      <div className="footer-line" aria-hidden="true" data-motion="roll">
-        <div className="footer-line__ball"><Ball /></div>
-        <Wicket />
+      {/* The last thing on every page: evening at the ground, and the ball on its way to the stumps. */}
+      <div className="footer-line" aria-hidden="true">
+        <Maidan />
+        <div className="footer-line__play" data-motion="roll">
+          <div className="footer-line__ball"><Ball /></div>
+          <Wicket />
+        </div>
       </div>
-      <div className="wrap site-footer__legal">
-        <p><span>© 2026 {site.name}</span> <span>Regd. No. {site.regdNo}</span></p>
+      <div className="site-footer__base"><div className="wrap site-footer__legal">
+        <p><span>© 2026 {site.name}</span> <span>Regd. No. {site.regdNo}</span> <span>Developed By <a href="https://entecmedia.com/" target="_blank" rel="noopener">Entec Media</a></span></p>
         <nav aria-label="Policies">
           <ul>{policies.map(({ slug, title }) => <li key={slug}><Link to={`/${slug}`}>{title}</Link></li>)}</ul>
         </nav>
-      </div>
+      </div></div>
     </footer>
   );
 }

@@ -1,24 +1,32 @@
-import { HandHeart, MapPin, Medal, Users, type LucideIcon } from 'lucide-react';
+import { ArrowRight, MapPin, Medal, Timer, Trophy } from 'lucide-react';
+import { Link } from 'react-router-dom';
 
-const facts: { Icon: LucideIcon; term: string; text: string }[] = [
-  { Icon: HandHeart, term: 'Public charitable trust', text: 'Not for profit. Accounts audited every year.' },
-  { Icon: MapPin, term: 'Saha, Ambala', text: 'Our office in Haryana. The trust works across India.' },
-  { Icon: Users, term: 'Boys and girls', text: 'Women, rural youth and differently-abled players too.' },
-  { Icon: Medal, term: 'Two sports', text: 'Athletics and cricket, with equal weight.' },
+const facts = [
+  { Icon: Timer, term: 'Athletics', text: '100 m, 200 m and long jump.', to: '/athletics' },
+  { Icon: Trophy, term: 'Cricket', text: 'Tournaments for local teams.', to: '/cricket' },
+  { Icon: MapPin, term: 'Saha, Ambala', text: 'Our office in Haryana. The trust works across India.', to: '/contact' },
+  { Icon: Medal, term: 'Two sports', text: 'Athletics and cricket, with equal weight.', to: '/events' },
 ];
 
-/** Who we are, in one calm row. The icons are drawn once as they come into view. */
+/** Straight after the banner: who we are in one breath, and four plain facts beside it. No pictures; the film has just played. */
 export default function AtAGlance() {
   return (
-    <section className="section glance">
-      <dl className="wrap glance__row" data-motion="draw">
-        {facts.map(({ Icon, term, text }) => (
-          <div key={term}>
-            <dt><Icon aria-hidden="true" /><span>{term}</span></dt>
-            <dd>{text}</dd>
-          </div>
-        ))}
-      </dl>
+    <section className="section section--white glance">
+      <div className="wrap glance__in">
+        <div className="glance__who" data-motion="start">
+          <h2>Who we are</h2>
+          <p>A public charitable trust at Saha in Ambala. We hold athletics meets and cricket tournaments, and help players from weaker sections with kit, coaching, travel and treatment.</p>
+          <Link className="text-link" to="/about">About the foundation</Link>
+        </div>
+        <dl className="glance__facts" data-motion="start">
+          {facts.map(({ Icon, term, text, to }) => (
+            <div key={term} className="fact">
+              <dt><Icon aria-hidden="true" /><Link to={to}>{term}<ArrowRight aria-hidden="true" /></Link></dt>
+              <dd>{text}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
     </section>
   );
 }
