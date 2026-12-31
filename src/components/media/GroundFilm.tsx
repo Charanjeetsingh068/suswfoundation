@@ -17,10 +17,10 @@ function mayStart() {
 }
 
 /** A still first. The film is downloaded after the page has loaded, or when it is asked for, and rests while out of view. */
-export default function GroundFilm({ film, auto, sizes, upright }: { film: Film; auto?: boolean; sizes?: string; /** Width of the upright cut on a phone, where the box stands upright. */ upright?: string }) {
+export default function GroundFilm({ film, auto, play: asked = false, sizes, upright }: { film: Film; auto?: boolean; /** Somebody has just picked this film: it starts at once. */ play?: boolean; sizes?: string; /** Width of the upright cut on a phone, where the box stands upright. */ upright?: string }) {
   const video = useRef<HTMLVideoElement>(null);
-  const [loaded, setLoaded] = useState(false);
-  const [wanted, setWanted] = useState(false);
+  const [loaded, setLoaded] = useState(asked);
+  const [wanted, setWanted] = useState(asked);
   const [seen, setSeen] = useState(false);
 
   const src = loaded && film.tall && window.matchMedia(UPRIGHT).matches ? film.tall : film.src;
@@ -51,7 +51,7 @@ export default function GroundFilm({ film, auto, sizes, upright }: { film: Film;
   }, [wanted, loaded]);
 
   return (
-    <div className={`film${auto ? ' film--auto' : ''}`}>
+    <div className={`film${auto ? ' film--auto' : ''}${wanted ? ' film--on' : ''}`}>
       <Picture photo={film.poster} sizes={sizes} tall={upright ? { when: UPRIGHT, sizes: upright } : undefined} first={auto} />
       {loaded && <video ref={video} className={seen ? 'is-seen' : undefined} src={src} muted loop playsInline aria-hidden="true" tabIndex={-1} onPlaying={() => setSeen(true)} />}
       <button type="button" className="film__button" aria-label={`${wanted ? 'Pause' : 'Play'} film: ${film.title}`} onClick={() => { setLoaded(true); setWanted(!wanted); }}>

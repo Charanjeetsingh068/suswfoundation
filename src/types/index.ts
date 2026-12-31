@@ -21,9 +21,15 @@ export interface SportEvent {
   ageGroups: string[];
   categories: string[];
   enterAs: string;
+  /** The words on the link that leads to the entry form. */
+  enterLabel: string;
+  /** Who can enter, when there are no age groups. The part before the first " from " stands large. */
+  openTo?: string;
+  /** On the ticket, at the top of its own page, beside the steps of the day, and beside what to bring. */
+  photos: { ticket: Photo; banner: Photo; day: Photo; bag: Photo };
   /** What happens at the ground, in order. */
   order: { title: string; text: string }[];
-  bring: string[];
+  bring: { icon: 'papers' | 'shoes' | 'water' | 'people' | 'list' | 'guard' | 'shirt'; title: string; text: string }[];
   questions: Question[];
 }
 
@@ -49,13 +55,23 @@ export interface CricketFixture {
 export interface NewsItem {
   slug: string;
   title: string;
-  category: string;
+  category: 'Foundation' | 'Athletics' | 'Cricket';
   /** YYYY-MM-DD, or null until confirmed. */
   date: string | null;
+  /** The place among stories without a date. */
+  order: number;
   excerpt: string;
   photo: Photo;
-  body: string[];
+  minutes: number;
+  blocks: Block[];
 }
+
+/** One piece of a story. */
+export type Block =
+  | { kind: 'text' | 'note'; text: string }
+  | { kind: 'heading'; text: string; id: string }
+  | { kind: 'list' | 'steps'; items: string[] }
+  | { kind: 'photo'; photo: Photo };
 
 export interface Photo {
   name: string;
@@ -79,6 +95,8 @@ export interface Photo {
 
 export interface Film {
   src: string;
+  /** What is to be seen, in one line. */
+  text: string;
   /** The upright cut, for a phone held upright. */
   tall?: string;
   poster: Photo;

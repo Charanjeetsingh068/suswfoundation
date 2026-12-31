@@ -6,14 +6,23 @@ import type { Film, Photo } from '../types';
 import { photos as p } from './photos';
 
 /** The film in the Home banner. It has no sound. */
-export const groundFilm: Film = { src: film, tall: filmTall, poster: p.batterAndBowler, title: 'The ball is on its way' };
+export const groundFilm: Film = { src: film, tall: filmTall, poster: p.batterAndBowler, title: 'The ball is on its way', text: 'A bowler runs in, a batter waits at the stumps.' };
 
 /** The film at the top of the Athletics page. */
-export const shadowsFilm: Film = { src: shadows, poster: p.shadows, title: 'Runners and their shadows' };
+export const shadowsFilm: Film = { src: shadows, poster: p.shadows, title: 'Runners and their shadows', text: 'A group crosses the grass, seen from straight above.' };
 
-/** The order of the wall. The first of every six stands large. */
-export const photos: Photo[] = [p.batter, p.runners, p.runOut, p.longJump, p.helmet, p.maidan, p.sunrise, p.match, p.shoes, p.waiting, p.ball, p.runner, p.paraJump, p.kit, p.keeper, p.shadows, p.umpire];
-export const films: Film[] = [groundFilm, { src: above, poster: p.cricketFromAbove, title: 'Cricket on an open ground' }, shadowsFilm];
+/** The film at the top of the Cricket page. */
+export const maidanFilm: Film = { src: above, poster: p.cricketFromAbove, title: 'Cricket on an open ground', text: 'Several matches side by side, seen from the air.' };
+
+/** The order of the wall. The first of every five stands large, so fives fill every row. */
+export const photos: Photo[] = [
+  p.flag, p.frontFoot, p.bend, p.stopwatch, p.runOut,
+  p.runners, p.ballInHand, p.paraJump, p.helmet, p.captain,
+  p.backToCrease, p.sunrise, p.seam, p.girl, p.maidan,
+  p.match, p.blocks, p.keeperBoy, p.offBlocks, p.ballOnBat,
+  p.coach, p.pit, p.atTheStumps, p.girlOnLine, p.packedBag,
+];
+export const films: Film[] = [groundFilm, maidanFilm, shadowsFilm];
 export const albums = ['Athletics', 'Cricket', 'Ground'] as const;
 
 /** Everything that still carries a sample watermark. The build lists it. */

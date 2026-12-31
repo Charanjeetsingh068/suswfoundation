@@ -32,7 +32,7 @@ Templates, not counted: `/news/:slug`, five policy pages, 404.
 - Register: Register as an athlete or enter your cricket team in Ambala. See what to keep ready, how to send your entry and what happens next.
 - Questions: Who can take part, how to enter an athletics meet or a cricket tournament in Ambala, how to ask for support, and how to book a ground.
 - Get involved: Sponsor an event or help young athletes and cricketers with kit, coaching and travel. See where your name goes and what support pays for.
-- Media: News from the foundation: the athletics meets and cricket tournaments we organise in Ambala, and why we set up a sports trust.
+- Media: News from the foundation in Ambala: what we organise, how a race starts, how to read a cricket score, and how to warm up before you play.
 - Gallery: Photos and videos of athletics and cricket on open grounds. Filter by sport, open a picture large and swipe through the rest.
 - Contact: Call, WhatsApp or visit our office in Saha, Ambala about events, registration or sponsorship.
 

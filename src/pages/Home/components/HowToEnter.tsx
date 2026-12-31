@@ -5,10 +5,13 @@ import Picture from '../../../components/media/Picture';
 import Button from '../../../components/ui/Button';
 import SectionHeading from '../../../components/ui/SectionHeading';
 import { photos } from '../../../data/photos';
-import { contactLink, topicById } from '../../../data/topics';
+import { entryTopic, sportEntryLink } from '../../../data/entry';
+import { eventsBySport } from '../../../data/events';
 import { useMotion } from '../../../hooks/useMotion';
+import type { Sport } from '../../../types';
+import { plainLabel } from '../../../utils/message';
 
-const sports = [
+const sports: { id: Sport; label: string; hint: string; photo: typeof photos.match; know: string[] }[] = [
   {
     id: 'athletics',
     label: 'Athlete',
@@ -30,8 +33,9 @@ const Mark = () => <span className="steps__mark" aria-hidden="true"><Check /></s
 
 /** Two photographs to choose from, the chosen one opens wide. Under them the runner passes three marks on a line, and each one is ticked as he goes by. */
 export default function HowToEnter() {
-  const [picked, setPicked] = useState('athletics');
-  const { fields } = topicById(picked)!;
+  const [picked, setPicked] = useState<Sport>('athletics');
+  const [event] = eventsBySport(picked);
+  const fields = event ? entryTopic(event).fields.filter(({ optional }) => !optional) : [];
   const { know } = sports.find(({ id }) => id === picked)!;
   const ref = useMotion<HTMLDivElement>((gsap, root) => {
     const line = root.querySelector<HTMLElement>('.steps__line')!;
@@ -79,15 +83,15 @@ export default function HowToEnter() {
             <li className="steps__step">
               <Mark />
               <h3>Fill in</h3>
-              <p>One short form on the Contact page. Keep these ready:</p>
-              <ul className="steps__rows steps__rows--two">{['Your name', 'Mobile number', ...fields.map(({ label }) => label)].map((label) => <li key={label}>{label}</li>)}</ul>
+              <p>One short form on the page of the event. Keep these ready:</p>
+              <ul className="steps__rows steps__rows--two">{['Your name', 'Mobile number', ...fields.map(({ label }) => plainLabel(label))].map((label) => <li key={label}>{label}</li>)}</ul>
             </li>
             <li className="steps__step">
               <Mark />
               <h3>Send</h3>
               <p>The form writes the message. You send it, and we reply to confirm.</p>
               <ul className="steps__rows"><li>From your own WhatsApp or email</li></ul>
-              <Button look="cta" to={contactLink(picked)}>Start your entry</Button>
+              <Button look="cta" to={sportEntryLink(picked)}>Start your entry</Button>
             </li>
           </ol>
         </div>

@@ -1,5 +1,7 @@
 # Requirements and progress
 
+> The first plan, kept for reference. The present state is in `docs/PROGRESS.md`, the present sections in `docs/SECTIONS.md`; where they differ from this file, they win.
+
 Tagline: "One Effort For Nation – One Effort For Life"
 
 ## Not confirmed by the user yet

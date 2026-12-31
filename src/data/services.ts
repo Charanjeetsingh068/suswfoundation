@@ -23,8 +23,8 @@ export const services: Service[] = [
   {
     slug: 'competitions',
     need: 'I want to compete',
-    ask: 'Ask about an event',
-    topic: 'athletics',
+    ask: 'See the events and enter',
+    topic: 'events',
     photo: photos.longJump,
     title: 'Sports competitions',
     short: 'Athletics meets and cricket tournaments for local players.',

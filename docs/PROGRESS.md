@@ -1,0 +1,83 @@
+# Where the project stands
+
+**Read this first in a new session.** It says what is done, what is next and what went wrong before. Rules are in `CLAUDE.md`, facts in `docs/FACTS.md`, the sections of every page in `docs/SECTIONS.md`, photos in `docs/PHOTOS.md`, titles in `docs/SEO.md`. This repository is public: nothing private belongs in this file.
+
+Last updated: 2026-12-31. Last code pushed to `main`: `05acd94` (Athletics page).
+
+## Start here
+1. Read this file, then `docs/FACTS.md` before writing any words, and the page's line in `docs/SECTIONS.md`.
+2. `git status` and `git log -5`: is anything not pushed yet?
+3. `npm run dev` (port 5173), or look at the finished build: `npx vite preview --base=/susw/ --outDir dist-susw --port 4174 --strictPort`, then `http://localhost:4174/susw/`.
+4. Do not redesign finished pages. Change only what the owner asks for.
+
+## Pages
+| Page | State |
+|---|---|
+| Home | Done, approved step by step by the owner. Do not change its look or the shared font sizes |
+| About | Done: about the foundation, one small Udham Singh section, trust deed pages |
+| Services | Done: "Our services", one section each, `#education` is linked from Home |
+| Athletics | Done 2026-12-30, pushed at the owner's request |
+| Cricket | Built 2026-12-31 on branch `cricket-page`, not pushed; waiting for the owner's look |
+| Events and a page per event (`/events/<slug>`) | Redone 2026-12-31, all from `src/data/events.ts`; each event has its own entry form. Contact is for contact only (owner) |
+| Gallery | Redone 2026-12-31: photo wall with figure tabs, small cinema |
+| News and a page per story (`/news/<slug>`) | Redone 2026-12-31. A story is one file in `src/content/news`; how to add one: `docs/NEWS.md`. Five of the seven stories explain rules and were written by Claude: the owner should read them before going live |
+| Register, Questions, Get involved | Built in the common look with photo banners. Not yet redone in detail the way Services, Athletics, Cricket and Events were |
+| Policies, 404 | Built, with photo banners. The policy text needs the owner's check before going live |
+
+## Waiting for the owner
+- Licensed Envato files for every photo marked **sample** in `docs/PHOTOS.md`, and for the Athletics and Gallery films. Must be replaced before going live.
+- Real domain name for `src/data/site.ts`. Until then there is no `sitemap.xml` and no canonical link; the build says so.
+- The registration certificate, to confirm the number (see `docs/FACTS.md`), the signed deed, and the addresses of the social pages.
+- Is any education work already running? The page must not claim more than is true.
+- A yes or no to updating `react-router-dom` to 7 and `zod` to 4. Both are major versions: read the change notes and run every check.
+
+## Still to do
+- After the ZIP is uploaded to Hostinger (`public_html/susw`): check the live site and measure Google's mobile speed score. No score has been measured for the present build.
+- Test on a real phone and in Safari. So far everything was checked in Chrome at set widths.
+
+## How the owner works
+- Writes Hinglish and sends screenshots (prnt.sc). Answer in short, simple Hinglish with small tables.
+- A screenshot may show an older build. Compare it with the present page before changing anything.
+- Ask before every push to `main`, before installing a package, and before spending anything. Free resources only.
+- Wants to see each change in the browser, on phone, tablet and desktop, before calling it finished.
+
+## What the owner turned down, so do not do it again
+- Dates, prices, team counts, "TBA", or a number of services.
+- Boxes on photographs, overlapping photographs, slanted shapes, uneven hanging cards, swipe rows on a phone.
+- Large empty areas, very bold type, big buttons and long banners on a phone, too much on one page.
+- Obvious foreigners in photos; one person touching another's skin; boys and girls mixed in the coaching picture; an object instead of a real player for injury help; heads cut off by the crop.
+- The same photograph on several pages. Each page gets its own.
+- Controls that do not explain themselves. From the Athletics games:
+  - Only things that can be pressed may look like buttons. Outlined step boxes were pressed and "did not work".
+  - The button itself says what to do now, in words and not by colour alone.
+  - Everything beside it must visibly react. A bar with a fixed end of 0.5 s was always full, so it looked broken.
+  - A double click must not count as a mistake.
+  - Try slow, wrong and missing input too, not only the perfect case.
+
+## Before saying "done"
+1. Test first, then code (`CLAUDE.md`, Workflow). Use the interactive parts with a real mouse as well.
+2. `npm run lint` and the tests. The suite is faster in three parts at once: `npx vitest run --shard=1/3`, `2/3`, `3/3`. Under heavy load an accessibility test can time out after 5 s; run that part again alone before believing it.
+3. Look at the page at 320, 360, 390, 430, 600, 768, 820, 844x390, 1024, 1280, 1440 and 1920px: no sideways scroll, no cut or overlapping words, no gaps. 768 and 1024 are where layouts broke most often. In one browser tab open at most three or four frames at a time; more has frozen Chrome.
+4. `npm run build:susw`, then the ZIP. Run it in its own subshell, from the project root:
+   `(cd dist-susw && rm -f ../dist-susw.zip && /c/Windows/System32/tar.exe -a -c -f ../dist-susw.zip *)`
+   `index.html` must lie at the top of the ZIP, not in a folder.
+5. Update this file, `docs/SECTIONS.md` and `docs/PHOTOS.md`.
+
+## Never commit
+`docs/trust-deed.pdf` (private, git-ignored), full-size Envato originals, `.env` files, `dist*` folders, ZIP files, `tsconfig.tsbuildinfo`.
+
+## New photos from Envato
+Search with "indian", look at the faces large, avoid pictures already in `docs/PHOTOS.md`. Put the watermarked preview in `images/photos/`, add a line in `src/data/photos.ts` with its Envato address and a row in `docs/PHOTOS.md`, set the crop in `scripts/photos.mjs` if needed, then `npm run photos`.
+
+## Diary
+- **2026-12-23** First version of all pages.
+- **2026-12-29** Information first, one form on Contact, light look, film banner, photographs and gallery.
+- **2026-12-30** Phone redesign; inner pages with photo banners; trust deed on About; licensed photos on Home and About; Services made clear; Education section; smooth scroll on links; WhatsApp texts in simple English.
+- **2026-12-30** Athletics: three events with large photos, one distance scale, age groups beside a girl on the start line, meet day, what to bring, "Race the record" with a slider, "Practise your start" with a live clock.
+- **2026-12-31** Cricket page redone with 8 sample photos. The owner sent back four sections (six balls, fielders, pitch, toss): they were rebuilt as scenes. Turned down on the way: a ground whose boundary runs out of the picture, several ways to play at once, small plain buttons. The F: drive has a damaged file system (needs `chkdsk F: /f`, back up first), so the work is in `C:\Users\CHARANJEET SINGH\susw-foundation-work`.
+- **2026-12-31** Cricket tested in real Chrome and Edge at 12 widths with real clicks. Fixed: names covering each other on the ground, a touched button that kept its hover look on a phone, a coin that lost its top edge for a moment (3D turning in Chrome and Edge, now a flat squeeze: do not go back to `rotateX`), GSAP warnings from the closing lane. Firefox and Safari are not installed here and not tested.
+- **2026-12-31** Events page (tickets, ask for the next date) and a page per event. The owner asked for the entry form on the event itself, so entries left the Contact page, and every "enter" button of the site now leads to `/events/<slug>#entry`. Tried with extra events in the data (running, dated, finished, a very long name) and taken out again. Checked in Chrome and Edge at 12 widths. When testing the build from Git Bash, start the preview with `MSYS_NO_PATHCONV=1` or PowerShell: Git Bash rewrites `--base=/susw/`, every page is then a 404 and the check looks clean. Photos on Envato were unavailable that day, so existing ones are used.
+- **2026-12-31** Events, sent back by the owner: a left-handed batter in the banner (now right-handers in the Events pictures) and a packing list to tick that led nowhere (now a list with reasons and one button that sends it on WhatsApp). A control must give the visitor something.
+- **2026-12-31** Gallery redone: a photo wall that rearranges itself, albums as figures on a ground line, a small cinema. The owner did not want the section "A day at the ground", nor boxed filter buttons. 21st.dev gallery section looked at for ideas; no code taken. Left-handed batters left out of the wall.
+- **2026-12-31** News redone: seven stories, each its own file, page, photo and share buttons. GoSports, Laureus and the 21st.dev blog section looked at for ideas; no code or text taken. Start and long jump rules checked against the World Athletics rule book; the cricket ones were not, the MCC site did not answer.
+- **2026-12-31** News list made simpler (owner): cards in columns, six to a page, page numbers below (`Pagination`). Turned down: one large story with small ones round it, and a plain list of headlines. "Read next" is now "More athletics stories" or "More stories", after what stands there.

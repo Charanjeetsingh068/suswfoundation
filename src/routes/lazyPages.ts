@@ -9,6 +9,7 @@ export const lazyPages: Pages = {
   Athletics: lazy(() => import('../pages/Athletics')),
   Cricket: lazy(() => import('../pages/Cricket')),
   Events: lazy(() => import('../pages/Events')),
+  EventDetail: lazy(() => import('../pages/EventDetail')),
   Register: lazy(() => import('../pages/Register')),
   Faq: lazy(() => import('../pages/Faq')),
   GetInvolved: lazy(() => import('../pages/GetInvolved')),

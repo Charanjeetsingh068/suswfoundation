@@ -5,12 +5,12 @@ import { renderApp } from '../../test/renderApp';
 
 it('explains every service: what it includes, who it is for and how to ask', () => {
   renderApp('/services');
-  services.forEach(({ slug, title, includes, whoFor, ask }) => {
+  services.forEach(({ slug, title, includes, whoFor, ask, topic }) => {
     const part = document.getElementById(slug)!;
     expect(within(part).getByRole('heading', { name: title })).toBeInTheDocument();
     includes.forEach((item) => expect(part).toHaveTextContent(item));
     expect(part).toHaveTextContent(whoFor);
-    expect(within(part).getByRole('link', { name: ask })).toHaveAttribute('href', expect.stringMatching(/^\/contact\?about=\w+#form$/));
+    expect(within(part).getByRole('link', { name: ask })).toHaveAttribute('href', topic === 'events' ? '/events' : `/contact?about=${topic}#form`);
   });
 });
 it('says each ask button in its own words', () => {
@@ -44,7 +44,7 @@ it('ends with what people need, and opens the form for it', () => {
   services.forEach(({ need, title, topic }, i) => {
     const link = within(needs()[i]).getByRole('link', { name: new RegExp(title, 'i') });
     expect(link).toHaveTextContent(new RegExp(`${need} ${title}$`));
-    expect(link).toHaveAttribute('href', `/contact?about=${topic}#form`);
+    expect(link).toHaveAttribute('href', topic === 'events' ? '/events' : `/contact?about=${topic}#form`);
   });
   expect(document.getElementById('education')!.compareDocumentPosition(needs()[0])).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
 });

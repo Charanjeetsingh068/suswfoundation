@@ -6,6 +6,7 @@ import Services from '../pages/Services';
 import Athletics from '../pages/Athletics';
 import Cricket from '../pages/Cricket';
 import Events from '../pages/Events';
+import EventDetail from '../pages/EventDetail';
 import Register from '../pages/Register';
 import Faq from '../pages/Faq';
 import GetInvolved from '../pages/GetInvolved';
@@ -16,4 +17,4 @@ import Contact from '../pages/Contact';
 import PolicyPage from '../pages/PolicyPage';
 import NotFound from '../pages/NotFound';
 
-export const eagerPages: Pages = { Home, About, Services, Athletics, Cricket, Events, Register, Faq, GetInvolved, Gallery, Media, NewsDetail, Contact, PolicyPage, NotFound };
+export const eagerPages: Pages = { Home, About, Services, Athletics, Cricket, Events, EventDetail, Register, Faq, GetInvolved, Gallery, Media, NewsDetail, Contact, PolicyPage, NotFound };

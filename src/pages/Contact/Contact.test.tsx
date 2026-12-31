@@ -1,4 +1,4 @@
-import { fireEvent, screen, within } from '@testing-library/react';
+import { fireEvent, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { expect, it } from 'vitest';
 import { allPaths } from '../../data/seo';
@@ -15,9 +15,9 @@ it('gives one-tap ways to call, message and write', () => {
   expect(ways.getByRole('link', { name: /email/i })).toHaveAttribute('href', expect.stringMatching(/^mailto:/));
 });
 
-it.each(allPaths.map(({ path }) => path))('%s has a form only if it is the Contact page', (path) => {
+it.each(allPaths.map(({ path }) => path))('%s has a form only if it is the Contact page or an event', (path) => {
   const { container } = renderApp(path);
-  expect(container.querySelectorAll('main form')).toHaveLength(path === '/contact' ? 1 : 0);
+  expect(container.querySelectorAll('main form')).toHaveLength(path === '/contact' || path.startsWith('/events/') ? 1 : 0);
 });
 
 it('takes a ground enquiry to WhatsApp and email, and does not claim it was booked', async () => {
@@ -39,14 +39,20 @@ it('takes a ground enquiry to WhatsApp and email, and does not claim it was book
 });
 
 it('stops an incomplete message at the field and clears the error once it is right', async () => {
-  renderApp('/contact?about=cricket');
+  renderApp('/contact?about=education');
   expect(fireEvent.click(whatsapp())).toBe(false);
-  const team = screen.getByLabelText(/team name/i);
-  expect(await screen.findByText('Enter the team name')).toBeInTheDocument();
-  expect(team).toHaveAttribute('aria-invalid', 'true');
+  const place = screen.getByLabelText(/village or city/i);
+  expect(await screen.findByText('Enter your village or city')).toBeInTheDocument();
+  expect(place).toHaveAttribute('aria-invalid', 'true');
   expect(screen.getByLabelText(/mobile/i)).toHaveAccessibleDescription(/10-digit/i);
-  await userEvent.type(team, 'Saha XI');
-  expect(team).toHaveAttribute('aria-invalid', 'false');
+  await waitFor(() => expect(screen.getByLabelText(/your name/i)).toHaveFocus());
+  await userEvent.type(place, 'Saha');
+  expect(place).toHaveAttribute('aria-invalid', 'false');
+});
+it('is for contact only: entries are made on the page of the event', () => {
+  renderApp('/contact?about=cricket');
+  expect(screen.queryByRole('radio', { name: /enter/i })).not.toBeInTheDocument();
+  expect(screen.getByRole('radio', { name: /something else/i })).toBeChecked();
 });
 
 it('keeps what was typed when the subject changes', async () => {

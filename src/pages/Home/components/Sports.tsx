@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import Picture from '../../../components/media/Picture';
 import SectionHeading from '../../../components/ui/SectionHeading';
 import { photos } from '../../../data/photos';
-import { contactLink } from '../../../data/topics';
+import { sportEntryLink } from '../../../data/entry';
 
 const sports = [
   {
@@ -12,7 +12,7 @@ const sports = [
     title: 'Two sprints and a jump',
     text: 'For boys and girls from Under 12 to Under 20. You enter for yourself; no club is needed.',
     facts: ['100 m', '200 m', 'Long jump'],
-    links: [{ label: 'All about athletics', to: '/athletics' }, { label: 'Register as an athlete', to: contactLink('athletics') }],
+    links: [{ label: 'All about athletics', to: '/athletics' }, { label: 'Register as an athlete', to: sportEntryLink('athletics') }],
   },
   {
     id: 'cricket',
@@ -20,7 +20,7 @@ const sports = [
     title: 'Bring your team',
     text: 'A tournament for local sides. The captain sends one form with the names of the players.',
     facts: ['Local teams', 'Open ground', 'One form'],
-    links: [{ label: 'All about cricket', to: '/cricket' }, { label: 'Enter a cricket team', to: contactLink('cricket') }],
+    links: [{ label: 'All about cricket', to: '/cricket' }, { label: 'Enter a cricket team', to: sportEntryLink('cricket') }],
   },
 ];
 

@@ -135,9 +135,51 @@ describe('BeatTheGun', () => {
   });
 });
 
-it('tosses a coin and says how it landed', () => {
-  render(<CoinToss />);
-  fireEvent.click(screen.getByRole('button', { name: /toss/i }));
-  wait(1500);
-  expect(screen.getByRole('status')).toHaveTextContent(/heads|tails/i);
+describe('CoinToss', () => {
+  // Math.random is 0 here, so the coin lands on heads.
+  it('lets the captain call, then says who chooses', () => {
+    render(<CoinToss />);
+    expect(screen.getAllByRole('button').map((b) => b.textContent)).toEqual(['Heads', 'Tails']);
+    fireEvent.click(screen.getByRole('button', { name: 'Heads' }));
+    expect(screen.getByRole('status')).toHaveTextContent('You called heads.');
+    wait(1500);
+    expect(screen.getByRole('status')).toHaveTextContent('Heads. You won the toss: bat or bowl?');
+  });
+  it('turns the two calls into the choice of the winner, and back again', () => {
+    render(<CoinToss />);
+    const labels = () => screen.getAllByRole('button').map((b) => b.textContent);
+    fireEvent.click(screen.getByRole('button', { name: 'Heads' }));
+    wait(1500);
+    expect(labels()).toEqual(['Bat first', 'Bowl first']);
+    fireEvent.click(screen.getByRole('button', { name: 'Bowl first' }));
+    expect(screen.getByRole('status')).toHaveTextContent('You bowl first. Keep them to a small total, then chase it.');
+    expect(labels()).toEqual(['Heads', 'Tails']);
+  });
+  it('shows what each captain has, and keeps count of the tosses', () => {
+    const { container } = render(<CoinToss />);
+    const words = () => [...container.querySelectorAll('.toss__word')].map((w) => w.textContent);
+    fireEvent.click(screen.getByRole('button', { name: 'Tails' }));
+    expect(words()).toEqual(['Tails', 'Heads']);
+    wait(1500);
+    expect(container.querySelector('.toss__captain.has-won')).toHaveTextContent('Other captain');
+    fireEvent.click(screen.getByRole('button', { name: 'Heads' }));
+    wait(1500);
+    fireEvent.click(screen.getByRole('button', { name: 'Bat first' }));
+    expect(words()).toEqual(['Batting', 'Bowling']);
+    expect(screen.getByText('Heads 2, tails 0')).toBeInTheDocument();
+  });
+  it('gives the choice to the other captain after a wrong call', () => {
+    render(<CoinToss />);
+    fireEvent.click(screen.getByRole('button', { name: 'Tails' }));
+    wait(1500);
+    expect(screen.getByRole('status')).toHaveTextContent('Heads. The other captain chooses.');
+  });
+  it('takes no second call while the coin is in the air', () => {
+    render(<CoinToss />);
+    fireEvent.click(screen.getByRole('button', { name: 'Heads' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Tails' }));
+    expect(screen.getByRole('status')).toHaveTextContent('You called heads.');
+    wait(1500);
+    expect(screen.getByRole('status')).toHaveTextContent('You won the toss');
+  });
 });

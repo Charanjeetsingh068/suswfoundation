@@ -11,9 +11,9 @@ it('holds both sports in one section, each with its words and links always there
   const section = within(screen.getByRole('region', { name: 'Run, jump, bat or bowl' }));
   expect(section.getAllByRole('heading', { level: 3 }).map((h) => h.textContent)).toEqual(['Two sprints and a jump', 'Bring your team']);
   expect(section.getByRole('link', { name: 'All about athletics' })).toHaveAttribute('href', '/athletics');
-  expect(section.getByRole('link', { name: 'Register as an athlete' })).toHaveAttribute('href', '/contact?about=athletics#form');
+  expect(section.getByRole('link', { name: 'Register as an athlete' })).toHaveAttribute('href', '/events/athletics-meet-ambala#entry');
   expect(section.getByRole('link', { name: 'All about cricket' })).toHaveAttribute('href', '/cricket');
-  expect(section.getByRole('link', { name: 'Enter a cricket team' })).toHaveAttribute('href', '/contact?about=cricket#form');
+  expect(section.getByRole('link', { name: 'Enter a cricket team' })).toHaveAttribute('href', '/events/cricket-tournament-ambala#entry');
 });
 
 it('shows one photograph at a time and changes it with the sport', async () => {

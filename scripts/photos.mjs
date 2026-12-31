@@ -17,9 +17,27 @@ const VIDEO_LIMIT = 2.5 * 1024 * 1024;
 
 /** Where the subject stands, as parts of the width and height: `at` for the wide cut, `tall` for the upright one. `low` is the flatter shape of a banner; the others are 3:2. `skip` is a part at the top to leave out, `zoom` how much of the picture to keep around the subject. */
 const cuts = {
+  'back-to-the-crease': { at: [0.46, 0.55], zoom: 0.8 },
+  'ball-past-the-bat': { at: [0.55, 0.5] },
+  'captain-on-one-knee': { at: [0.5, 0.48], tall: [0.5, 0.62] },
+  'seam-in-the-fingers': { at: [0.42, 0.66], zoom: 0.72 }, // without the crest of another academy on the shirt
   'ball-on-the-grass': { low: true, at: [0.5, 0.62] },
   'bat-ball-and-helmet': { at: [0.5, 0.56], tall: [0.5, 0.42] },
   'batter-and-bowler': { low: true, tall: [0.5, 0.5] },
+  'batter-at-the-crease': { at: [0.5, 0.5] },
+  'batter-at-the-stumps': { low: true, at: [0.5, 0.405] },
+  'morning-paper': { low: true, at: [0.5, 0.5] },
+  'set-in-the-blocks': { at: [0.5, 0.5] },
+  'mark-in-the-sand': { at: [0.5, 0.5] },
+  'arms-out-warm-up': { at: [0.5, 0.5] },
+  'boy-with-a-ball': { at: [0.5, 0.5] },
+  'three-on-the-road': { at: [0.5, 0.5] },
+  'hands-at-the-line': { at: [0.5, 0.5] },
+  'ball-into-the-gloves': { at: [0.5, 0.5] },
+  'phone-in-the-park': { at: [0.5, 0.5] },
+  'notebook-on-the-grass': { at: [0.5, 0.5] },
+  'laughing-before-the-game': { low: true, at: [0.5, 0.44] },
+  'front-foot-defence': { low: true, at: [0.5, 0.45] },
   'batter-waiting': { low: true, at: [0.4, 0.5] },
   'bowler-running-in': { low: true, at: [0.5, 0.45], tall: [0.7, 0.5] },
   'coach-and-cones': { low: true, at: [0.5, 0.45] },

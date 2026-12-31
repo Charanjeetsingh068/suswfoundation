@@ -4,14 +4,14 @@ import FaqList from '../../components/ui/Faq';
 import PageHead from '../../components/ui/PageHead';
 import SectionHeading from '../../components/ui/SectionHeading';
 import Seo from '../../components/ui/Seo';
-import { eventsBySport } from '../../data/events';
+import { questionsBySport } from '../../data/events';
 import { photos } from '../../data/photos';
 import { generalQuestions } from '../../data/services';
 
 const groups = [
   { title: 'The foundation', items: generalQuestions },
-  { title: 'Athletics', items: eventsBySport('athletics').flatMap(({ questions }) => questions) },
-  { title: 'Cricket', items: eventsBySport('cricket').flatMap(({ questions }) => questions) },
+  { title: 'Athletics', items: questionsBySport('athletics') },
+  { title: 'Cricket', items: questionsBySport('cricket') },
 ];
 const jsonLd = {
   '@type': 'FAQPage',

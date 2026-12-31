@@ -4,6 +4,10 @@ export interface TopicField {
   /** `text` when there are no options. */
   type?: 'date';
   options?: string[];
+  /** The message can be sent without it. */
+  optional?: true;
+  /** More than one option can be chosen. */
+  many?: true;
   error: string;
 }
 
@@ -18,32 +22,11 @@ export interface Topic {
 }
 
 const sport = { name: 'sport', label: 'Sport', options: ['Athletics', 'Cricket', 'Another sport'], error: 'Choose a sport' };
-const place = { name: 'place', label: 'Village or city', error: 'Enter your village or city' };
-const underAge = 'For a player under 18, a parent or guardian should fill this in. Please do not send Aadhaar or other documents.';
+export const place = { name: 'place', label: 'Village or city', error: 'Enter your village or city' };
+export const underAge = 'For a player under 18, a parent or guardian should fill this in. Please do not send Aadhaar or other documents.';
 
-/** Everything people write to us about. One form on the Contact page serves them all; link to it with /contact?about=<id>#form. */
+/** What people write to us about from the Contact page; link to it with /contact?about=<id>#form. An entry to an event is filled in on the page of that event: entry.ts. */
 export const topics: Topic[] = [
-  {
-    id: 'athletics',
-    label: 'Enter athletics',
-    hint: '100 m, 200 m or long jump',
-    opening: 'I want to enter the athletics meet.',
-    fields: [
-      { name: 'ageGroup', label: 'Age group', options: ['Under 12', 'Under 14', 'Under 16', 'Under 18', 'Under 20'], error: 'Choose an age group' },
-      { name: 'category', label: 'Boys or girls', options: ['Boys', 'Girls'], error: 'Choose boys or girls' },
-      { name: 'event', label: 'Event', options: ['100 m', '200 m', 'Long jump', 'More than one'], error: 'Choose an event' },
-      place,
-    ],
-    note: underAge,
-  },
-  {
-    id: 'cricket',
-    label: 'Enter a cricket team',
-    hint: 'One message, sent by the captain',
-    opening: 'I want to enter a cricket team.',
-    fields: [{ name: 'team', label: 'Team name', error: 'Enter the team name' }, place],
-    note: 'You can add the names of your players in the message.',
-  },
   {
     id: 'ground',
     label: 'Book a ground',
@@ -80,4 +63,7 @@ export const topics: Topic[] = [
 ];
 
 export const contactLink = (id: string) => `/contact?about=${id}#form`;
+/** Where a service leads: competitions to the events and their entry forms, everything else to the Contact form. */
+export const serviceLink = (id: string) => (id === 'events' ? '/events' : contactLink(id));
+
 export const topicById = (id: string | null) => topics.find((topic) => topic.id === id);

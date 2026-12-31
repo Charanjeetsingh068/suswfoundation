@@ -42,6 +42,21 @@ export const effects: Record<string, Effect> = {
       gsap.fromTo(item.querySelector('img'), { yPercent: -far, scale: 1.26 }, { yPercent: far, scale: 1.26, ease: 'none', scrollTrigger: { trigger: item, start: 'top bottom', end: 'bottom top', scrub: 0.6 } });
       gsap.from(item, { opacity: 0, x: i % 2 ? 60 : -60, duration: 0.7, ease: 'power3.out', clearProps: 'opacity,transform', scrollTrigger: once(item) });
     }),
+  /** An entry ticket: the photograph opens, the facts follow, and the stub is torn a little way off and settles back. */
+  tear: (gsap, items, trigger) => {
+    const [photo, main, stub] = items;
+    const line = gsap.timeline({ scrollTrigger: once(trigger) });
+    line.from(photo, { clipPath: 'inset(0 100% 0 0)', duration: 0.7, ease: 'power3.inOut', clearProps: 'all' });
+    line.from(main.children, { opacity: 0, x: -20, duration: 0.4, stagger: 0.06, clearProps: 'all' }, '-=0.35');
+    line.from(stub, { opacity: 0, x: 48, duration: 0.6, ease: 'back.out(1.6)', clearProps: 'all' }, '-=0.4');
+  },
+  /** A story comes off the press: the picture rolls out from the top, then the lines under it. */
+  press: (gsap, items, trigger) => {
+    const [photo, text] = items;
+    const line = gsap.timeline({ scrollTrigger: once(trigger) });
+    line.from(photo, { clipPath: 'inset(0 0 100% 0)', duration: 0.7, ease: 'power2.inOut', clearProps: 'all' });
+    line.from(text.children, { opacity: 0, y: 14, duration: 0.35, stagger: 0.07, clearProps: 'all' }, '-=0.25');
+  },
   /** Portraits open from the bottom edge. */
   shutter: (gsap, items, trigger) =>
     gsap.from(items, { clipPath: 'inset(100% 0 0 0)', duration: 0.6, stagger: 0.07, ease: 'power2.inOut', clearProps: 'all', scrollTrigger: once(trigger) }),
@@ -63,8 +78,11 @@ export const effects: Record<string, Effect> = {
         { x: () => -trigger.clientWidth * [0.4, 0.55, 0.65][i % 3] },
         { x: () => line() - go.offsetLeft - figure.getBoundingClientRect().width - trigger.clientWidth * [0.06, 0, 0.12][i % 3], ease: 'none', scrollTrigger: scroll },
       );
-      gsap.from(item.querySelectorAll('.ball'), { rotation: -720, ease: 'none', scrollTrigger: scroll });
-      gsap.fromTo(item.querySelectorAll('.runner'), { yPercent: 0 }, { yPercent: -7, duration: 0.16, repeat: 25, yoyo: true, ease: 'sine.out', delay: i * 0.05, scrollTrigger: { trigger, start: 'top 90%', end: 'bottom top', toggleActions: 'restart none restart none' } });
+      // A lane holds a ball or a runner, not both.
+      const ball = item.querySelector('.ball');
+      const runner = item.querySelector('.runner');
+      if (ball) gsap.from(ball, { rotation: -720, ease: 'none', scrollTrigger: scroll });
+      if (runner) gsap.fromTo(runner, { yPercent: 0 }, { yPercent: -7, duration: 0.16, repeat: 25, yoyo: true, ease: 'sine.out', delay: i * 0.05, scrollTrigger: { trigger, start: 'top 90%', end: 'bottom top', toggleActions: 'restart none restart none' } });
     });
   },
   /** The way back after an injury: the line is walked with the scroll, and the runner is on their feet at its end. */
@@ -72,6 +90,23 @@ export const effects: Record<string, Effect> = {
     const scroll = { trigger, start: 'top 85%', end: 'top 35%', scrub: 0.6 };
     gsap.from(items[0].querySelector('i'), { [window.innerWidth < 768 ? 'scaleY' : 'scaleX']: 0, ease: 'none', scrollTrigger: scroll });
     gsap.from(items[0].querySelector('.runner'), { x: () => -trigger.clientWidth * 0.9, ease: 'none', scrollTrigger: { ...scroll, invalidateOnRefresh: true } });
+  },
+  /** One ball rolls the length of the ground with the scroll, ticks each step as it passes, and takes the bails off. */
+  delivery: (gsap, items, trigger) => {
+    const [ground, list] = items;
+    const steps = [...list.children];
+    const bails = ground.querySelectorAll('.wicket rect:nth-of-type(n + 4)');
+    const tick = (part: number) => steps.forEach((step, i) => step.classList.toggle('is-done', part * steps.length > i + 0.05));
+    const line = gsap.timeline({
+      scrollTrigger: { trigger, start: 'top 85%', end: 'top 25%', scrub: 0.5, invalidateOnRefresh: true, onUpdate: ({ progress }) => tick(progress / 0.85) },
+    });
+    line.from(ground.querySelector('.ball'), { x: () => 80 - ground.clientWidth, rotation: -1440, duration: 0.85, ease: 'none' });
+    line.to(bails, { y: -46, x: (i: number) => (i ? 40 : -30), rotation: (i: number) => (i ? 70 : -60), duration: 0.15, ease: 'power2.out' });
+  },
+  /** Eleven fielders stand in a huddle and run out to their places. The run itself is the CSS transition of the field. */
+  spread: (gsap, _items, trigger) => {
+    trigger.classList.add('is-huddled');
+    gsap.to({}, { duration: 0.01, scrollTrigger: { trigger, start: 'top 65%', once: true, onEnter: () => trigger.classList.remove('is-huddled') } });
   },
   /** Icons are drawn line by line; the words beside them stay still. */
   draw: (gsap, items, trigger) =>

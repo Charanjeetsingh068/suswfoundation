@@ -18,7 +18,7 @@ it('shows the three events first, each with its own picture, how it works and ho
     facts.forEach(([, value]) => expect(row).toHaveTextContent(value));
     expect(within(row).getByRole('img').getAttribute('alt')).not.toBe('');
   });
-  expect(screen.getByRole('link', { name: 'Enter these events' })).toHaveAttribute('href', '/contact?about=athletics#form');
+  expect(screen.getByRole('link', { name: 'Enter these events' })).toHaveAttribute('href', '/events/athletics-meet-ambala#entry');
 });
 it('keeps what you need to know before the games', () => {
   renderApp('/athletics');

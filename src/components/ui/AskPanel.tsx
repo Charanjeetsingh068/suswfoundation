@@ -4,8 +4,8 @@ import { whatsappLink } from '../../utils/whatsapp';
 import Ball from '../drawings/Ball';
 
 /** Stands under a short heading beside a list of questions. The dot of the question mark is a ball that rolls in. */
-export default function AskPanel() {
-  const whatsapp = whatsappLink(site.whatsapp, 'Hello, I have a question about the foundation.');
+export default function AskPanel({ message = 'Hello, I have a question about the foundation.' }: { message?: string }) {
+  const whatsapp = whatsappLink(site.whatsapp, message);
   return (
     <aside className="ask" aria-label="Ask us directly">
       <div className="ask__mark" aria-hidden="true" data-motion="bounce">

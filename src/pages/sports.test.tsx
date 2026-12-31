@@ -11,7 +11,7 @@ it.each(events.map((event) => [event.sport, event] as const))('/%s holds all the
     expect(within(main).getAllByRole('heading', { name: title }).length).toBeGreaterThan(0);
     expect(main).toHaveTextContent(text);
   });
-  event.bring.forEach((item) => expect(main).toHaveTextContent(item));
+  event.bring.forEach(({ title }) => expect(main).toHaveTextContent(title));
   event.questions.forEach(({ question }) => expect(main).toHaveTextContent(question));
   (sport === 'cricket' ? cricketTerms : athleticsTerms).forEach(([term]) => expect(within(main).getAllByText(term).length).toBeGreaterThan(0));
 });

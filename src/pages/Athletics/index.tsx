@@ -7,12 +7,12 @@ import Duo from '../../components/ui/Duo';
 import PageHead from '../../components/ui/PageHead';
 import SectionHeading from '../../components/ui/SectionHeading';
 import Seo from '../../components/ui/Seo';
-import { eventsBySport } from '../../data/events';
+import { bringLines, eventsBySport } from '../../data/events';
 import { shadowsFilm } from '../../data/gallery';
 import { photos } from '../../data/photos';
 import { athleticsResults } from '../../data/results';
 import { athleticsTerms } from '../../data/sports';
-import { contactLink } from '../../data/topics';
+import { sportEntryLink } from '../../data/entry';
 import AgeGroups from './components/AgeGroups';
 import AthleticsTable from './components/AthleticsTable';
 import MeetDay from './components/MeetDay';
@@ -45,7 +45,7 @@ export default function Athletics() {
       {event && (
         <Duo photo={photos.packedBag}>
           <SectionHeading title="What to bring" />
-          <CheckList items={event.bring} />
+          <CheckList items={bringLines(event)} />
         </Duo>
       )}
       {event && <AskAndRead questions={event.questions} readTitle="Reading a race result" terms={athleticsTerms} />}
@@ -56,7 +56,7 @@ export default function Athletics() {
         </div>
       </section>
       <StartDrill />
-      <CtaBand title="Find your lane" text="Pick your age group and your events." to={contactLink('athletics')} label="Register as an athlete" />
+      <CtaBand title="Find your lane" text="Pick your age group and your events." to={sportEntryLink('athletics')} label="Register as an athlete" />
     </>
   );
 }

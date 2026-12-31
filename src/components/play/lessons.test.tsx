@@ -44,7 +44,24 @@ it('changes the records with the distance', async () => {
 
 it('says where each bowling length pitches', async () => {
   render(<BowlLength />);
-  expect(screen.getByRole('button', { name: 'Good length' })).toHaveAttribute('aria-pressed', 'true');
-  await userEvent.click(screen.getByRole('button', { name: 'Yorker' }));
+  expect(screen.getByRole('button', { name: 'Good length 6 to 8 m' })).toHaveAttribute('aria-pressed', 'true');
+  await userEvent.click(screen.getByRole('button', { name: 'Yorker 0 to 2 m' }));
   expect(screen.getByRole('status')).toHaveTextContent(/batter's feet/i);
+});
+it('bowls in real time and says how long the batter has at each speed', () => {
+  vi.useFakeTimers();
+  render(<BowlLength />);
+  const clock = () => screen.getByTestId('bowl-clock');
+  expect(clock()).toHaveTextContent('0.62 s');
+  fireEvent.click(screen.getByRole('button', { name: 'Fast 135 km/h' }));
+  act(() => vi.advanceTimersByTime(200));
+  expect(Number.parseFloat(clock().textContent!)).toBeLessThan(0.3);
+  act(() => vi.advanceTimersByTime(1000));
+  expect(clock()).toHaveTextContent('0.50 s');
+  fireEvent.click(screen.getByRole('button', { name: 'Slow 80 km/h' }));
+  act(() => vi.advanceTimersByTime(1500));
+  expect(clock()).toHaveTextContent('0.85 s');
+  fireEvent.click(screen.getByRole('button', { name: 'Bowl again' }));
+  act(() => vi.advanceTimersByTime(100));
+  expect(clock()).not.toHaveTextContent('0.85 s');
 });

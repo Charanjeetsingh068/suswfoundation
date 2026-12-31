@@ -1,23 +1,24 @@
 # Shaheed Udham Singh Sports Welfare Foundation website
 
 Static, data-driven React site for a public charitable trust in Ambala, Haryana. Focus: athletics and cricket, given equal weight.
+**Start every session with `docs/PROGRESS.md`**: what is done, what is next, what the owner turned down. Update it at the end of the work.
 Verified facts, unconfirmed points and private data rules: `docs/FACTS.md`. Read it before writing any content.
 Section blueprint for every page, and the WhatsApp and back-to-top rules: `docs/SECTIONS.md`. Where it differs from `docs/REQUIREMENTS.md`, it wins.
-Page-by-page requirements and build progress: `docs/REQUIREMENTS.md`. Read it before building any page.
+The first plan, for reference only: `docs/REQUIREMENTS.md`.
 
 ## Stack
 - Vite, React 18, TypeScript, React Router v6, lucide-react, react-hook-form + zod, react-helmet-async
 - GSAP + ScrollTrigger for animation. No Framer Motion.
 - Plain external CSS. No Tailwind, CSS modules, CSS-in-JS or inline styles.
 - Vitest + React Testing Library + user-event + jest-axe for tests.
-- No backend. One form only, on the Contact page (owner’s decision); it opens WhatsApp or email with the message ready. Razorpay is a placeholder; no real keys.
+- No backend. Every event has its own entry form on its page (`/events/<slug>#entry`); the form on the Contact page is for contact only (owner, 2026-12-31). Both open WhatsApp or email with the message ready. Razorpay is a placeholder; no real keys.
 
 ## Workflow: TDD, one component at a time
 1. RED: write `Component.test.tsx` next to the component; run it and see it fail for the right reason.
 2. GREEN: write the minimum code that passes.
 3. REFACTOR: clean up with tests green.
 4. RESPONSIVE: write its CSS mobile-first in the same step, and check 360, 768, 1024 and 1440px in a browser. Never leave responsive work for later.
-5. A page is done only when `npm test`, `npm run lint` and `npm run build` all pass. Then tick it in `docs/REQUIREMENTS.md`.
+5. A page is done only when `npm test`, `npm run lint` and `npm run build` all pass. Then update `docs/PROGRESS.md`.
 
 What to test: behaviour the user sees (rendering from data, filters, form validation, step navigation, keyboard use, links), all of `utils/` and `hooks/`, data integrity (unique slugs, valid references, alt text present), and one H1 per page.
 Never weaken or skip a test to make it pass. jsdom has no layout, so responsive behaviour is checked in a browser, not in unit tests.
@@ -25,7 +26,8 @@ Never weaken or skip a test to make it pass. jsdom has no layout, so responsive 
 ## Folder structure
 - `src/pages/<Page>/index.tsx` only composes sections; its sections live in `src/pages/<Page>/components/`.
 - `src/components/layout` and `src/components/ui`: only components used by two or more pages, or by the layout.
-- `src/data/`: all content, typed. `site.ts` holds name, motto, domain, phone and address.
+- `src/content/news/`: one Markdown file per story; how to add one: `docs/NEWS.md`.
+- `src/data/`: all other content, typed. `site.ts` holds name, motto, domain, phone and address.
 - `images/`: original photos and films, swapped by the owner (`licensed/` holds full-size originals only while they are being cut, never in git); `npm run photos` makes the light versions in `src/assets`. `src/data/photos.ts` is their registry, `src/data/images.ts` the one for logo, team and portrait.
 - `src/hooks`, `src/utils`, `src/types`, `src/routes/AppRoutes.tsx`.
 - Tests sit beside the file they test.

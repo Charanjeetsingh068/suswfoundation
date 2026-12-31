@@ -13,7 +13,7 @@ export default function Contact() {
     <>
       <Seo />
       <PageHead photo={photos.message} title="Contact the foundation" crumb="Contact">
-        <p>Enter an event, ask about a ground, or ask for help for a player. It all starts here.</p>
+        <p>Ask about a ground, help for a player, education or sponsorship.</p>
       </PageHead>
       <Ways />
       <section className="section section--white">

@@ -1,12 +1,12 @@
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import Picture from './Picture';
 import type { Photo } from '../../types';
 
 const SWIPE = 50;
 
 /** Rows of different widths that always fill the line. One tap opens a photo large. */
-export default function PhotoWall({ photos, few }: { photos: Photo[]; /** A handful on Home: on a phone they stand in one row to swipe. */ few?: boolean }) {
+export default function PhotoWall({ photos, few, flow }: { photos: Photo[]; /** Pictures travel to their new place when the wall changes. */ flow?: boolean; /** A handful on Home: on a phone they stand in one row to swipe. */ few?: boolean }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const touch = useRef(0);
   const [open, setOpen] = useState(0);
@@ -31,11 +31,11 @@ export default function PhotoWall({ photos, few }: { photos: Photo[]; /** A hand
 
   return (
     <>
-      <ul className={`wall${few ? ' wall--few' : ''}`} data-motion="glide">
+      <ul className={`wall${few ? ' wall--few' : ''}${flow ? ' flow' : ''}`} data-motion="glide">
         {photos.map((item, i) => (
-          <li key={item.name}>
+          <li key={item.name} style={flow ? ({ '--shot': `shot-${item.name}` } as CSSProperties) : undefined}>
             <button type="button" aria-label={`Open photo: ${item.alt}`} onClick={() => { setOpen(i); dialog.current?.showModal(); }}>
-              <Picture photo={item} plain sizes={`(min-width: 768px) ${i % 6 ? 46 : 63}vw, 90vw`} />
+              <Picture photo={item} plain sizes={`(min-width: 768px) ${i % 5 ? 46 : 63}vw, 90vw`} />
               <span className="wall__name">{item.caption}</span>
             </button>
           </li>

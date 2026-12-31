@@ -1,34 +1,18 @@
-import { zodResolver } from '@hookform/resolvers/zod';
-import { useEffect, useState, type MouseEvent } from 'react';
-import { useForm } from 'react-hook-form';
+import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { z } from 'zod';
 import Button from '../../../components/ui/Button';
 import { Field } from '../../../components/ui/Field';
 import { site } from '../../../data/site';
-import { topicById, topics, type Topic } from '../../../data/topics';
-import { mobile, required } from '../../../utils/validation';
-import { whatsappLink } from '../../../utils/whatsapp';
-import { contactMessage, messageRows, type ContactValues } from '../message';
+import { topicById, topics } from '../../../data/topics';
+import { useMessageForm } from '../../../hooks/useMessageForm';
+import { messageRows } from '../../../utils/message';
 
-const schemaFor = (topic: Topic) =>
-  z.object({
-    name: required('Enter your name'),
-    mobile,
-    message: z.string().trim().max(500, 'Keep it under 500 characters'),
-    extra: z.object(Object.fromEntries(topic.fields.map(({ name, error, options, type }) => [name, options || type ? z.string({ required_error: error }).min(1, error) : z.string({ required_error: error }).trim().min(2, error)]))),
-  });
-
-/** The only form on the site. The visitor sees the message being written, then sends it from their own WhatsApp or email. */
+/** Questions and requests to the foundation. The visitor sees the message being written, then sends it from their own WhatsApp or email. Entries to events have their own form on the event page. */
 export default function ContactForm() {
   const [params] = useSearchParams();
   const asked = params.get('about');
   const [topic, setTopic] = useState(topics[topics.length - 1]);
-  const [opened, setOpened] = useState('');
-  const { register, handleSubmit, getValues, watch, clearErrors, formState: { errors } } = useForm<ContactValues>({
-    resolver: zodResolver(schemaFor(topic)),
-    defaultValues: { name: '', mobile: '', message: '', extra: {} },
-  });
+  const { ref, register, clearErrors, formState: { errors }, values, opened, check, extraErrors, whatsapp, email } = useMessageForm(topic);
 
   // Read after the first paint: the ready-made HTML does not know the address's ?about=.
   useEffect(() => {
@@ -36,25 +20,8 @@ export default function ContactForm() {
     if (found) setTopic(found);
   }, [asked]);
 
-  const values = watch();
-  const message = contactMessage(topic, values);
-  const whatsapp = whatsappLink(site.whatsapp, message);
-  const email = site.email && `mailto:${site.email}?subject=${encodeURIComponent(topic.label)}&body=${encodeURIComponent(message)}`;
-  const extraErrors = errors.extra as Record<string, { message?: string }> | undefined;
-
-  /** The link opens only when the form is complete; otherwise the first gap gets the focus. */
-  const check = (app: string) => (event: MouseEvent) => {
-    if (schemaFor(topic).safeParse(getValues()).success) {
-      setOpened(app);
-      return;
-    }
-    event.preventDefault();
-    setOpened('');
-    void handleSubmit(() => {})();
-  };
-
   return (
-    <form className="contact-form" id="form" noValidate onSubmit={(event) => event.preventDefault()}>
+    <form ref={ref} className="contact-form" id="form" noValidate onSubmit={(event) => event.preventDefault()}>
       <fieldset className="topics">
         <legend>What is it about?</legend>
         {topics.map((item) => (
