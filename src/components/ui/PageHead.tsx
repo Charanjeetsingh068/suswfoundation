@@ -23,7 +23,7 @@ export default function PageHead({ title, crumb, trail, photo, film, facts, chil
   return (
     <header className={`page-head${look}`}>
       <div className="page-head__main">
-        {film && <div className="page-head__photo" data-zoom><GroundFilm film={film} auto sizes="(min-width: 1024px) 68vw, 140vw" /></div>}
+        {film && <div className="page-head__photo" data-zoom><GroundFilm film={film} auto sizes="(min-width: 1024px) 68vw, (min-width: 640px) 140vw, 110vw" /></div>}
         {photo && <div className="page-head__photo" data-zoom><Picture photo={photo} first sizes="(min-width: 1024px) 68vw, (min-width: 640px) 100vw, 140vw" /></div>}
         <div className="wrap page-head__in">
           <div className="page-head__text">

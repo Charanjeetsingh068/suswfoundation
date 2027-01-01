@@ -7,6 +7,7 @@ const logo = (size) => sharp(source).resize(size, size, { fit: 'contain', backgr
 await sharp(source).webp({ quality: 78 }).toFile('src/assets/images/logo/logo-400.webp');
 await logo(112).webp({ quality: 84 }).toFile('src/assets/images/logo/logo-112.webp');
 await sharp(source).resize(320).webp({ quality: 80 }).toFile('src/assets/images/logo/logo-320.webp');
+await sharp(source).resize(200).webp({ quality: 80 }).toFile('src/assets/images/logo/logo-200.webp');
 await logo(48).png().toFile('public/favicon.png');
 await logo(180).flatten({ background: '#ffffff' }).png().toFile('public/apple-touch-icon.png');
 

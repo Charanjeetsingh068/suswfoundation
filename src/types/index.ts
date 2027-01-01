@@ -97,7 +97,7 @@ export interface Film {
   src: string;
   /** What is to be seen, in one line. */
   text: string;
-  /** The upright cut, for a phone held upright. */
+  /** The film for a phone held upright: an upright cut, or a smaller copy. */
   tall?: string;
   poster: Photo;
   title: string;

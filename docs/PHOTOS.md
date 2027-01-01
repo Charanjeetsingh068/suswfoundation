@@ -9,46 +9,42 @@ People should be Indian, or could be from here (owner, 2026-12-30). Nobody touch
 | File | State | Where it shows | Envato ID | Address |
 |---|---|---|---|---|
 | `batter-and-bowler.jpg` | licensed | Home banner (film and its still) | 6X96YTM | https://elements.envato.com/bowler-delivering-ball-during-cricket-match-6X96YTM |
-| `cricket-from-above.jpg` | **sample** | Cricket banner (film and its still) | H79SM3M | https://elements.envato.com/a-drone-shot-of-cricket-players-playing-a-practice-H79SM3M |
+| `cricket-from-above.jpg` | licensed | Cricket banner (film and its still) | H79SM3M | https://elements.envato.com/a-drone-shot-of-cricket-players-playing-a-practice-H79SM3M |
 | `runners-on-the-ridge.jpg` | licensed | Home athletics, Gallery | 3BQQ8P3 | https://elements.envato.com/group-of-runners-training-in-a-park-side-view-3BQQ8P3 |
-| `batter-on-an-open-ground.jpg` | **sample** | not used now | AZASGBE | https://elements.envato.com/player-batting-while-playing-cricket-on-field-AZASGBE |
-| `runner-on-the-grass.jpg` | **sample** | Blogs | A3ZA97H | https://elements.envato.com/healthy-morning-running-male-athlete-on-the-green--A3ZA97H |
 | `match-in-play.jpg` | licensed | Home: how to enter, Gallery | WQMUL8B | https://elements.envato.com/cricket-match-at-grassy-field-WQMUL8B |
 | `long-jump.jpg` | licensed | Home: competitions, Services: lanes | 33J64K7 | https://elements.envato.com/long-jump-athlete-in-the-air-33J64K7 |
 | `running-shoes-on-grass.jpg` | licensed | Home: coaching, Services: lanes, Athletics event: what to bring | ELJ8DNE | https://elements.envato.com/running-is-always-a-great-exercise-ELJ8DNE |
 | `bat-ball-and-helmet.jpg` | licensed | Home: player support, Services: lanes, Get involved banner, Cricket event: what to bring | XHELEEJ | https://elements.envato.com/cricket-equipments-on-green-grass-XHELEEJ |
 | `knee-bandage.jpg` | licensed | Home: injury help, Services: lanes, About: third aim | PTUPYSF | https://elements.envato.com/sprain-PTUPYSF |
 | `para-long-jump.jpg` | licensed | Services: sport for everyone, About: fourth aim, Gallery | 89AVMT3 | https://elements.envato.com/front-view-of-sport-man-athlete-prosthesis-legs-ju-89AVMT3 |
-| `matches-on-the-maidan.jpg` | **sample** | Gallery | BVQT5V8 | https://elements.envato.com/cricket-players-enjoying-a-game-on-a-hazy-morning--BVQT5V8 |
+| `matches-on-the-maidan.jpg` | licensed | Gallery | BVQT5V8 | https://elements.envato.com/cricket-players-enjoying-a-game-on-a-hazy-morning--BVQT5V8 |
 | `run-out.jpg` | licensed | Home gallery strip, Gallery | L8GQ4BU | https://elements.envato.com/cricketers-L8GQ4BU |
 | `two-runners-at-sunrise.jpg` | licensed | Home gallery strip, About: who we are, Get involved, Athletics event banner, Gallery | 9GMTJCZ | https://elements.envato.com/two-people-enjoying-a-run-in-the-serene-outdoors-a-9GMTJCZ |
 | `helmet-on-the-field.jpg` | licensed | Home gallery strip, policy page banners, Gallery | MKF2CFR | https://elements.envato.com/a-cricket-helmet-rests-on-a-lush-green-field-MKF2CFR |
 | `batter-waiting.jpg` | licensed | Home gallery strip | NDZH6MS | https://elements.envato.com/side-view-of-cricket-player-batting-while-playing--NDZH6MS |
 | `ball-on-the-grass.jpg` | licensed | Home gallery strip, 404 banner | UUW38X9 | https://elements.envato.com/red-cricket-ball-seen-on-grass-UUW38X9 |
-| `runners-and-shadows.jpg` | **sample** | Athletics banner (film and its still) | W7W6U4A | https://elements.envato.com/silhouette-shadow-of-runners-on-grass-W7W6U4A |
+| `runners-and-shadows.jpg` | licensed | Athletics banner (film and its still) | W7W6U4A | https://elements.envato.com/silhouette-shadow-of-runners-on-grass-W7W6U4A |
 | `bowler-running-in.jpg` | licensed | Home cricket, About: who we are | 457BR34 | https://elements.envato.com/adult-male-cricketer-sprinting-across-field-in-uni-457BR34 |
-| `umpire-and-bowler.jpg` | **sample** | not used now | CH8DG53 | https://elements.envato.com/team-playing-cricket-on-pitch-against-sky-on-sunny-CH8DG53 |
-| `batter-and-keeper.jpg` | **sample** | not used now | KP5SHPP | https://elements.envato.com/high-angle-view-of-cricket-match-at-field-KP5SHPP |
-| `ball-in-hand.jpg` | **sample** | Questions banner, Gallery | S5GGJA4 | https://elements.envato.com/cricket-player-holding-a-leather-ball-S5GGJA4 |
+| `ball-in-hand.jpg` | licensed | Questions banner, Gallery | S5GGJA4 | https://elements.envato.com/cricket-player-holding-a-leather-ball-S5GGJA4 |
 | `on-the-start-line.jpg` | licensed | Register banner, Home: how to enter, About: first aim | WQHLPTX | https://elements.envato.com/athlete-at-starting-line-readies-for-sprint-focusi-WQHLPTX |
 | `coach-and-cones.jpg` | licensed | Services banner, About: second aim, Gallery | KN6249X | https://elements.envato.com/coach-monitoring-schoolgirls-during-running-compet-KN6249X |
 | `hands-together.jpg` | licensed | About banner, Services: lanes | 3862HAS | https://elements.envato.com/fitness-teamwork-and-hand-stack-with-people-on-cou-3862HAS |
-| `on-the-stand.jpg` | **sample** | Events: when is the next one | PXTZ4PN | https://elements.envato.com/missed-the-game-catch-up-online-PXTZ4PN |
-| `phone-in-the-stands.jpg` | **sample** | Contact banner | EU232FY | https://elements.envato.com/active-man-with-earphones-using-smartphone-at-stad-EU232FY |
-| `phone-on-the-field.jpg` | **sample** | Contact, beside the form | BY7KPNU | https://elements.envato.com/app-field-and-person-with-a-phone-for-baseball-inf-BY7KPNU |
-| `trophy-in-the-air.jpg` | **sample** | Get involved banner | K33M7JD | https://elements.envato.com/a-group-of-boys-in-soccer-team-shirts-holding-a-tr-K33M7JD |
-| `boundary-and-stands.jpg` | **sample** | Get involved: Boundary | GJE8NFT | https://elements.envato.com/cricket-ground-preparations-begin-ahead-of-npl-202-GJE8NFT |
-| `ground-at-night.jpg` | **sample** | Get involved: choice: sponsor | RHHBJ3M | https://elements.envato.com/aerial-view-tu-stadium-floodlights-now-operational-RHHBJ3M |
-| `runner-catching-breath.jpg` | **sample** | Get involved: choice: help a player | ETFHCMG | https://elements.envato.com/young-asian-man-having-streaching-before-jogging-i-ETFHCMG |
-| `tying-the-laces.jpg` | **sample** | Get involved: help a player | YWG5MUR | https://elements.envato.com/active-senior-tying-running-shoes-on-track-promoti-YWG5MUR |
-| `runner-with-the-flag.jpg` | **sample** | Services: competitions, Gallery | YH73JAS | https://elements.envato.com/celebration-portrait-and-man-with-flag-of-india-or-YH73JAS |
-| `ready-on-the-track.jpg` | **sample** | Services: coaching (chosen by the owner), Athletics event: the day | 9395Q6J | https://elements.envato.com/caucasian-young-man-athlete-running-exercise-on-a--9395Q6J |
-| `young-keeper.jpg` | **sample** | Services: player support, Gallery | Z5D8GUR | https://elements.envato.com/cricket-is-his-game-Z5D8GUR |
-| `runner-holding-his-knee.jpg` | **sample** | Services: injury help | 22LFVB3 | https://elements.envato.com/young-runner-with-leg-injury-sitting-on-floor-of-r-22LFVB3 |
-| `girl-on-the-trail.jpg` | **sample** | Services: sport for everyone, Gallery | R9F5YAU | https://elements.envato.com/kid-practicing-trail-running-in-the-forest-R9F5YAU |
-| `cricket-in-the-lane.jpg` | **sample** | Services: sport for everyone | MPPPJNH | https://elements.envato.com/two-boys-holding-skateboards-and-walking-down-a-na-MPPPJNH |
-| `hands-up-in-class.jpg` | **sample** | Services: education | BK2AWK6 | https://elements.envato.com/a-group-of-young-girls-and-boys-in-a-classroom-cla-BK2AWK6 |
-| `two-brothers.jpg` | **sample** | Services: sixth lane | B5PHJG3 | https://elements.envato.com/two-indian-brothers-going-to-school-in-goa-outdoor-B5PHJG3 |
+| `on-the-stand.jpg` | licensed | Events: when is the next one | PXTZ4PN | https://elements.envato.com/missed-the-game-catch-up-online-PXTZ4PN |
+| `phone-in-the-stands.jpg` | licensed | Contact banner | EU232FY | https://elements.envato.com/active-man-with-earphones-using-smartphone-at-stad-EU232FY |
+| `phone-on-the-field.jpg` | licensed | Contact, beside the form | BY7KPNU | https://elements.envato.com/app-field-and-person-with-a-phone-for-baseball-inf-BY7KPNU |
+| `trophy-in-the-air.jpg` | licensed | Get involved banner | K33M7JD | https://elements.envato.com/a-group-of-boys-in-soccer-team-shirts-holding-a-tr-K33M7JD |
+| `boundary-and-stands.jpg` | licensed | Get involved: Boundary | GJE8NFT | https://elements.envato.com/cricket-ground-preparations-begin-ahead-of-npl-202-GJE8NFT |
+| `ground-at-night.jpg` | licensed | Get involved: choice: sponsor | RHHBJ3M | https://elements.envato.com/aerial-view-tu-stadium-floodlights-now-operational-RHHBJ3M |
+| `runner-catching-breath.jpg` | licensed | Get involved: choice: help a player | ETFHCMG | https://elements.envato.com/young-asian-man-having-streaching-before-jogging-i-ETFHCMG |
+| `tying-the-laces.jpg` | licensed | Get involved: help a player | YWG5MUR | https://elements.envato.com/active-senior-tying-running-shoes-on-track-promoti-YWG5MUR |
+| `runner-with-the-flag.jpg` | licensed | Services: competitions, Gallery | YH73JAS | https://elements.envato.com/celebration-portrait-and-man-with-flag-of-india-or-YH73JAS |
+| `ready-on-the-track.jpg` | licensed | Services: coaching (chosen by the owner), Athletics event: the day | 9395Q6J | https://elements.envato.com/caucasian-young-man-athlete-running-exercise-on-a--9395Q6J |
+| `young-keeper.jpg` | licensed | Services: player support, Gallery | Z5D8GUR | https://elements.envato.com/cricket-is-his-game-Z5D8GUR |
+| `runner-holding-his-knee.jpg` | licensed | Services: injury help | 22LFVB3 | https://elements.envato.com/young-runner-with-leg-injury-sitting-on-floor-of-r-22LFVB3 |
+| `girl-on-the-trail.jpg` | licensed | Services: sport for everyone, Gallery | R9F5YAU | https://elements.envato.com/kid-practicing-trail-running-in-the-forest-R9F5YAU |
+| `cricket-in-the-lane.jpg` | licensed | Services: sport for everyone | MPPPJNH | https://elements.envato.com/two-boys-holding-skateboards-and-walking-down-a-na-MPPPJNH |
+| `hands-up-in-class.jpg` | licensed | Services: education | BK2AWK6 | https://elements.envato.com/a-group-of-young-girls-and-boys-in-a-classroom-cla-BK2AWK6 |
+| `two-brothers.jpg` | licensed | Services: sixth lane | B5PHJG3 | https://elements.envato.com/two-indian-brothers-going-to-school-in-goa-outdoor-B5PHJG3 |
 | `off-the-blocks.jpg` | **sample** | Athletics: 100 metres, Gallery | YKK9UYH | https://elements.envato.com/the-race-is-on-full-length-shot-of-a-handsome-youn-YKK9UYH |
 | `legs-on-the-bend.jpg` | **sample** | Athletics: 200 metres, Gallery | TYM3WVU | https://elements.envato.com/group-male-runners-run-on-track-TYM3WVU |
 | `over-the-pit.jpg` | **sample** | Athletics: long jump, Gallery | JNTZFK9 | https://elements.envato.com/young-female-long-jumper-jumping-mid-air-at-sport--JNTZFK9 |
@@ -81,12 +77,13 @@ People should be Indian, or could be from here (owner, 2026-12-30). Nobody touch
 
 Films, each with the same Envato address as its still:
 - `images/videos/batter-and-bowler.mp4` (1600x900) and `batter-and-bowler-tall.mp4` (540x720, for phones held upright): Home banner and Gallery, licensed, seconds 1.3 to 10.8 of the original. The still is its first frame.
-- `images/videos/cricket-from-above.mp4`: Cricket banner and Gallery, sample.
-- `images/videos/runners-and-shadows.mp4`: Athletics banner and Gallery, sample.
+- `images/videos/cricket-from-above.mp4` and `cricket-from-above-small.mp4` (for phones): Cricket banner and Gallery, licensed. The still is its first frame.
+- `images/videos/runners-and-shadows.mp4` and `runners-and-shadows-small.mp4`: Athletics banner and Gallery, licensed. The still is its first frame.
+- Cut with VLC (x264, 25 frames a second, 10 seconds, no sound).
 
 ## To swap one
 1. Make the folder `images/licensed/` if it is not there. Put the original, as large as you have it (2000px wide or more), in `images/licensed/` under the **same name**, and delete the sample of that name from `images/photos/`. Film: same name in `images/videos/`, .mp4, 10 to 15 seconds, no sound, under 2.5 MB.
-2. Run `npm run photos`. It makes 480, 800, 1200 and 1920px WebP files, and an upright cut where one is asked for. Where the subject stands in the picture is set in `cuts` in `scripts/photos.mjs`.
+2. Run `npm run photos`. It makes 480, 800, 1200 and 1920px WebP files (1040px too for banners), and an upright cut where one is asked for. Where the subject stands in the picture is set in `cuts` in `scripts/photos.mjs`.
 3. In `src/data/photos.ts` delete the Envato address at the end of that line, so "Sample photo" goes away. Then delete the large original from `images/licensed/`. If the picture shows something else, change its caption and description there too.
 
 To add a new gallery photo: put it in `images/licensed/`, run the command, add a line in `src/data/photos.ts` and its name to the list in `src/data/gallery.ts`.

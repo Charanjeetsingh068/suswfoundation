@@ -1,4 +1,5 @@
 import logoSmall from '../assets/images/logo/logo-112.webp';
+import logoPhone from '../assets/images/logo/logo-200.webp';
 import logoHeader from '../assets/images/logo/logo-320.webp';
 import logoLarge from '../assets/images/logo/logo-400.webp';
 import gurcharanKumar from '../assets/images/team/gurcharan-kumar.webp';
@@ -23,8 +24,8 @@ export const images = {
     alt: 'Foundation emblem: portrait of Shaheed Udham Singh between two runners, under a tricolour ribbon',
   },
   logoSmall: { src: logoSmall, width: 112, height: 112, alt: '' },
-  /** The header logo, about 160px wide on large screens. */
-  logoHeader: { src: logoHeader, width: 320, height: 298, alt: site.name },
+  /** The header logo, 64 to 100px wide. It stands on every page, so the small file comes first. */
+  logoHeader: { src: logoHeader, srcSet: `${logoPhone} 200w, ${logoHeader} 320w`, sizes: '(min-width: 1024px) 100px, 64px', width: 320, height: 298, alt: site.name },
   /** The bearded face of the logo (owner, 2026-12-30). Made with AI, as the label inside the owner's file says: never call it a photograph, and keep the credit. */
   udhamSingh: { src: udhamSingh, srcSet: `${udhamSinghSmall} 480w, ${udhamSingh} 960w`, width: 960, height: 1200, alt: 'Portrait of Udham Singh with a full beard, in a white turban and brown coat', credit: 'Portrait made with AI' },
   /** Portraits, all 240 x 280. */

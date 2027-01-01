@@ -15,7 +15,7 @@ export default function Header() {
     <header className={`site-header${compact ? ' site-header--compact' : ''}`}>
       <div className="wrap site-header__in">
         <Link className="brand" to="/">
-          <img src={logoHeader.src} width={logoHeader.width} height={logoHeader.height} alt={logoHeader.alt} />
+          <img src={logoHeader.src} srcSet={logoHeader.srcSet} sizes={logoHeader.sizes} width={logoHeader.width} height={logoHeader.height} alt={logoHeader.alt} />
         </Link>
         <nav className="site-nav" aria-label="Main">
           {mainNav.map(({ label, to }) => <NavLink key={to} to={to}>{label}</NavLink>)}

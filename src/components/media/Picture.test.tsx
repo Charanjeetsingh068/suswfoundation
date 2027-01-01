@@ -14,6 +14,6 @@ it('offers the upright cut only when the box stands upright', () => {
 it('marks a sample and nothing else', () => {
   const { rerender } = render(<Picture photo={photos.hands} />);
   expect(screen.queryByText('Sample photo')).toBeNull();
-  rerender(<Picture photo={photos.umpire} />);
+  rerender(<Picture photo={{ ...photos.ball, sample: 'https://elements.envato.com/a-sample' }} />);
   expect(screen.getByText('Sample photo')).toBeInTheDocument();
 });

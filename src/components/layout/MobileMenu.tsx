@@ -51,7 +51,7 @@ export default function MobileMenu() {
       <dialog className="drawer" ref={menu} aria-label="Menu">
         <div className="drawer__panel">
           <div className="drawer__head">
-            <img src={logoHeader.src} width={logoHeader.width} height={logoHeader.height} alt="" />
+            <img src={logoHeader.src} srcSet={logoHeader.srcSet} sizes={logoHeader.sizes} width={logoHeader.width} height={logoHeader.height} alt="" />
             <button className="icon-button" type="button" aria-label="Close menu" onClick={close}>
               <X aria-hidden="true" />
             </button>
