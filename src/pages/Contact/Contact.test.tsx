@@ -1,7 +1,7 @@
 import { fireEvent, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { axe } from 'jest-axe';
-import { expect, it } from 'vitest';
+import { afterEach, expect, it, vi } from 'vitest';
 import { allPaths } from '../../data/seo';
 import { places } from '../../data/site';
 import { topics } from '../../data/topics';
@@ -33,7 +33,7 @@ it('offers every subject in one list and asks nothing more than a name and a num
   }
 });
 
-it('takes a ground enquiry to WhatsApp and email, and does not claim it was booked', async () => {
+it('takes a ground enquiry to WhatsApp, and does not claim it was booked', async () => {
   renderApp('/contact?about=ground');
   expect(subject()).toHaveDisplayValue('Book a ground');
   await userEvent.type(screen.getByLabelText(/your name/i), 'Test Person');
@@ -42,7 +42,6 @@ it('takes a ground enquiry to WhatsApp and email, and does not claim it was book
   expect(screen.queryByText('Test Person')).toBeNull(); // nothing repeats what is typed
   const sent = decodeURIComponent(whatsapp().getAttribute('href')!);
   expect(sent).toContain('I want to ask about booking a ground.\n\nName: Test Person\nMobile: 9876543210\n\nCricket, on Sunday\n\nSent from the page: Contact');
-  expect(decodeURIComponent(screen.getByRole('link', { name: 'Send by email' }).getAttribute('href')!)).toContain('Test Person');
   await userEvent.click(whatsapp());
   expect(screen.getByRole('status')).toHaveTextContent(/only after you press send/i);
   expect(screen.getByText(/enquiry, not a booking/i)).toBeInTheDocument();
@@ -58,6 +57,55 @@ it('stops an incomplete message at the field and clears the error once it is rig
   await waitFor(() => expect(name).toHaveFocus()); // the first gap on the page
   await userEvent.type(name, 'Test Person');
   expect(name).toHaveAttribute('aria-invalid', 'false');
+});
+
+const fillIn = async () => {
+  await userEvent.type(screen.getByLabelText(/your name/i), 'Test Person');
+  await userEvent.type(screen.getByLabelText(/mobile/i), '9876543210');
+};
+const press = () => userEvent.click(screen.getByRole('button', { name: 'Send message' }));
+afterEach(() => vi.unstubAllGlobals());
+
+it('sends the form to our mailbox and says so only once the server agrees', async () => {
+  let agree: (reply: unknown) => void = () => {};
+  const post = vi.fn(() => new Promise((done) => { agree = done; }));
+  vi.stubGlobal('fetch', post);
+  renderApp('/contact?about=ground');
+  await fillIn();
+  await press();
+  await waitFor(() => expect(post).toHaveBeenCalledOnce());
+  const [address, { method, body }] = post.mock.calls[0] as unknown as [string, { method: string; body: string }];
+  expect([address, method]).toEqual(['/send.php', 'POST']);
+  expect(JSON.parse(body)).toEqual({ subject: 'Book a ground', name: 'Test Person', mobile: '9876543210', message: '', page: 'Contact', website: '' });
+  expect(screen.getByRole('status')).not.toHaveTextContent(/is sent/i);
+  await userEvent.click(screen.getByRole('button', { name: 'Sending…' }));
+  expect(post).toHaveBeenCalledOnce(); // an impatient second press sends nothing twice
+  agree({ ok: true, json: async () => ({ ok: true }) });
+  await waitFor(() => expect(screen.getByRole('status')).toHaveTextContent('Your message is sent.'));
+  expect(screen.getByLabelText(/your name/i)).toHaveValue('');
+});
+
+it.each([
+  ['the server refuses', async () => ({ ok: false, json: async () => ({ ok: false }) })],
+  ['the answer is no answer', async () => ({ ok: true, json: async () => JSON.parse('<?php') })],
+  ['there is no connection', async () => { throw new TypeError('offline'); }],
+])('keeps what was typed and points to WhatsApp when %s', async (_, reply) => {
+  vi.stubGlobal('fetch', vi.fn(reply));
+  renderApp('/contact');
+  await fillIn();
+  await press();
+  await waitFor(() => expect(screen.getByRole('status')).toHaveTextContent(/was not sent.*WhatsApp/));
+  expect(screen.getByLabelText(/your name/i)).toHaveValue('Test Person');
+});
+
+it('sends nothing while the form is incomplete', async () => {
+  const post = vi.fn();
+  vi.stubGlobal('fetch', post);
+  renderApp('/contact');
+  await press();
+  expect(await screen.findByText('Enter your name')).toBeInTheDocument();
+  await waitFor(() => expect(screen.getByLabelText(/your name/i)).toHaveFocus());
+  expect(post).not.toHaveBeenCalled();
 });
 
 it('opens on a general question when the link names no known subject', () => {

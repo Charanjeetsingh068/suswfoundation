@@ -6,8 +6,8 @@ export const site = {
   motto: 'Jai Hind, Vande Mataram',
   about: 'A public charitable trust in Ambala, Haryana. We organise athletics and cricket, and help young players with coaching, travel and injury care.',
   regdNo: '1716', // TODO: check against the registration certificate.
-  /** TODO: live domain without a trailing slash, e.g. "https://www.example.com". Turns on canonical links and sitemap.xml. */
-  url: '',
+  /** The live domain, without a trailing slash. Turns on canonical links and sitemap.xml. */
+  url: 'https://susswfoundation.org',
   /** Country code + number, digits only. Turns on the WhatsApp buttons. */
   whatsapp: '917009090997',
   phone: '+91-7009090997',

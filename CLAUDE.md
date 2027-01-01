@@ -11,7 +11,7 @@ The first plan, for reference only: `docs/REQUIREMENTS.md`.
 - GSAP + ScrollTrigger for animation. No Framer Motion.
 - Plain external CSS. No Tailwind, CSS modules, CSS-in-JS or inline styles.
 - Vitest + React Testing Library + user-event + jest-axe for tests.
-- No backend. One short form, `MessageForm`, on Contact, Register and Get involved only (owner, 2027-01-01); other pages have buttons to it. It opens WhatsApp or email with the message ready. Razorpay is a placeholder; no real keys.
+- No backend but one file: `public/send.php` mails the form to info@susswfoundation.org over SMTP (owner, 2027-01-01). Its password stands only on the server, in `susw-mail.php` above `public_html`. One short form, `MessageForm`, on Contact, Register and Get involved only (owner, 2027-01-01); other pages have buttons to it. WhatsApp is its second button. Razorpay is a placeholder; no real keys.
 
 ## Workflow: TDD, one component at a time
 1. RED: write `Component.test.tsx` next to the component; run it and see it fail for the right reason.

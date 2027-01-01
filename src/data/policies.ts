@@ -6,10 +6,11 @@ export const policies: Policy[] = [
     slug: 'privacy',
     title: 'Privacy Policy',
     description: 'What happens to the details you type into our contact form.',
-    short: 'This website stores nothing you type. We see your details only when you send them to us yourself.',
+    short: 'This website keeps no list of what you type. Your details come to us only when you press send.',
     sections: [
-      { heading: 'What the form does', text: 'The forms on the Contact, Register and Get involved pages write a message for you. It stays in your browser until you send it from your own WhatsApp or email. The message also names the page where you filled it in.' },
+      { heading: 'What the form does', text: 'The forms on the Contact, Register and Get involved pages send your subject, name, mobile number and message to our mailbox when you press “Send message”. With “Send on WhatsApp” you send them from your own WhatsApp instead. The message also names the page where you filled it in.' },
       { heading: 'What we do with your message', text: 'We use your name and number to reply to you and, if you enter an event, to keep the list of entries.' },
+      { heading: 'Against misuse', text: 'To stop robots, the server counts how often a form is sent from one connection. It keeps a code made from the connection address and the times for this, not your name or number.' },
       { heading: 'What not to send', text: 'Do not send Aadhaar numbers or copies of identity documents through this website.' },
       { heading: 'Players under 18', text: 'A parent or guardian should fill in the form.' },
       { heading: 'Google Maps and WhatsApp', text: 'The Contact page shows our office on Google Maps, which loads when you scroll near it. WhatsApp opens only when you press its button. Both follow their own privacy policies.' },

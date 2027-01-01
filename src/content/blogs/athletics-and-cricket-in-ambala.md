@@ -24,6 +24,6 @@ One person does the paperwork: the captain enters the whole side with one form. 
 
 1. Open the [event you want](/events) and read what to bring.
 2. Fill in the form on that page. It takes about a minute.
-3. Send it from your own WhatsApp or email. We answer with the details.
+3. Press send, or send it from your own WhatsApp. We answer with the details.
 
 Not sure which event is yours? [Ask us](/contact) and we will tell you.

@@ -5812,6 +5812,22 @@ html:has(.lightbox[open]) {
   max-width: 62ch;
   color: var(--muted);
 }
+.sheet__foot .sheet__said {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.625rem;
+  font-weight: var(--w-strong);
+}
+.sheet__said svg {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+.sheet__foot .sheet__said--sent {
+  color: var(--green);
+}
+.sheet__foot .sheet__said--failed {
+  color: var(--red);
+}
 @media (min-width: 640px) {
   .sheet__fields {
     grid-template-columns: 1fr 1fr;

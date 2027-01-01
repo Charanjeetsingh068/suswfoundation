@@ -79,7 +79,7 @@ export default function HowToEnter() {
               <Mark />
               <h3>Send</h3>
               <p>The form writes the message. You send it, and we reply to confirm.</p>
-              <ul className="steps__rows"><li>From your own WhatsApp or email</li></ul>
+              <ul className="steps__rows"><li>Straight to us, or on WhatsApp</li></ul>
               <Button look="cta" to={sportEntryLink(picked)}>Start your entry</Button>
             </li>
           </ol>

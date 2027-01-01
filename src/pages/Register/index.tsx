@@ -8,7 +8,7 @@ import Entry from './components/Entry';
 
 const next = [
   { title: 'You write', text: 'Fill in the short form on this page.' },
-  { title: 'You send', text: 'Send it from your own WhatsApp or email. Nothing is stored on this website.' },
+  { title: 'You send', text: 'It goes straight to our mailbox, or from your own WhatsApp.' },
   { title: 'We reply', text: 'We confirm the entry and tell you the date, the ground and the reporting time. Until then you are not registered.' },
 ];
 

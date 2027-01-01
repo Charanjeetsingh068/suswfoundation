@@ -1,3 +1,4 @@
+import { CircleAlert, CircleCheck } from 'lucide-react';
 import type { Topic } from '../../data/topics';
 import { useMessageForm } from '../../hooks/useMessageForm';
 import Button from './Button';
@@ -14,12 +15,19 @@ interface Props {
 
 /** The one form of the site, the same on Contact, Register and Get involved and nowhere else (owner): a subject, a name, a number, a message. */
 export default function MessageForm({ page, topics, topic, onTopic }: Props) {
-  const { ref, register, formState: { errors }, opened, check, whatsapp, email } = useMessageForm(topic, page);
+  const { ref, register, formState: { errors }, opened, check, whatsapp, send, sending } = useMessageForm(topic, page);
   const groups = [...new Set(topics.map(({ group }) => group))];
+  const said = {
+    no: opened ? `Your message is ready in ${opened}. It reaches us only after you press send there.` : 'We reply and talk through the rest with you.',
+    'on its way': 'Sending your message.',
+    sent: 'Your message is sent. We will call or write to you on your mobile number.',
+    failed: 'Your message was not sent. Please try again, or send it on WhatsApp.',
+  }[sending];
   const choices = (list: Topic[]) => list.map(({ id, label }) => <option key={id} value={id}>{label}</option>);
 
   return (
-    <form ref={ref} className="sheet" aria-label={`${page} form`} noValidate onSubmit={(event) => event.preventDefault()}>
+    <form ref={ref} className="sheet" aria-label={`${page} form`} noValidate onSubmit={send}>
+      <div hidden><input name="website" tabIndex={-1} autoComplete="off" /></div>
       <div className="sheet__fields">
         <div className="sheet__full">
           <Field label="What is it about?">
@@ -46,10 +54,14 @@ export default function MessageForm({ page, topics, topic, onTopic }: Props) {
       </div>
       <div className="sheet__foot">
         <div className="actions">
-          {whatsapp && <Button look="cta" href={whatsapp} onClick={check('WhatsApp')}>Send on WhatsApp</Button>}
-          {email && <Button href={email} onClick={check('your email app')}>Send by email</Button>}
+          <Button look="cta" type="submit">{sending === 'on its way' ? 'Sending…' : 'Send message'}</Button>
+          {whatsapp && <Button href={whatsapp} onClick={check('WhatsApp')}>Send on WhatsApp</Button>}
         </div>
-        <p role="status">{opened ? `Your message is ready in ${opened}. It reaches us only after you press send there.` : 'We reply and talk through the rest with you.'}</p>
+        <p role="status" className={sending === 'sent' || sending === 'failed' ? `sheet__said sheet__said--${sending}` : undefined}>
+          {sending === 'sent' && <CircleCheck aria-hidden="true" />}
+          {sending === 'failed' && <CircleAlert aria-hidden="true" />}
+          {said}
+        </p>
       </div>
     </form>
   );

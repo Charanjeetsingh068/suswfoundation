@@ -60,7 +60,7 @@ export default function EventView({ event }: { event: SportEvent }) {
       )}
       {over
         ? <CtaBand title="See what is next" text="New events are listed on one page." to="/events" label="See all events" art={sport === 'cricket' ? 'ball' : 'runner'} />
-        : <CtaBand title="Ready to enter?" text="One short form, sent from your own WhatsApp or email." to={entryLink(event)} label={enterLabel} art={sport === 'cricket' ? 'ball' : 'runner'} />}
+        : <CtaBand title="Ready to enter?" text="One short form, sent straight to us." to={entryLink(event)} label={enterLabel} art={sport === 'cricket' ? 'ball' : 'runner'} />}
     </>
   );
 }

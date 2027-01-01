@@ -17,7 +17,7 @@ export default function Contact() {
       <Ways />
       <section className="section section--white" id="form">
         <div className="wrap">
-          <SectionHeading title="Write to us">Your name, your number and what it is about. You send it from your own WhatsApp or email.</SectionHeading>
+          <SectionHeading title="Write to us">Your name, your number and what it is about. It comes straight to our mailbox, or send it on WhatsApp.</SectionHeading>
           <div className="form-split">
             <div className="form-split__photo form-split__photo--wide"><Picture photo={photos.phoneOnTheField} sizes="(min-width: 1024px) 60vw, 100vw" /></div>
             <ContactForm />
