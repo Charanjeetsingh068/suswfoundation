@@ -1,6 +1,6 @@
-import type { Block, NewsItem, Photo } from '../types';
+import type { Block, Blog, Photo } from '../types';
 
-export const categories: NewsItem['category'][] = ['Foundation', 'Athletics', 'Cricket'];
+export const categories: Blog['category'][] = ['Foundation', 'Athletics', 'Cricket'];
 const WORDS_A_MINUTE = 200;
 
 export const minutesToRead = (text: string) => Math.max(1, Math.round(text.trim().split(/\s+/).length / WORDS_A_MINUTE));
@@ -8,11 +8,11 @@ export const minutesToRead = (text: string) => Math.max(1, Math.round(text.trim(
 const idOf = (text: string) => text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 /**
- * Turns one file of src/content/news into a story. How to write one: docs/NEWS.md.
+ * Turns one file of src/content/blogs into a story. How to write one: docs/BLOGS.md.
  * A mistake stops the build and names the file, so nothing half-finished goes live.
  */
-export function parseStory(slug: string, raw: string, photos: Record<string, Photo>): NewsItem {
-  const wrong = (what: string): never => { throw new Error(`News file "${slug}": ${what}`); };
+export function parseStory(slug: string, raw: string, photos: Record<string, Photo>): Blog {
+  const wrong = (what: string): never => { throw new Error(`Blog file "${slug}": ${what}`); };
   const [, head, body] = /^---\n([\s\S]*?)\n---\n([\s\S]*)$/.exec(raw.replace(/\r\n/g, '\n').trim()) ?? wrong('it must begin with its details between two lines of ---.');
   const given = Object.fromEntries(head.split('\n').map((line) => [line.slice(0, line.indexOf(':')).trim(), line.slice(line.indexOf(':') + 1).trim()]));
   const need = (name: string) => given[name] || wrong(`the line "${name}:" is missing.`);
@@ -40,10 +40,10 @@ export function parseStory(slug: string, raw: string, photos: Record<string, Pho
 export const storyDay = (date: string) => new Date(`${date}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 
 /** Newest first, then the stories without a date in their given order. */
-export const inOrder = (list: NewsItem[]) => [...list].sort((a, b) => (b.date ?? '').localeCompare(a.date ?? '') || a.order - b.order);
+export const inOrder = (list: Blog[]) => [...list].sort((a, b) => (b.date ?? '').localeCompare(a.date ?? '') || a.order - b.order);
 
 /** The same subject first. */
-export function nextStories(list: NewsItem[], read: NewsItem, count: number): NewsItem[] {
+export function nextStories(list: Blog[], read: Blog, count: number): Blog[] {
   const others = list.filter(({ slug }) => slug !== read.slug);
   return [...others.filter(({ category }) => category === read.category), ...others.filter(({ category }) => category !== read.category)].slice(0, count);
 }

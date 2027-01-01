@@ -9,7 +9,7 @@ it('links the phone, email and social pages once they are filled in', () => {
   bar({ phone: '+91 99999 99999', email: 'office@example.com', social: [{ name: 'Facebook', href: 'https://facebook.com/example' }] });
   expect(screen.getByRole('link', { name: /99999/ })).toHaveAttribute('href', 'tel:+919999999999');
   expect(screen.getByRole('link', { name: /office@example/ })).toHaveAttribute('href', 'mailto:office@example.com');
-  expect(screen.getByRole('link', { name: 'Facebook' })).toHaveAttribute('href', 'https://facebook.com/example');
+  expect(screen.getByRole('link', { name: 'Facebook page' })).toHaveAttribute('href', 'https://facebook.com/example');
 });
 it('shows TBA and no dead links while details are missing', () => {
   bar({ phone: '', email: '', social: [{ name: 'Facebook', href: '' }] });

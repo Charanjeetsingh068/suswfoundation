@@ -1,5 +1,5 @@
 import { Suspense, useEffect, useRef, type ComponentType } from 'react';
-import { Route, Routes, useLocation } from 'react-router-dom';
+import { Navigate, Route, Routes, useLocation, useParams } from 'react-router-dom';
 import Layout from './components/layout/Layout';
 import PageMotion from './components/layout/PageMotion';
 import { policies } from './data/policies';
@@ -7,7 +7,7 @@ import { glideTo } from './utils/glide';
 
 export type Pages = Record<
   | 'Home' | 'About' | 'Athletics' | 'Cricket' | 'Events' | 'EventDetail' | 'Register' | 'Faq'
-  | 'Services' | 'GetInvolved' | 'Gallery' | 'Media' | 'NewsDetail' | 'Contact' | 'PolicyPage' | 'NotFound',
+  | 'Services' | 'GetInvolved' | 'Gallery' | 'Blogs' | 'BlogDetail' | 'Contact' | 'PolicyPage' | 'NotFound',
   ComponentType
 >;
 
@@ -42,6 +42,12 @@ function ScrollToTop() {
   return null;
 }
 
+/** The blogs were first called News: links sent before the change still open. */
+function OldNews() {
+  const { slug } = useParams();
+  return <Navigate to={slug ? `/blogs/${slug}` : '/blogs'} replace />;
+}
+
 export default function App({ pages: P }: { pages: Pages }) {
   return (
     <Layout>
@@ -60,8 +66,9 @@ export default function App({ pages: P }: { pages: Pages }) {
           <Route path="/faq" element={<P.Faq />} />
           <Route path="/get-involved" element={<P.GetInvolved />} />
           <Route path="/gallery" element={<P.Gallery />} />
-          <Route path="/media" element={<P.Media />} />
-          <Route path="/news/:slug" element={<P.NewsDetail />} />
+          <Route path="/blogs" element={<P.Blogs />} />
+          <Route path="/blogs/:slug" element={<P.BlogDetail />} />
+          {['/media', '/news', '/news/:slug'].map((old) => <Route key={old} path={old} element={<OldNews />} />)}
           <Route path="/contact" element={<P.Contact />} />
           {policies.map(({ slug }) => <Route key={slug} path={`/${slug}`} element={<P.PolicyPage />} />)}
           <Route path="*" element={<P.NotFound />} />

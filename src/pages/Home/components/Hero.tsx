@@ -5,7 +5,7 @@ import Words from '../../../components/ui/Words';
 import { groundFilm } from '../../../data/gallery';
 import { site } from '../../../data/site';
 
-const help = ['coaching', 'kit', 'travel'];
+const help = ['coaching', 'travel'];
 
 /** Banner: the film of an open ground across the whole width and the words on it. */
 export default function Hero() {
@@ -16,7 +16,7 @@ export default function Hero() {
         <div className="wrap hero__text">
           <h1><Words>Athletics and cricket in Ambala</Words></h1>
           <p className="hero__lead">A public charitable trust for young players. We organise athletics meets and cricket tournaments.</p>
-          <TypeLine lead="We help with" words={help} full="coaching, kit, travel and injury care." />
+          <TypeLine lead="We help with" words={help} full="coaching, travel and injury care." />
           <div className="actions">
             <Button look="cta" to="/register">Register now</Button>
             <Button look="line-light" to="/services">See our services</Button>

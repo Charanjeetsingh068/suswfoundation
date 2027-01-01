@@ -14,7 +14,6 @@ import type { SportEvent } from '../../types';
 import { eventDay, eventFacts, eventState, openEvents } from '../../utils/events';
 import BringList from './components/BringList';
 import DaySteps from './components/DaySteps';
-import EntryForm from './components/EntryForm';
 import Results from './components/Results';
 
 /** One event from first look to entry. Everything on it comes from its entry in data/events.ts. */
@@ -40,7 +39,6 @@ export default function EventView({ event }: { event: SportEvent }) {
         {over ? <p><strong>This event is over.</strong></p> : <div className="actions"><Button look="cta" to={entryLink(event)}>Enter this event</Button></div>}
       </PageHead>
       <Results event={event} />
-      {!over && <EntryForm event={event} />}
       <DaySteps steps={order} photo={photos.day} />
       {!over && <BringList event={event} />}
       <section className="section section--white">

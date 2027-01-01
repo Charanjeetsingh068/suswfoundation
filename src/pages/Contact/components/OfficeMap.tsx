@@ -1,11 +1,30 @@
-import { useState } from 'react';
-import { MapPin } from 'lucide-react';
 import Button from '../../../components/ui/Button';
-import { addressLine } from '../../../data/site';
+import Facts from '../../../components/ui/Facts';
+import SectionHeading from '../../../components/ui/SectionHeading';
+import { places, site } from '../../../data/site';
 
-/** Google Maps loads only when asked for. TODO: use the exact map pin once shared. */
+/** Every place of the foundation: its address, and beside it on Google Maps. The map loads as the visitor comes near it. */
 export default function OfficeMap() {
-  const [open, setOpen] = useState(false);
-  if (!open) return <div className="map-door"><MapPin aria-hidden="true" /><Button look="line-light" onClick={() => setOpen(true)}>Show map</Button></div>;
-  return <iframe className="map" title="Map of our office" src={`https://www.google.com/maps?q=${encodeURIComponent(addressLine)}&output=embed`} />;
+  return (
+    <section className="section section--mown">
+      <div className="wrap offices">
+        {places.map(({ name, address, map }) => (
+          <div key={name} className="office">
+            <div>
+              <SectionHeading title={name} />
+              <Facts
+                rows={[
+                  ['Address', address],
+                  ...(site.officeHours ? [['Office hours', site.officeHours] as [string, string]] : []),
+                  ['Before you visit', 'Please call first, so that someone is there to meet you.'],
+                ]}
+              />
+              <div className="actions"><Button href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(map)}`}>Get directions</Button></div>
+            </div>
+            <iframe className="map" title={`Map: ${name}`} loading="lazy" src={`https://www.google.com/maps?q=${encodeURIComponent(map)}&z=15&output=embed`} />
+          </div>
+        ))}
+      </div>
+    </section>
+  );
 }

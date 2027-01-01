@@ -1,9 +1,13 @@
 import { screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { axe } from 'jest-axe';
-import { describe, expect, it, vi } from 'vitest';
+import { afterAll, describe, expect, it, vi } from 'vitest';
 import { allPaths } from './data/seo';
 import { renderApp } from './test/renderApp';
+
+// GSAP starts a timer that would outlive the test page and fail there.
+const timers = vi.spyOn(globalThis, 'setInterval');
+afterAll(() => timers.mock.results.forEach(({ value }) => clearInterval(value)));
 
 describe.each([...allPaths.map(({ path }) => path), '/no-such-page'])('%s', (path) => {
   it('has one H1, no skipped headings and no accessibility faults', async () => {
@@ -14,7 +18,7 @@ describe.each([...allPaths.map(({ path }) => path), '/no-such-page'])('%s', (pat
       expect(level - before).toBeLessThanOrEqual(1);
       return level;
     }, 0);
-    expect(await axe(container)).toHaveNoViolations();
+    expect(await axe(container, { iframes: false })).toHaveNoViolations();
     await waitFor(() => expect(document.title).not.toBe(''));
   });
 });

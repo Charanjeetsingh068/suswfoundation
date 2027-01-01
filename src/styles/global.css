@@ -90,11 +90,9 @@
    The same names simply stand for lighter colours inside, so every part follows. */
 .section--navy,
 .head-facts,
-.map-door,
 .section--deep,
 .section--kesari,
 .duo--navy,
-.places-map,
 .sponsor-ground,
 .ask {
   --chalk: #0a2e86;
@@ -428,6 +426,7 @@ h1 .word:nth-child(n + 4) > span {
 }
 .field {
   display: grid;
+  align-content: start; /* an error beside it does not stretch it */
   gap: 0.4rem;
   min-width: 0;
   padding: 0;
@@ -580,6 +579,32 @@ h1 .word:nth-child(n + 4) > span {
 .social a:hover {
   background: var(--navy);
   color: var(--white);
+}
+.social--named {
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.social--named li,
+.social--named li:first-child {
+  border: 1px solid var(--line);
+}
+.social.social--named li > a {
+  display: grid;
+  grid-auto-flow: column;
+  gap: 0.5rem;
+  width: auto;
+  height: 2.75rem;
+  padding: 0 0.875rem;
+  color: var(--navy);
+  font-weight: var(--w-strong);
+  background: none;
+}
+.social.social--named li > a:hover {
+  background: var(--navy);
+  color: var(--white);
+}
+.social.social--named li > a:hover svg {
+  color: inherit;
 }
 .top-bar .social li {
   border-color: var(--lime);
@@ -904,9 +929,8 @@ html:has(.drawer[open]) {
   font-size: clamp(0.875rem, 0.3rem + 2.7vw, 1rem);
   font-weight: var(--w-strong);
 }
-/* On a phone: who we are, how to reach us, the services. The menu already lists every page. */
+/* On a phone: who we are, how to reach us, the services, every page (owner, 2027-01-01). */
 @media (max-width: 767px) {
-  .site-footer__pages,
   .site-footer__name + p {
     display: none;
   }
@@ -916,7 +940,7 @@ html:has(.drawer[open]) {
   .site-footer__in address {
     order: 1;
   }
-  .site-footer__services {
+  :is(.site-footer__services, .site-footer__pages) {
     order: 2;
   }
 }
@@ -1179,7 +1203,7 @@ html:has(.drawer[open]) {
 }
 .crumbs a {
   display: inline-block;
-  padding-block: 0.5rem;
+  padding-block: 0.75rem;
 }
 /* Two runners side by side: as tall as the panel is wide enough for. */
 /* A photograph needs more height than a drawing. */
@@ -1357,9 +1381,6 @@ html:has(.drawer[open]) {
     order: 1;
   }
 }
-
-
-
 
 .facts > div {
   display: grid;
@@ -1860,37 +1881,6 @@ html:has(.drawer[open]) {
 }
 
 /* 8 Drawings =============================================================== */
-.places-map {
-  width: 100%;
-  background: var(--navy) var(--crowd);
-}
-.places-map text {
-  font: var(--w-head) 24px var(--font-head);
-  fill: var(--white);
-  text-anchor: middle;
-}
-.places-map .spot__big {
-  font-size: 56px;
-}
-.places-map .spot__huge {
-  font-size: 96px;
-}
-.places-map path,
-.places-map rect {
-  fill: var(--navy-deep);
-  stroke: var(--lime);
-  stroke-width: 3;
-  transition: fill 0.25s;
-}
-.places-map__pole {
-  stroke-width: 8;
-}
-.places-map .is-on path,
-.places-map .is-on rect {
-  fill: var(--kesari);
-  stroke: var(--white);
-  stroke-width: 5;
-}
 .runner {
   overflow: visible;
 }
@@ -5027,7 +5017,6 @@ html:has(.drawer[open]) {
   }
 }
 
-
 /* Cricket */
 /* Enter your team: four ruled lines, as on a team sheet, beside the captain. */
 .enter {
@@ -5349,204 +5338,22 @@ html:has(.drawer[open]) {
   justify-items: start;
 }
 
-.sponsor-spots {
-  display: grid;
-  gap: 1.5rem;
-}
-.sponsor-spots button {
-  position: relative;
-  display: grid;
-  grid-template-columns: 1fr auto;
-  width: 100%;
-  gap: 0 1rem;
-  padding: 1rem;
-  border: 0;
-  border-top: 2px solid var(--navy);
-  background: none;
-  text-align: left;
-  cursor: pointer;
-}
-.sponsor-spots button b {
-  grid-column: 1 / -1;
-  font: var(--w-head) clamp(1.3rem, 0.96rem + 1.12vw, 2rem) / 1.2 var(--font-head);
-}
-.sponsor-spots button:hover {
-  background: var(--paper);
-}
-.sponsor-spots [aria-pressed='true'],
-.sponsor-spots [aria-pressed='true']:hover {
-  background: var(--navy);
-  color: var(--white);
-}
-@media (min-width: 1024px) {
-  .sponsor-spots {
-    grid-template-columns: 5fr 7fr;
-    align-items: center;
-    gap: 3rem;
-  }
-}
-
-/* The one form. Beside it the message writes itself on ruled paper. */
-.contact-form {
-  display: grid;
-  gap: 2rem;
-  scroll-margin-top: 0.5rem;
-}
-.topics {
-  margin: 0;
-  padding: 0;
-  border: 0;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0.5rem;
-}
-.topics label:last-child:nth-child(even) {
-  grid-column: 1 / -1; /* five subjects: the last takes the whole row */
-}
-.topics legend {
-  margin-bottom: 0.75rem;
-  font-weight: var(--w-strong);
-}
-.topics label {
-  position: relative;
-  display: grid;
-  align-content: start;
-  padding: 0.85rem 0.85rem 0.85rem 2.5rem;
-  border: 2px solid var(--line);
-  background: var(--white);
-  cursor: pointer;
-  transition: background-color 0.2s;
-}
-.topics label:hover {
-  background: var(--paper);
-}
-.topics label:has(:checked) {
-  background: var(--navy);
-  border-color: var(--navy);
-}
-.topics label:has(:checked) :is(span, small) {
-  color: var(--white);
-}
-.topics label:has(:focus-visible) {
-  outline: 3px solid var(--focus);
-  outline-offset: 2px;
-}
-.topics input {
-  position: absolute;
-  left: 0.85rem;
-  top: 1.1rem;
-  width: 1.125rem;
-  height: 1.125rem;
-  accent-color: var(--kesari);
-}
-.topics span {
-  display: block;
-  line-height: 1.35;
-  color: var(--navy);
-  font-weight: var(--w-strong);
-}
-.topics small {
-  display: block;
-  font-size: 0.9375rem;
-  line-height: 1.35;
-  color: var(--muted);
-}
-.contact-form__fields {
-  display: grid;
-  gap: 1.25rem;
-  align-content: start;
-}
-.contact-form__note {
-  margin-top: 0.75rem;
-  color: var(--muted);
-}
-.letter {
-  display: grid;
-  gap: 1.25rem;
-  align-content: start;
-}
-.letter__sheet {
-  display: grid;
-  gap: 1rem;
-  align-content: start;
-  padding: 1.75rem 1.5rem 2rem;
-  background: var(--paper);
-  border: 2px solid var(--navy);
-  border-top-width: 12px;
-}
-.letter__sheet dl > div {
-  position: relative;
-  display: grid;
-  grid-template-columns: 8.5rem 1fr;
-  gap: 0 1rem;
-  min-height: 2.5rem;
-  align-items: end;
-  padding-bottom: 0.25rem;
+/* The policies: all five in one row of tabs, the short answer large, then the rules line by line. */
+.policy-nav {
   border-bottom: 1px solid var(--line);
+  background: var(--paper);
 }
-.letter__sheet dl > div::after {
-  content: '';
-  position: absolute;
-  inset: auto 0 -1px;
-  height: 2px;
-  background: var(--navy);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.4s;
-}
-.letter__sheet .is-written::after {
-  transform: none;
-}
-.letter__sheet dt {
-  color: var(--muted);
-}
-.letter__sheet dd {
-  font-weight: var(--w-strong);
-  overflow-wrap: anywhere;
-}
-.letter a[href^='tel'] {
-  white-space: nowrap;
-}
-.letter__words {
-  white-space: pre-line;
-  overflow-wrap: anywhere;
-}
-@media (min-width: 640px) {
-  .topics {
-    grid-template-columns: repeat(3, 1fr);
-  }
-  .topics label:last-child:nth-child(even) {
-    grid-column: span 2;
-  }
-  .contact-form__fields {
-    grid-template-columns: 1fr 1fr;
-  }
-  .contact-form__wide {
-    grid-column: 1 / -1;
-  }
-}
-@media (min-width: 1024px) {
-  .contact-form {
-    grid-template-columns: 7fr 5fr;
-    gap: 2.5rem clamp(2.5rem, 5vw, 5rem);
-  }
-  .topics {
-    grid-column: 1 / -1;
-    grid-template-columns: repeat(5, 1fr);
-  }
-  .topics label:last-child:nth-child(even) {
-    grid-column: auto;
-  }
-  .letter {
-    align-self: start;
-    position: sticky;
-    top: 6.5rem;
-  }
+.policy-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 clamp(1.25rem, 2.6vw, 2.75rem);
+  padding-block: 0.25rem;
 }
 .policy-nav a {
   display: block;
-  padding: 0.7rem 1rem;
-  border-left: 4px solid var(--line);
+  padding-block: 0.75rem;
+  border-bottom: 3px solid transparent;
+  color: var(--ink);
   font-weight: var(--w-strong);
   text-decoration: none;
 }
@@ -5557,12 +5364,50 @@ html:has(.drawer[open]) {
   border-color: var(--kesari);
   color: var(--navy);
 }
+.policy {
+  display: grid;
+  gap: 2rem clamp(2rem, 6vw, 7rem);
+}
+.policy__short {
+  color: var(--navy);
+  font: var(--w-head) clamp(1.25rem, 0.9rem + 1.5vw, 2.25rem) / 1.3 var(--font-head);
+  text-wrap: balance;
+}
+.policy__rules > div {
+  display: grid;
+  gap: 0.375rem 2rem;
+  padding-block: 1.25rem;
+  border-top: 1px solid var(--line);
+}
+.policy__rules > div:last-child {
+  border-bottom: 1px solid var(--line);
+}
+.policy__rules h2 {
+  color: var(--navy);
+  font: var(--w-strong) 1.0625rem/1.4 var(--font-head);
+  letter-spacing: 0;
+}
+.policy__rules dd {
+  max-width: 62ch;
+}
 @media (min-width: 768px) {
-  .policy-nav ul {
+  .policy__rules > div {
+    grid-template-columns: 1fr 2fr;
+    padding-block: 1.5rem;
+  }
+}
+@media (min-width: 1024px) {
+  .policy {
+    grid-template-columns: 4fr 8fr;
+    align-items: start;
+  }
+  .policy__short {
     position: sticky;
     top: 7rem;
   }
-}.lightbox {
+}
+
+.lightbox {
   width: 100vw;
   max-width: none;
   height: 100dvh;
@@ -5690,12 +5535,7 @@ html:has(.lightbox[open]) {
     padding-inline: 5rem;
   }
 }
-.facts + .map {
-  margin-top: 1.5rem;
-}
-.map {
-  height: 22rem;
-}
+
 .prose {
   display: grid;
   gap: 1.5rem;
@@ -5869,48 +5709,256 @@ html:has(.lightbox[open]) {
   }
 }
 
-/* The two sports side by side: photograph, what matters, what to do. */
-.panels {
-  display: grid;
-  gap: 2.25rem clamp(1.5rem, 3vw, 3.5rem);
-}
-.panel {
-  display: grid;
-  grid-template-rows: auto 1fr;
-}
-.panel__photo {
-  height: clamp(11.5rem, 50vw, 20rem);
+/* The new photograph is wiped across the old one. */
+.swap {
+  position: relative;
+  height: 100%;
   overflow: clip;
 }
-.panel__text {
-  display: flex;
-  flex-direction: column;
-  padding-top: 1rem;
+.swap > div {
+  position: absolute;
+  inset: 0;
 }
-.panel h3 {
-  color: var(--navy);
-  font: var(--w-head) clamp(1.0625rem, 0.9rem + 1.3vw, 2rem) / 1.2 var(--font-head);
+.swap__new {
+  animation: wipe 0.7s cubic-bezier(0.65, 0, 0.2, 1);
 }
-.panel__text > p {
-  margin-top: 0.375rem;
+
+/* Register: the same two photographs as on Home, lower, with the form right under them. */
+.steps__pick--low {
+  margin-bottom: clamp(1.75rem, 3vw, 3rem);
 }
-.panel .panel__list {
-  margin-block: 1rem 0.375rem;
-  color: var(--navy);
-  font-size: var(--size-small);
-  font-weight: var(--w-strong);
+.steps__pick--low .picture {
+  height: clamp(8.5rem, 20vw, 21rem);
 }
-.panel .actions {
-  align-items: center;
-  margin-top: auto;
-  padding-top: 1.25rem;
+.steps__pick--low .picture img {
+  object-position: 50% 12%; /* hands and heads stay in the low frame */
 }
-@media (min-width: 768px) {
-  .panels {
+/* Three choices on a phone: a row each, with its photograph. */
+@media (max-width: 639px) {
+  .steps__pick--rows {
+    flex-direction: column;
+    border: 0;
+  }
+  .steps__pick--rows button,
+  .steps__pick--rows button + button {
+    display: grid;
+    grid-template-columns: 6.5rem 1fr;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .steps__pick--rows button:first-child {
+    border-top: 1px solid var(--line);
+  }
+  .steps__pick--rows .picture {
+    display: block;
+    height: 4.5rem;
+  }
+  .steps__pick--rows .picture__sample {
+    display: none; /* larger than the picture; the large one beside the form says it */
+  }
+  .steps__pick--rows .steps__label {
+    gap: 0 0.5rem;
+  }
+  .steps__pick--rows .steps__label small {
+    display: block;
+    grid-row: 2;
+    color: var(--muted);
+    font-size: var(--size-small);
+  }
+  .steps__pick--rows .steps__label i {
+    grid-row: 1 / 3;
+    align-self: center;
+  }
+}
+/* Answers with a small photograph over each. */
+.steps__pick--low + .picks {
+  margin-bottom: 1.75rem;
+}
+
+/* The form, one pale sheet on Contact, Register and Get involved. Nothing repeats what is typed (owner). */
+.sheet {
+  display: grid;
+  align-content: start;
+  gap: 1.75rem clamp(2rem, 4vw, 4.5rem);
+  padding: clamp(1.25rem, 3.2vw, 3.5rem);
+  border-top: 4px solid var(--kesari);
+  background: var(--paper);
+}
+.sheet__fields {
+  display: grid;
+  gap: 1.25rem;
+}
+/* White fields with one strong line under them. */
+.sheet .field :is(input, select, textarea) {
+  border-color: transparent transparent var(--muted);
+  transition: border-color 0.2s;
+}
+.sheet .field :is(input, select, textarea):hover {
+  border-bottom-color: var(--navy);
+}
+.sheet .field :is(input, select, textarea):focus {
+  border-color: var(--navy);
+}
+.sheet .field [aria-invalid='true'] {
+  border-color: var(--red);
+}
+.sheet__foot {
+  display: grid;
+  gap: 1rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--trees-near);
+}
+.sheet__foot p {
+  max-width: 62ch;
+  color: var(--muted);
+}
+@media (min-width: 640px) {
+  .sheet__fields {
     grid-template-columns: 1fr 1fr;
   }
-  .panel__photo {
-    height: clamp(15rem, 27vw, 30rem);
+  .sheet__full {
+    grid-column: 1 / -1;
+  }
+}
+/* A photograph and the form beside it, as tall as each other. */
+.form-split {
+  display: grid;
+}
+.form-split__photo {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: clip;
+}
+@media (min-width: 1024px) {
+  .form-split {
+    grid-template-columns: 5fr 7fr;
+  }
+  .form-split__photo {
+    aspect-ratio: auto;
+    min-height: 34rem;
+  }
+  .form-split__photo > * {
+    position: absolute;
+    inset: 0;
+  }
+  .form-split .sheet {
+    align-content: center;
+  }
+}
+/* Register: the facts of the event beside the form. */
+.form-split--facts {
+  gap: 2rem clamp(2rem, 5vw, 5rem);
+}
+.brief {
+  align-self: center;
+}
+.brief h3 {
+  margin-bottom: 1rem;
+  color: var(--navy);
+  font: var(--w-head) clamp(1.0625rem, 0.9rem + 0.8vw, 1.625rem) / 1.25 var(--font-head);
+}
+.brief > p {
+  margin-top: 1rem;
+  color: var(--muted);
+}
+/* On a phone the banner already shows a phone in a hand: the form comes at once. */
+@media (max-width: 639.98px) {
+  .form-split__photo--wide {
+    display: none;
+  }
+}
+
+/* Contact: every way to reach us in one strip under the banner. */
+.ways-strip {
+  background: var(--paper);
+}
+.ways li {
+  border-bottom: 1px solid var(--line);
+}
+.ways a {
+  display: grid;
+  grid-template-columns: 1.25rem 5.25rem 1fr;
+  gap: 0 0.75rem;
+  align-items: center;
+  height: 100%;
+  min-height: 3.25rem;
+  padding-block: 0.5rem;
+  text-decoration: none;
+}
+.ways svg {
+  width: 1.25rem;
+  color: var(--kesari);
+}
+.ways span {
+  color: var(--muted);
+}
+.ways b {
+  min-width: 0;
+  color: var(--navy);
+  font-weight: var(--w-strong);
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.ways a:hover b {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.follow {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding-block: 0.75rem;
+}
+.offices {
+  display: grid;
+  gap: var(--section);
+}
+.office {
+  display: grid;
+  gap: 2rem clamp(2rem, 5vw, 5rem);
+}
+.office .actions {
+  margin-top: 1.5rem;
+}
+.map {
+  width: 100%;
+  height: clamp(20rem, 42vw, 34rem);
+  border: 0;
+  background: var(--trees-near);
+}
+@media (min-width: 640px) {
+  .ways {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 2.5rem;
+  }
+  .ways a {
+    grid-template-columns: 1.75rem 1fr;
+    align-content: center;
+    padding-block: 1rem;
+  }
+  .ways svg {
+    grid-row: span 2;
+    align-self: start;
+    width: 1.75rem;
+    height: 1.75rem;
+  }
+}
+@media (min-width: 1200px) {
+  .ways {
+    grid-template-columns: 1fr 1fr 1.45fr 1.45fr;
+  }
+  .ways li {
+    border-bottom: 0;
+  }
+  .ways a {
+    padding-block: 1.5rem;
+  }
+}
+@media (min-width: 1024px) {
+  .office {
+    grid-template-columns: 4fr 8fr;
+    align-items: center;
   }
 }
 
@@ -6253,7 +6301,7 @@ html:has(.lightbox[open]) {
 }
 @media (min-width: 640px) and (max-width: 1279px) {
   .needs {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(3, 1fr);
   }
   .serve--three .needs {
     grid-column: 1 / -1;
@@ -6442,72 +6490,6 @@ html:has(.lightbox[open]) {
   }
 }
 
-/* Three ways to reach us, in one row on a wide screen. */
-.ways li {
-  border-top: 1px solid var(--line);
-}
-.ways li:last-child {
-  border-bottom: 1px solid var(--line);
-}
-.ways a {
-  display: grid;
-  grid-template-columns: 1.25rem 5.5rem 1fr;
-  gap: 0 0.75rem;
-  align-items: center;
-  min-height: 3.25rem;
-  text-decoration: none;
-}
-.ways svg {
-  width: 1.25rem;
-  color: var(--kesari);
-}
-.ways span {
-  color: var(--muted);
-}
-.ways b {
-  color: var(--navy);
-  font-weight: var(--w-strong);
-  overflow-wrap: anywhere;
-}
-@media (min-width: 1024px) {
-  .ways {
-    display: grid;
-    grid-template-columns: 1fr 1fr 1.5fr;
-    gap: 0 3rem;
-  }
-  .ways li,
-  .ways li:last-child {
-    border-width: 2px 0 0;
-    border-color: var(--navy);
-  }
-  .ways a {
-    grid-template-columns: 1.75rem 1fr;
-    padding-block: 1.25rem;
-  }
-  .ways svg {
-    grid-row: span 2;
-    align-self: start;
-    width: 1.75rem;
-    height: 1.75rem;
-  }
-  .ways b {
-    font-size: clamp(1.25rem, 0.6rem + 1vw, 1.625rem);
-  }
-}
-.map-door {
-  display: grid;
-  place-content: center;
-  justify-items: center;
-  gap: 1rem;
-  min-height: 14rem;
-  background: var(--navy);
-}
-.map-door svg {
-  width: 3rem;
-  height: 3rem;
-  color: var(--kesari);
-  stroke-width: 1.5;
-}
 .faq-groups {
   display: grid;
   gap: 2.5rem;
@@ -6581,12 +6563,6 @@ html:has(.lightbox[open]) {
   .sports h3 button,
   .aims--large h3,
   .ask__title,
-  .scale__name,
-  .sponsor-spots button b {
-    font-size: 1.0625rem;
-    font-weight: 600;
-    line-height: 1.3;
-  }
   .run-row :is(h3, b),
   .fact a,
   .steps__label b,
@@ -6716,7 +6692,7 @@ html:has(.lightbox[open]) {
   }
   .facts > div,
   .split .facts > div {
-    grid-template-columns: 6.5rem 1fr;
+    grid-template-columns: 7.5rem 1fr;
     gap: 0 0.75rem;
     padding-block: 0.5rem;
     font-size: 0.875rem;
@@ -6727,33 +6703,12 @@ html:has(.lightbox[open]) {
   .plain-list li {
     border-top: 1px solid var(--rule-night);
   }
-  .ways b {
-    font-size: 0.875rem;
-  }
-  .ways a {
-    grid-template-columns: 1.25rem 1fr;
-    align-content: center;
-    min-height: 3.5rem;
-  }
-  .ways svg {
-    grid-row: span 2;
-  }
-  .ways span {
-    font-size: 0.8125rem;
-    line-height: 1.3;
-  }
+
   /* iPhones zoom into a field with smaller text. */
   :is(input, select, textarea) {
     font-size: 1rem;
   }
 }
-/* The phone footer ends with the owner and the registration number. */
-@media (max-width: 767px) {
-  .site-footer__legal nav {
-    display: none;
-  }
-}
-
 /* An event as an entry ticket: photograph, facts, and a stub behind a tear line. The two holes are cut where the stub begins. */
 .tickets {
   display: grid;
@@ -6971,169 +6926,6 @@ html:has(.lightbox[open]) {
   }
 }
 
-/* The question to us, as it will arrive. */
-.bubble {
-  position: relative;
-  max-width: 34rem;
-  margin-top: 1.5rem;
-  padding: 1rem 1.25rem;
-  background: var(--sky);
-}
-.bubble::after {
-  content: '';
-  position: absolute;
-  right: 0;
-  top: 100%;
-  border: solid transparent;
-  border-width: 0 0 0.875rem 0.875rem;
-  border-right: 0;
-  border-top: 0.875rem solid var(--sky);
-}
-.bubble p,
-.slip dd.is-written {
-  animation: written 0.5s ease-out;
-}
-.bubble ~ .actions {
-  margin-top: 2rem;
-}
-
-/* The entry slip of an event: choices on the left, the slip that fills in on the right. */
-.entry {
-  display: grid;
-  gap: 1.75rem clamp(2rem, 5vw, 6rem);
-}
-.entry__ask {
-  display: grid;
-  align-content: start;
-  gap: 1.5rem;
-}
-.entry__fields {
-  display: grid;
-  gap: 1.25rem;
-}
-@media (min-width: 640px) {
-  .entry__fields {
-    grid-template-columns: 1fr 1fr;
-  }
-  .entry__wide {
-    grid-column: 1 / -1;
-  }
-}
-.picks .field__error {
-  flex-basis: 100%;
-}
-.picks[data-invalid] label {
-  border-color: var(--red);
-}
-.slip {
-  align-self: start;
-  border-top: 6px solid var(--navy);
-  background: var(--paper);
-}
-.slip__sheet {
-  padding: 1.25rem;
-}
-.slip__sheet > p:not([class]) {
-  color: var(--muted);
-}
-.slip__name {
-  color: var(--navy);
-  font: var(--w-head) clamp(1.25rem, 1rem + 1vw, 1.875rem) / 1.2 var(--font-head);
-}
-.slip dl {
-  margin-top: 1rem;
-}
-.slip dl > div {
-  display: grid;
-  grid-template-columns: 7.5rem 1fr;
-  align-items: end;
-  gap: 1rem;
-  min-height: 2.5rem;
-  padding-bottom: 0.375rem;
-  border-bottom: 1px solid var(--trees-near);
-}
-.slip dt {
-  color: var(--muted);
-}
-.slip dd {
-  margin: 0;
-  color: var(--navy);
-  font-weight: var(--w-strong);
-  overflow-wrap: anywhere;
-}
-.slip__stub {
-  display: grid;
-  gap: 1rem;
-  padding: 1.25rem;
-  border-top: 2px dashed var(--trees-near);
-  background: var(--sky);
-}
-.slip__stub [role='status'] {
-  font-weight: var(--w-strong);
-}
-/* One lane: the figure stands a step nearer to the line with each choice. */
-.slip__lane {
-  position: relative;
-  container-type: inline-size;
-  height: 5rem;
-  border-bottom: 3px solid var(--navy);
-}
-.slip__go {
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  height: 100%;
-  transform: translateX(calc(var(--done) * (100cqw - 100% - 1rem)));
-  transition: transform 0.9s cubic-bezier(0.3, 0.7, 0.2, 1);
-}
-.slip__go svg {
-  display: block;
-  width: auto;
-  height: 100%;
-}
-.slip__go .runner__body {
-  fill: var(--navy);
-}
-.slip__lane--athletics::after {
-  content: '';
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  width: 6px;
-  height: 100%;
-  background: var(--kesari);
-}
-.slip__lane--cricket .slip__go {
-  height: 45%;
-  transform: translateX(calc(var(--done) * (100cqw - 100% - 3.25rem)));
-}
-.slip__lane--cricket .slip__go .ball {
-  transform: rotate(calc(var(--done) * 720deg));
-  transition: transform 0.9s cubic-bezier(0.3, 0.7, 0.2, 1);
-}
-.slip__lane .wicket {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  width: auto;
-  height: 4.5rem;
-  fill: var(--navy);
-}
-@media (min-width: 768px) {
-  .slip__sheet,
-  .slip__stub {
-    padding: 1.75rem;
-  }
-}
-@media (min-width: 1024px) {
-  .entry {
-    grid-template-columns: 1.15fr 1fr;
-  }
-  .slip {
-    position: sticky;
-    top: 7rem;
-  }
-}
 
 /* The day: the photograph stays beside the steps, and the step being read is marked. */
 .day {
@@ -7686,7 +7478,7 @@ html:has(.lightbox[open]) {
     height: 8.5rem;
   }
 }
-/* The News page: cards in columns. However many there are, the last row is full. */
+/* The Blogs page: cards in columns. However many there are, the last row is full. */
 .story__go {
   display: none;
 }
@@ -8029,7 +7821,7 @@ html:has(.lightbox[open]) {
 }
 
 /* 10 Keyframes ============================================================= */
-@keyframes written {
+@keyframes wipe {
   from {
     clip-path: inset(0 100% 0 0);
   }

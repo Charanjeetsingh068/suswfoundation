@@ -4,20 +4,14 @@ export interface ContactValues {
   name: string;
   mobile: string;
   message: string;
-  extra: Record<string, string>;
 }
 
-/** A label without its hint, as it stands in the message. */
-export const plainLabel = (label: string) => label.replace(/ \(.*\)$/, '');
-
-/** Label and value for every line of the message, empty ones included. */
-export const messageRows = (topic: Topic, { name, mobile, extra }: ContactValues): [string, string][] => [
-  ['Name', name],
-  ['Mobile', mobile],
-  ...topic.fields.map(({ name: key, label }): [string, string] => [plainLabel(label), extra?.[key] ?? '']),
-];
-
-export function contactMessage(topic: Topic, values: ContactValues): string {
-  const rows = messageRows(topic, values).filter(([, value]) => value.trim());
-  return ['Hello,', topic.opening, rows.map(([label, value]) => `${label}: ${value.trim()}`).join('\n'), values.message.trim()].filter(Boolean).join('\n\n');
-}
+/** What arrives on WhatsApp or by email. `page` is where the form was filled in. */
+export const contactMessage = ({ opening }: Topic, { name, mobile, message }: ContactValues, page: string) =>
+  [
+    'Hello,',
+    opening,
+    [['Name', name], ['Mobile', mobile]].filter(([, value]) => value.trim()).map(([label, value]) => `${label}: ${value.trim()}`).join('\n'),
+    message.trim(),
+    `Sent from the page: ${page}`,
+  ].filter(Boolean).join('\n\n');

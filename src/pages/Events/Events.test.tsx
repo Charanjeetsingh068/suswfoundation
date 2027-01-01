@@ -21,7 +21,7 @@ it('gives every event a ticket with a photograph, the place, who can enter, its 
     expect(ticket.querySelector('img')).not.toBeNull();
     expect(ticket).toHaveTextContent(venue);
     expect(within(ticket).getByRole('link', { name: new RegExp(`^See the event.*${name}`) })).toHaveAttribute('href', `/events/${slug}`);
-    expect(within(ticket).getByRole('link', { name: /^enter/i })).toHaveAttribute('href', `/events/${slug}#entry`);
+    expect(within(ticket).getByRole('link', { name: /^enter/i })).toHaveAttribute('href', `/register?for=${slug}#entry`);
   });
 });
 it('has no filter for two events, and one that works once there are more', async () => {
@@ -48,13 +48,13 @@ it('marks an event that is on now, and shows a date only when there is one', () 
   expect(screen.getByText(/5 January 2999/)).toBeInTheDocument();
   expect(screen.getAllByText(/we send you the date/i)).toHaveLength(1);
 });
-it('writes the question about the next date for the chosen event', async () => {
+it('asks about the next date of the chosen event, without a preview', async () => {
   render(<MemoryRouter><AskNext events={events} /></MemoryRouter>);
   const ask = () => decodeURIComponent(screen.getByRole('link', { name: 'Ask on WhatsApp' }).getAttribute('href')!);
   expect(ask()).toMatch(/^https:\/\/wa\.me/);
   await userEvent.click(screen.getByRole('radio', { name: cup.name }));
   expect(ask()).toContain(cup.name);
-  expect(screen.getByRole('group', { name: 'Your message' })).toHaveTextContent(cup.name);
+  expect(screen.queryByText(/please send me the date/i)).toBeNull();
 });
 it('has no accessibility errors', async () => {
   const { container } = renderApp('/events');

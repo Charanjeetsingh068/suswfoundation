@@ -11,7 +11,7 @@ The first plan, for reference only: `docs/REQUIREMENTS.md`.
 - GSAP + ScrollTrigger for animation. No Framer Motion.
 - Plain external CSS. No Tailwind, CSS modules, CSS-in-JS or inline styles.
 - Vitest + React Testing Library + user-event + jest-axe for tests.
-- No backend. Every event has its own entry form on its page (`/events/<slug>#entry`); the form on the Contact page is for contact only (owner, 2026-12-31). Both open WhatsApp or email with the message ready. Razorpay is a placeholder; no real keys.
+- No backend. One short form, `MessageForm`, on Contact, Register and Get involved only (owner, 2027-01-01); other pages have buttons to it. It opens WhatsApp or email with the message ready. Razorpay is a placeholder; no real keys.
 
 ## Workflow: TDD, one component at a time
 1. RED: write `Component.test.tsx` next to the component; run it and see it fail for the right reason.
@@ -26,7 +26,7 @@ Never weaken or skip a test to make it pass. jsdom has no layout, so responsive 
 ## Folder structure
 - `src/pages/<Page>/index.tsx` only composes sections; its sections live in `src/pages/<Page>/components/`.
 - `src/components/layout` and `src/components/ui`: only components used by two or more pages, or by the layout.
-- `src/content/news/`: one Markdown file per story; how to add one: `docs/NEWS.md`.
+- `src/content/blogs/`: one Markdown file per blog; how to add one: `docs/BLOGS.md`.
 - `src/data/`: all other content, typed. `site.ts` holds name, motto, domain, phone and address.
 - `images/`: original photos and films, swapped by the owner (`licensed/` holds full-size originals only while they are being cut, never in git); `npm run photos` makes the light versions in `src/assets`. `src/data/photos.ts` is their registry, `src/data/images.ts` the one for logo, team and portrait.
 - `src/hooks`, `src/utils`, `src/types`, `src/routes/AppRoutes.tsx`.
@@ -59,6 +59,7 @@ Never weaken or skip a test to make it pass. jsdom has no layout, so responsive 
 - WCAG AA contrast, visible focus rings, touch targets at least 44px, body text 15px on a phone and 16px from 640px (owner, 2026-12-30); form fields stay 16px, so iPhones do not zoom in.
 - Menus, drawer and lightbox work by keyboard, trap focus and close on Esc.
 - Wide tables scroll inside their own box; the page never scrolls sideways.
+- Forms have no preview of what is typed (owner, 2027-01-01: it pulls the eye away); one sheet, simple fields, one way to send.
 - Forms show errors inline at the field, and going back never loses data.
 
 ## Animation
@@ -68,7 +69,7 @@ Never weaken or skip a test to make it pass. jsdom has no layout, so responsive 
 
 ## Speed
 - Targets: mobile Lighthouse 90+, LCP under 2.5s. Report measured numbers only.
-- Lazy-load routes, load GSAP after first content, load YouTube and maps on click.
+- Lazy-load routes, load GSAP after first content, load YouTube on click, the Google map on Contact by itself but lazily (owner, 2027-01-01).
 - WebP images with width and height; lazy-load all except the hero image.
 
 ## SEO
@@ -76,7 +77,7 @@ Never weaken or skip a test to make it pass. jsdom has no layout, so responsive 
 - Prerender every route to static HTML at build time.
 - One H1 per page, ordered H2/H3, unique title, description and canonical per page.
 - Generate `sitemap.xml` and `robots.txt` from the data. Breadcrumbs on detail pages.
-- JSON-LD for organization, stadium, breadcrumbs and news. Add tournament Event data only once real dates and venue exist.
+- JSON-LD for organization, stadium, breadcrumbs and blogs. Add tournament Event data only once real dates and venue exist.
 
 ## Honest content
 - Never invent dates, fees, names, phone numbers, statistics, testimonials or 80G status. Use "TBA" and a TODO comment.

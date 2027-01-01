@@ -2,7 +2,7 @@
 
 **Read this first in a new session.** It says what is done, what is next and what went wrong before. Rules are in `CLAUDE.md`, facts in `docs/FACTS.md`, the sections of every page in `docs/SECTIONS.md`, photos in `docs/PHOTOS.md`, titles in `docs/SEO.md`. This repository is public: nothing private belongs in this file.
 
-Last updated: 2026-12-31. Last code pushed to `main`: `05acd94` (Athletics page).
+Last updated: 2027-01-01. Pushed to `main` on that day with everything below; see `git log` for the last commit.
 
 ## Start here
 1. Read this file, then `docs/FACTS.md` before writing any words, and the page's line in `docs/SECTIONS.md`.
@@ -17,19 +17,22 @@ Last updated: 2026-12-31. Last code pushed to `main`: `05acd94` (Athletics page)
 | About | Done: about the foundation, one small Udham Singh section, trust deed pages |
 | Services | Done: "Our services", one section each, `#education` is linked from Home |
 | Athletics | Done 2026-12-30, pushed at the owner's request |
-| Cricket | Built 2026-12-31 on branch `cricket-page`, not pushed; waiting for the owner's look |
-| Events and a page per event (`/events/<slug>`) | Redone 2026-12-31, all from `src/data/events.ts`; each event has its own entry form. Contact is for contact only (owner) |
+| Cricket | Done 2026-12-31, pushed to `main` at the owner's request |
+| Events and a page per event (`/events/<slug>`) | Redone 2026-12-31, all from `src/data/events.ts`; its buttons lead to the form on Register |
 | Gallery | Redone 2026-12-31: photo wall with figure tabs, small cinema |
-| News and a page per story (`/news/<slug>`) | Redone 2026-12-31. A story is one file in `src/content/news`; how to add one: `docs/NEWS.md`. Five of the seven stories explain rules and were written by Claude: the owner should read them before going live |
-| Register, Questions, Get involved | Built in the common look with photo banners. Not yet redone in detail the way Services, Athletics, Cricket and Events were |
+| Blogs (`/blogs`) and a page per blog (`/blogs/<slug>`) | Redone 2026-12-31 as News, renamed 2027-01-01 by the owner; `/media`, `/news` and `/news/<slug>` lead to the new addresses inside the app. A blog is one file in `src/content/blogs`; how to add one: `docs/BLOGS.md`. Five of the seven stories explain rules and were written by Claude: the owner should read them before going live |
+| Register, Get involved, Contact | Redone 2027-01-01, each with the same short form. Same look for every form, without a preview. The Google map shows at once, on Aradhya Enclave, not the exact plot |
+| Questions | Built in the common look with a photo banner. Not yet redone in detail |
 | Policies, 404 | Built, with photo banners. The policy text needs the owner's check before going live |
 
 ## Waiting for the owner
 - Licensed Envato files for every photo marked **sample** in `docs/PHOTOS.md`, and for the Athletics and Gallery films. Must be replaced before going live.
-- Real domain name for `src/data/site.ts`. Until then there is no `sitemap.xml` and no canonical link; the build says so.
-- The registration certificate, to confirm the number (see `docs/FACTS.md`), the signed deed, and the addresses of the social pages.
+- A yes to `susswfoundation.org` as the live domain (it stands in the Google profile and shows "Coming soon"), for `url` in `src/data/site.ts`. Until then there is no `sitemap.xml` and no canonical link; the build says so.
+- The registration certificate, to confirm the number (see `docs/FACTS.md`), the signed deed, Instagram and YouTube addresses if there are any, the exact Google Maps pin of the office, and the address of the second place the owner wants on the map (add it to `places` in `src/data/site.ts`, nothing else is needed).
 - Is any education work already running? The page must not claim more than is true.
+- Does the foundation really offer coaching, ground booking, player support and education now, or only matches? The owner said on 2027-01-01 that it only holds matches and keeps entries. Kit was taken out everywhere; the rest waits for the answer.
 - A yes or no to updating `react-router-dom` to 7 and `zod` to 4. Both are major versions: read the change notes and run every check.
+- The Google Business Profile has no address and no phone number, so Google puts its pin in the middle of India. Facebook shows another phone number (089013 93939) than the site. The owner has to settle both.
 
 ## Still to do
 - After the ZIP is uploaded to Hostinger (`public_html/susw`): check the live site and measure Google's mobile speed score. No score has been measured for the present build.
@@ -45,6 +48,8 @@ Last updated: 2026-12-31. Last code pushed to `main`: `05acd94` (Athletics page)
 - Dates, prices, team counts, "TBA", or a number of services.
 - Boxes on photographs, overlapping photographs, slanted shapes, uneven hanging cards, swipe rows on a phone.
 - Large empty areas, very bold type, big buttons and long banners on a phone, too much on one page.
+- A preview beside a form (chat, entry slip, a name painted on the ground): it pulls the eye away from the fields. A map behind a button. A drawing where a real photograph could stand.
+- Long forms with many choices. The enquiry goes with a name and a number, the rest is a talk.
 - Obvious foreigners in photos; one person touching another's skin; boys and girls mixed in the coaching picture; an object instead of a real player for injury help; heads cut off by the crop.
 - The same photograph on several pages. Each page gets its own.
 - Controls that do not explain themselves. From the Athletics games:
@@ -81,3 +86,6 @@ Search with "indian", look at the faces large, avoid pictures already in `docs/P
 - **2026-12-31** Gallery redone: a photo wall that rearranges itself, albums as figures on a ground line, a small cinema. The owner did not want the section "A day at the ground", nor boxed filter buttons. 21st.dev gallery section looked at for ideas; no code taken. Left-handed batters left out of the wall.
 - **2026-12-31** News redone: seven stories, each its own file, page, photo and share buttons. GoSports, Laureus and the 21st.dev blog section looked at for ideas; no code or text taken. Start and long jump rules checked against the World Athletics rule book; the cricket ones were not, the MCC site did not answer.
 - **2026-12-31** News list made simpler (owner): cards in columns, six to a page, page numbers below (`Pagination`). Turned down: one large story with small ones round it, and a plain list of headlines. "Read next" is now "More athletics stories" or "More stories", after what stands there.
+- **2027-01-01** News renamed to Blogs (owner), with new addresses and banner. Turned down for the banner: a man with a newspaper, and one boy writing under a tree; now five students reading on the grass. Blogs checked in Chrome at 12 sizes, each blog page at 320, 768 and 1024px. The touch area of the breadcrumb links was 38px high, now 44px on every page.
+- **2027-01-01** Register, Get involved and Contact built again, then changed after the owner's look: previews removed from every form, one shared form sheet, real photographs for the ways to help, new Contact banner, Google map without a press. After many files change at once the dev server can serve a half-written one and the page stays blank: save that file again and reload.
+- **2027-01-01** Forms cut down to one short one on Contact, Register and Get involved (owner); kit taken out of the site; policy pages rebuilt; footer lists every page; Facebook and Google profile linked; a test follows every link.

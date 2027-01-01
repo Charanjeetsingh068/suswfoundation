@@ -10,7 +10,7 @@ it('shows the three steps in order, for an athlete first', () => {
   expect(screen.getByRole('button', { name: 'Athlete' })).toHaveAttribute('aria-pressed', 'true');
   expect(screen.getByText('Boys and girls, Under 12 to Under 20', { selector: 'li' })).toBeInTheDocument();
   expect(screen.getByText('Age group', { selector: 'li' })).toBeInTheDocument();
-  expect(screen.getByRole('link', { name: 'Start your entry' })).toHaveAttribute('href', '/events/athletics-meet-ambala#entry');
+  expect(screen.getByRole('link', { name: 'Start your entry' })).toHaveAttribute('href', '/register?for=athletics-meet-ambala#entry');
 });
 
 it('changes the questions and the link for a cricket team', async () => {
@@ -20,5 +20,5 @@ it('changes the questions and the link for a cricket team', async () => {
   expect(screen.getByRole('button', { name: 'Athlete' })).toHaveAttribute('aria-pressed', 'false');
   expect(screen.getByText('The captain sends one form', { selector: 'li' })).toBeInTheDocument();
   expect(screen.getByText('Team name', { selector: 'li' })).toBeInTheDocument();
-  expect(screen.getByRole('link', { name: 'Start your entry' })).toHaveAttribute('href', '/events/cricket-tournament-ambala#entry');
+  expect(screen.getByRole('link', { name: 'Start your entry' })).toHaveAttribute('href', '/register?for=cricket-tournament-ambala#entry');
 });

@@ -1,69 +1,35 @@
-export interface TopicField {
-  name: string;
-  label: string;
-  /** `text` when there are no options. */
-  type?: 'date';
-  options?: string[];
-  /** The message can be sent without it. */
-  optional?: true;
-  /** More than one option can be chosen. */
-  many?: true;
-  error: string;
-}
+import { events } from './events';
 
 export interface Topic {
   id: string;
   label: string;
-  hint: string;
+  /** Its heading in the list. */
+  group: 'Enter an event' | 'Support us' | 'Ask us';
   /** First line of the message we receive. */
   opening: string;
-  fields: TopicField[];
+  /** What to write, above the message. */
   note?: string;
 }
 
-const sport = { name: 'sport', label: 'Sport', options: ['Athletics', 'Cricket', 'Another sport'], error: 'Choose a sport' };
-export const place = { name: 'place', label: 'Village or city', error: 'Enter your village or city' };
-export const underAge = 'For a player under 18, a parent or guardian should fill this in. Please do not send Aadhaar or other documents.';
+const underAge = 'For a player under 18, a parent or guardian should fill this in. Please do not send Aadhaar or other documents.';
 
-/** What people write to us about from the Contact page; link to it with /contact?about=<id>#form. An entry to an event is filled in on the page of that event: entry.ts. */
+/** Everything people can write to us about. Contact offers all of it, Register the events, Get involved the two ways to support; no other page has a form, only a button to one of these: contactLink(id), entryLink(event), offerLink(id) (owner, 2027-01-01). An open event in events.ts is in the list by itself. */
 export const topics: Topic[] = [
-  {
-    id: 'ground',
-    label: 'Book a ground',
-    hint: 'Ask about a day and a time',
-    opening: 'I want to ask about booking a ground.',
-    fields: [
-      sport,
-      { name: 'day', label: 'Preferred day', type: 'date', error: 'Choose a day' },
-      { name: 'time', label: 'Time of day', options: ['Morning', 'Afternoon', 'Evening'], error: 'Choose a time of day' },
-    ],
-    note: 'This is an enquiry, not a booking. We reply with what is possible.',
-  },
-  {
-    id: 'support',
-    label: 'Help for a player',
-    hint: 'Kit, coaching, travel or injury',
-    opening: 'I need help for a player.',
-    fields: [
-      sport,
-      { name: 'need', label: 'What is needed', options: ['Kit', 'Coaching', 'Travel', 'Scholarship', 'Help after an injury'], error: 'Choose what is needed' },
-    ],
-    note: underAge,
-  },
-  {
-    id: 'education',
-    label: 'Education',
-    hint: 'School, skills or a scholarship',
-    opening: 'I want to ask about help with education.',
-    fields: [{ name: 'need', label: 'What is it about', options: ['School', 'Skill training', 'Computer and digital skills', 'Scholarship'], error: 'Choose what it is about' }, place],
-    note: 'For a child under 18, a parent or guardian should fill this in. Please do not send Aadhaar or other documents.',
-  },
-  { id: 'sponsor', label: 'Sponsor or give', hint: 'An event, a kit or a player', opening: 'I want to sponsor or support the foundation.', fields: [] },
-  { id: 'other', label: 'Something else', hint: 'Any other question', opening: 'I have a question for the foundation.', fields: [] },
+  ...events.filter(({ status }) => status !== 'completed').map(({ slug, name, sport }): Topic => (sport === 'cricket'
+    ? { id: slug, label: `Enter a team: ${name}`, group: 'Enter an event', opening: `I want to enter a team in the ${name}.`, note: 'Tell us the team name and your village or city.' }
+    : { id: slug, label: `Enter: ${name}`, group: 'Enter an event', opening: `I want to enter the ${name}.`, note: `Tell us the age group, the event and your village or city. ${underAge}` })),
+  { id: 'sponsor', label: 'Sponsor an event', group: 'Support us', opening: 'I want to sponsor an event.', note: 'Your name can go on the whole event, on the boundary boards or on one match. This is an offer, not a payment.' },
+  { id: 'give', label: 'Help a player', group: 'Support us', opening: 'I want to help a player.', note: 'For example with coaching, travel or care after an injury. This is an offer, not a payment.' },
+  { id: 'other', label: 'General question', group: 'Ask us', opening: 'I have a question for the foundation.' },
+  { id: 'match', label: 'Date, ground or result of an event', group: 'Ask us', opening: 'I have a question about an event.' },
+  { id: 'ground', label: 'Book a ground', group: 'Ask us', opening: 'I want to ask about booking a ground.', note: 'Tell us the sport and the day. This is an enquiry, not a booking.' },
+  { id: 'support', label: 'I need help for a player', group: 'Ask us', opening: 'I need help for a player.', note: underAge },
+  { id: 'coaching', label: 'Coaching and camps', group: 'Ask us', opening: 'I want to ask about coaching.', note: underAge },
+  { id: 'education', label: 'Education', group: 'Ask us', opening: 'I want to ask about help with education.', note: 'For a child under 18, a parent or guardian should fill this in. Please do not send Aadhaar or other documents.' },
 ];
 
 export const contactLink = (id: string) => `/contact?about=${id}#form`;
-/** Where a service leads: competitions to the events and their entry forms, everything else to the Contact form. */
+/** Where a service leads: competitions to the events, everything else to the form on Contact. */
 export const serviceLink = (id: string) => (id === 'events' ? '/events' : contactLink(id));
 
 export const topicById = (id: string | null) => topics.find((topic) => topic.id === id);

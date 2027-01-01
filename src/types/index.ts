@@ -52,7 +52,7 @@ export interface CricketFixture {
   result: string | null;
 }
 
-export interface NewsItem {
+export interface Blog {
   slug: string;
   title: string;
   category: 'Foundation' | 'Athletics' | 'Cricket';
@@ -113,5 +113,7 @@ export interface Policy {
   slug: string;
   title: string;
   description: string;
+  /** The whole policy in one line. */
+  short: string;
   sections: { heading: string; text: string }[];
 }

@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import SectionHeading from '../../../components/ui/SectionHeading';
 import { team } from '../../../data/team';
+import { offerLink } from '../../../data/offers';
 import { contactLink } from '../../../data/topics';
 
 /** Twelve equal places: the title takes three of them, the nine people the rest. */
@@ -12,7 +13,7 @@ export default function TeamList() {
           <SectionHeading title="The nine who started it">The founding board, named in the trust deed: six office holders and three executive members.</SectionHeading>
           <div className="team__more" data-motion="start">
             <p>The trust is not for profit. Every year a chartered accountant has to check the accounts, as the deed asks.</p>
-            <p className="team__links"><Link className="text-link" to={contactLink('support')}>Ask for help for a player</Link> <Link className="text-link" to={contactLink('sponsor')}>Sponsor or support us</Link></p>
+            <p className="team__links"><Link className="text-link" to={contactLink('support')}>Ask for help for a player</Link> <Link className="text-link" to={offerLink()}>Sponsor or support us</Link></p>
           </div>
         </div>
         <ol className="team-sheet" data-motion="shutter">

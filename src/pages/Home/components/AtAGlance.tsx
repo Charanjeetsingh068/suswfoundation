@@ -15,7 +15,7 @@ export default function AtAGlance() {
       <div className="wrap glance__in">
         <div className="glance__who" data-motion="start">
           <h2>Who we are</h2>
-          <p>A public charitable trust at Saha in Ambala. We hold athletics meets and cricket tournaments, and help players from weaker sections with kit, coaching, travel and treatment.</p>
+          <p>A public charitable trust at Saha in Ambala. We hold athletics meets and cricket tournaments, and help players from weaker sections with coaching, travel and treatment.</p>
           <Link className="text-link" to="/about">About the foundation</Link>
         </div>
         <dl className="glance__facts" data-motion="start">

@@ -17,8 +17,8 @@ it('says what the captain sends and leads to the form with cricket picked', () =
   renderApp('/cricket');
   const list = screen.getByRole('list', { name: 'What the captain sends' });
   expect(within(list).getAllByRole('listitem')).toHaveLength(4);
-  expect(list).toHaveTextContent(/team name.*mobile number.*village or city.*players/i);
-  expect(screen.getByRole('link', { name: 'Enter your team' })).toHaveAttribute('href', '/events/cricket-tournament-ambala#entry');
+  expect(list).toHaveTextContent(/team name.*captain.*mobile number.*village or city/i);
+  expect(screen.getByRole('link', { name: 'Enter your team' })).toHaveAttribute('href', '/register?for=cricket-tournament-ambala#entry');
 });
 it('explains the game in one over: six balls, each with its own picture', () => {
   renderApp('/cricket');

@@ -50,7 +50,7 @@ export default function Footer() {
             ))}
           </ul>
           <p className="site-footer__place"><MapPin aria-hidden="true" /><span>{site.address.street}<br />{site.address.city}, {site.address.state} {site.address.pin}</span></p>
-          <SocialLinks />
+          <SocialLinks named />
         </address>
       </div>
       {/* The last thing on every page: evening at the ground, and the ball on its way to the stumps. */}

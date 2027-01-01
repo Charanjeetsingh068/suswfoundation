@@ -11,7 +11,7 @@ export const legacy = [
 
 export const aims = [
   { title: 'Hold competitions', photo: photos.startLine, text: 'Tournaments, athletics meets, coaching camps and workshops.', link: { label: 'See our events', to: '/events' } },
-  { title: 'Back players who cannot afford it', photo: photos.coach, text: 'Scholarships, kit, coaching and travel for talented players from weaker sections.', link: { label: 'Ask for support', to: contactLink('support') } },
+  { title: 'Back players who cannot afford it', photo: photos.coach, text: 'Scholarships, coaching and travel for talented players from weaker sections.', link: { label: 'Ask for support', to: contactLink('support') } },
   { title: 'Look after injured players', photo: photos.knee, text: 'Medical help, insurance guidance and rehabilitation.', link: { label: 'Ask for help after an injury', to: contactLink('support') } },
   { title: 'Leave no one out', photo: photos.paraJump, text: 'Women, rural youth and differently-abled people, whatever their caste, creed or region.', link: { label: 'Ask us how to join in', to: contactLink('other') } },
 ];

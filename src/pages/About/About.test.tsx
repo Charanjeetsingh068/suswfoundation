@@ -51,7 +51,7 @@ it('says who the nine are and how to reach them', () => {
   const part = within(screen.getByRole('heading', { name: 'The nine who started it' }).closest('section')!);
   expect(part.getByText(/six office holders and three executive members/i)).toBeInTheDocument();
   expect(part.getByRole('link', { name: 'Ask for help for a player' })).toHaveAttribute('href', '/contact?about=support#form');
-  expect(part.getByRole('link', { name: 'Sponsor or support us' })).toHaveAttribute('href', '/contact?about=sponsor#form');
+  expect(part.getByRole('link', { name: 'Sponsor or support us' })).toHaveAttribute('href', '/get-involved#offer');
 });
 it('sets the trust out like its own letterhead: emblem, full name, four facts, and what the deed promises', () => {
   renderApp('/about');

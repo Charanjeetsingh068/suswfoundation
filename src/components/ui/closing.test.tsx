@@ -1,8 +1,11 @@
 import { render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { expect, it } from 'vitest';
+import { policies } from '../../data/policies';
 import { allPaths } from '../../data/seo';
+import { services } from '../../data/services';
 import { renderApp } from '../../test/renderApp';
+import { mainNav } from '../layout/nav';
 import CtaBand from './CtaBand';
 
 it('still reads the closing title as one line, with its button', () => {
@@ -32,6 +35,13 @@ it('has contact links in the footer and no large motto', () => {
 it.each(allPaths.map(({ path }) => path).filter((path) => path !== '/').concat('/no-such-page'))('opens %s with a picture beside the words, as on Home', (path) => {
   const { container } = renderApp(path);
   expect(container.querySelector('.page-head .page-head__photo img')).toBeInTheDocument();
+});
+it('lists every page of the top menu, every service and every policy in the footer', () => {
+  renderApp('/');
+  const links = (name: string) => within(within(screen.getByRole('contentinfo')).getByRole('navigation', { name })).getAllByRole('link').map((link) => link.getAttribute('href'));
+  expect(links('Pages')).toEqual(expect.arrayContaining(mainNav.map(({ to }) => to)));
+  expect(links('Services')).toEqual(services.map(({ slug }) => `/services#${slug}`));
+  expect(links('Policies')).toEqual(policies.map(({ slug }) => `/${slug}`));
 });
 it('closes with one bar: owner, registration number and every policy', () => {
   const { container } = renderApp('/');

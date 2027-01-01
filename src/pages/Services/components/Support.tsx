@@ -1,14 +1,14 @@
-import { Bus, GraduationCap, Shirt, Timer } from 'lucide-react';
+import { Bus, GraduationCap, Timer } from 'lucide-react';
 import Picture from '../../../components/media/Picture';
 import { photos } from '../../../data/photos';
 import { serviceBySlug } from '../../../data/services';
 import { Ask, Say } from './Parts';
 
 const service = serviceBySlug('player-support');
-/** In the order of `includes`: scholarships, kit, coaching, travel. */
-const icons = [GraduationCap, Shirt, Timer, Bus];
+/** In the order of `includes`: scholarships, coaching, travel. */
+const icons = [GraduationCap, Timer, Bus];
 
-/** The four things a good player may lack, beside a player who is ready. */
+/** The three things a good player may lack, beside a player who is ready. */
 export default function Support() {
   return (
     <section id={service.slug} className="section section--mown serve serve--three">

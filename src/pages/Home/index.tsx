@@ -20,6 +20,7 @@ const organization = {
   name: site.name,
   sport: ['Athletics', 'Cricket'],
   slogan: site.tagline,
+  sameAs: site.social.map(({ href }) => href).filter(Boolean),
   address: {
     '@type': 'PostalAddress',
     streetAddress: site.address.street,

@@ -14,7 +14,7 @@ export default function WhoWeAre() {
       <div className="wrap who">
         <div className="who__words">
           <h2 id="who">Who we are</h2>
-          <p className="who__say" data-motion="light"><Words>We are a public charitable trust, founded in Ambala in 2026 by nine people. We hold athletics meets and cricket tournaments, and we help young players with coaching, kit, travel and care after an injury.</Words></p>
+          <p className="who__say" data-motion="light"><Words>We are a public charitable trust, founded in Ambala in 2026 by nine people. We hold athletics meets and cricket tournaments, and we help young players with coaching, travel and care after an injury.</Words></p>
           <Link className="text-link" to="/services">See what we do</Link>
         </div>
         <div className="who__photos" data-motion="glide">

@@ -15,7 +15,7 @@ const TALL_WIDTHS = [480, 800];
 const LOW = 1200 / 630;
 const VIDEO_LIMIT = 2.5 * 1024 * 1024;
 
-/** Where the subject stands, as parts of the width and height: `at` for the wide cut, `tall` for the upright one. `low` is the flatter shape of a banner; the others are 3:2. `skip` is a part at the top to leave out, `zoom` how much of the picture to keep around the subject. */
+/** Where the subject stands, as parts of the width and height: `at` for the wide cut, `tall` for the upright one. `low` is the flatter shape of a banner; the others are 3:2. `skip` is a part at the top to leave out, `flip` mirrors the picture, `zoom` how much of the picture to keep around the subject. */
 const cuts = {
   'back-to-the-crease': { at: [0.46, 0.55], zoom: 0.8 },
   'ball-past-the-bat': { at: [0.55, 0.5] },
@@ -26,7 +26,13 @@ const cuts = {
   'batter-and-bowler': { low: true, tall: [0.5, 0.5] },
   'batter-at-the-crease': { at: [0.5, 0.5] },
   'batter-at-the-stumps': { low: true, at: [0.5, 0.405] },
-  'morning-paper': { low: true, at: [0.5, 0.5] },
+  'phone-in-the-stands': { low: true, at: [0.5, 0.42] },
+  'phone-on-the-field': { at: [0.5, 0.5] },
+  'trophy-in-the-air': { low: true, at: [0.5, 0.45] },
+  'ground-at-night': { at: [0.5, 0.55] },
+  'runner-catching-breath': { at: [0.4, 0.62], zoom: 0.72 },
+  'tying-the-laces': { at: [0.52, 0.62], zoom: 0.8 },
+  'reading-on-the-grass': { low: true, at: [0.5, 0.61] },
   'set-in-the-blocks': { at: [0.5, 0.5] },
   'mark-in-the-sand': { at: [0.5, 0.5] },
   'arms-out-warm-up': { at: [0.5, 0.5] },
@@ -82,8 +88,8 @@ for (const file of await readdir(photos)) {
   if (made.includes(file.replace(/(-tall)?-\d+\.webp$/, ''))) await rm(`${photos}/${file}`);
 }
 
-async function write(path, area, name, widths, quality) {
-  const base = await sharp(path).rotate().extract(area).resize(Math.max(...widths)).png({ compressionLevel: 1 }).toBuffer();
+async function write(path, area, name, widths, quality, flip = false) {
+  const base = await sharp(path).rotate().extract(area).flop(flip).resize(Math.max(...widths)).png({ compressionLevel: 1 }).toBuffer();
   const sizes = await Promise.all(widths.map(async (width) => {
     const { size } = await sharp(base).resize(width).webp({ quality, effort: 6, smartSubsample: true }).toFile(`${photos}/${name}-${width}.webp`);
     return `${width}: ${Math.round(size / 1024)} KB`;
@@ -93,11 +99,11 @@ async function write(path, area, name, widths, quality) {
 
 for (const { name, path } of [...licensed, ...samples]) {
   const own = licensed.some((one) => one.name === name);
-  const { low, at = [0.5, 0.5], tall, skip, zoom } = cuts[name] ?? {};
+  const { low, at = [0.5, 0.5], tall, skip, zoom, flip } = cuts[name] ?? {};
   const { autoOrient: size } = await sharp(path).metadata();
   // The older samples only came in the flat shape.
   const flat = !own && size.width / size.height > 1.75;
-  await write(path, cut(size, low || flat ? LOW : 1.5, at, skip, zoom), name, own ? WIDTHS : WIDTHS.slice(0, 3), own ? 74 : 60);
+  await write(path, cut(size, low || flat ? LOW : 1.5, at, skip, zoom), name, own ? WIDTHS : WIDTHS.slice(0, 3), own ? 74 : 60, flip);
   if (tall) await write(path, cut(size, TALL, tall), `${name}-tall`, TALL_WIDTHS, own ? 74 : 60);
 }
 

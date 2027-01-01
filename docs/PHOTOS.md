@@ -12,7 +12,7 @@ People should be Indian, or could be from here (owner, 2026-12-30). Nobody touch
 | `cricket-from-above.jpg` | **sample** | Cricket banner (film and its still) | H79SM3M | https://elements.envato.com/a-drone-shot-of-cricket-players-playing-a-practice-H79SM3M |
 | `runners-on-the-ridge.jpg` | licensed | Home athletics, Gallery | 3BQQ8P3 | https://elements.envato.com/group-of-runners-training-in-a-park-side-view-3BQQ8P3 |
 | `batter-on-an-open-ground.jpg` | **sample** | not used now | AZASGBE | https://elements.envato.com/player-batting-while-playing-cricket-on-field-AZASGBE |
-| `runner-on-the-grass.jpg` | **sample** | News | A3ZA97H | https://elements.envato.com/healthy-morning-running-male-athlete-on-the-green--A3ZA97H |
+| `runner-on-the-grass.jpg` | **sample** | Blogs | A3ZA97H | https://elements.envato.com/healthy-morning-running-male-athlete-on-the-green--A3ZA97H |
 | `match-in-play.jpg` | licensed | Home: how to enter, Gallery | WQMUL8B | https://elements.envato.com/cricket-match-at-grassy-field-WQMUL8B |
 | `long-jump.jpg` | licensed | Home: competitions, Services: lanes | 33J64K7 | https://elements.envato.com/long-jump-athlete-in-the-air-33J64K7 |
 | `running-shoes-on-grass.jpg` | licensed | Home: coaching, Services: lanes, Athletics event: what to bring | ELJ8DNE | https://elements.envato.com/running-is-always-a-great-exercise-ELJ8DNE |
@@ -34,7 +34,13 @@ People should be Indian, or could be from here (owner, 2026-12-30). Nobody touch
 | `coach-and-cones.jpg` | licensed | Services banner, About: second aim, Gallery | KN6249X | https://elements.envato.com/coach-monitoring-schoolgirls-during-running-compet-KN6249X |
 | `hands-together.jpg` | licensed | About banner, Services: lanes | 3862HAS | https://elements.envato.com/fitness-teamwork-and-hand-stack-with-people-on-cou-3862HAS |
 | `on-the-stand.jpg` | **sample** | Events: when is the next one | PXTZ4PN | https://elements.envato.com/missed-the-game-catch-up-online-PXTZ4PN |
-| `message-from-the-ground.jpg` | **sample** | Contact banner | QQHCAL3 | https://elements.envato.com/young-man-in-a-vibrant-orange-shirt-confidently-st-QQHCAL3 |
+| `phone-in-the-stands.jpg` | **sample** | Contact banner | EU232FY | https://elements.envato.com/active-man-with-earphones-using-smartphone-at-stad-EU232FY |
+| `phone-on-the-field.jpg` | **sample** | Contact, beside the form | BY7KPNU | https://elements.envato.com/app-field-and-person-with-a-phone-for-baseball-inf-BY7KPNU |
+| `trophy-in-the-air.jpg` | **sample** | Get involved banner | K33M7JD | https://elements.envato.com/a-group-of-boys-in-soccer-team-shirts-holding-a-tr-K33M7JD |
+| `boundary-and-stands.jpg` | **sample** | Get involved: Boundary | GJE8NFT | https://elements.envato.com/cricket-ground-preparations-begin-ahead-of-npl-202-GJE8NFT |
+| `ground-at-night.jpg` | **sample** | Get involved: choice: sponsor | RHHBJ3M | https://elements.envato.com/aerial-view-tu-stadium-floodlights-now-operational-RHHBJ3M |
+| `runner-catching-breath.jpg` | **sample** | Get involved: choice: help a player | ETFHCMG | https://elements.envato.com/young-asian-man-having-streaching-before-jogging-i-ETFHCMG |
+| `tying-the-laces.jpg` | **sample** | Get involved: help a player | YWG5MUR | https://elements.envato.com/active-senior-tying-running-shoes-on-track-promoti-YWG5MUR |
 | `runner-with-the-flag.jpg` | **sample** | Services: competitions, Gallery | YH73JAS | https://elements.envato.com/celebration-portrait-and-man-with-flag-of-india-or-YH73JAS |
 | `ready-on-the-track.jpg` | **sample** | Services: coaching (chosen by the owner), Athletics event: the day | 9395Q6J | https://elements.envato.com/caucasian-young-man-athlete-running-exercise-on-a--9395Q6J |
 | `young-keeper.jpg` | **sample** | Services: player support, Gallery | Z5D8GUR | https://elements.envato.com/cricket-is-his-game-Z5D8GUR |
@@ -60,16 +66,16 @@ People should be Indian, or could be from here (owner, 2026-12-30). Nobody touch
 | `kit-laid-out.jpg` | **sample** | Cricket: what to bring | DQGZKU7 | https://elements.envato.com/ready-to-hit-the-pitch-high-angle-shot-of-cricket--DQGZKU7 |
 | `front-foot-defence.jpg` | **sample** | Events banner, Gallery | B7K7LMK | https://elements.envato.com/young-man-playing-cricket-at-field-against-clear-s-B7K7LMK |
 | `laughing-before-the-game.jpg` | **sample** | Gallery banner | NU2QNCG | https://elements.envato.com/four-indian-people-warming-up-outdoors-in-sport-we-NU2QNCG |
-| `morning-paper.jpg` | **sample** | News banner | 5B6M542 | https://elements.envato.com/young-asian-indian-man-reading-newspaper-at-cafe-a-5B6M542 |
-| `set-in-the-blocks.jpg` | **sample** | News: 100 metre start | ULGVVVH | https://elements.envato.com/rearview-shot-of-an-unrecognizable-young-male-athl-ULGVVVH |
-| `mark-in-the-sand.jpg` | **sample** | News: long jump | WBTR88B | https://elements.envato.com/sport-activity-outdoor-WBTR88B |
-| `arms-out-warm-up.jpg` | **sample** | News: warming up | VTJMT2R | https://elements.envato.com/young-man-in-yellow-windbreaker-embraces-spring-fi-VTJMT2R |
-| `boy-with-a-ball.jpg` | **sample** | News: why the trust | 4F9K27E | https://elements.envato.com/indian-boy-playing-with-ball-on-the-field-4F9K27E |
-| `three-on-the-road.jpg` | **sample** | News: what we organise | AV239MF | https://elements.envato.com/men-fitness-and-running-friends-in-a-road-for-trai-AV239MF |
-| `hands-at-the-line.jpg` | **sample** | News: 100 metre start, inside | 6PQRNDH | https://elements.envato.com/athletic-man-in-starting-position-for-run-at-stadi-6PQRNDH |
-| `ball-into-the-gloves.jpg` | **sample** | News: ways to be out | B6NGV5Y | https://elements.envato.com/mid-section-of-wicketkeeper-catching-ball-behind-s-B6NGV5Y |
-| `phone-in-the-park.jpg` | **sample** | News: ask for a story | UZDU45L | https://elements.envato.com/portrait-of-young-handsome-indian-man-in-park-usin-UZDU45L |
-| `notebook-on-the-grass.jpg` | **sample** | News: reading a score | MH5MV8P | https://elements.envato.com/close-up-view-of-blank-notebook-and-pen-on-green-g-MH5MV8P |
+| `reading-on-the-grass.jpg` | **sample** | Blogs banner | DGTPYAR | https://elements.envato.com/diverse-students-learning-together-on-campus-grass-DGTPYAR |
+| `set-in-the-blocks.jpg` | **sample** | Blogs: 100 metre start | ULGVVVH | https://elements.envato.com/rearview-shot-of-an-unrecognizable-young-male-athl-ULGVVVH |
+| `mark-in-the-sand.jpg` | **sample** | Blogs: long jump | WBTR88B | https://elements.envato.com/sport-activity-outdoor-WBTR88B |
+| `arms-out-warm-up.jpg` | **sample** | Blogs: warming up | VTJMT2R | https://elements.envato.com/young-man-in-yellow-windbreaker-embraces-spring-fi-VTJMT2R |
+| `boy-with-a-ball.jpg` | **sample** | Blogs: why the trust | 4F9K27E | https://elements.envato.com/indian-boy-playing-with-ball-on-the-field-4F9K27E |
+| `three-on-the-road.jpg` | **sample** | Blogs: what we organise | AV239MF | https://elements.envato.com/men-fitness-and-running-friends-in-a-road-for-trai-AV239MF |
+| `hands-at-the-line.jpg` | **sample** | Blogs: 100 metre start, inside | 6PQRNDH | https://elements.envato.com/athletic-man-in-starting-position-for-run-at-stadi-6PQRNDH |
+| `ball-into-the-gloves.jpg` | **sample** | Blogs: ways to be out | B6NGV5Y | https://elements.envato.com/mid-section-of-wicketkeeper-catching-ball-behind-s-B6NGV5Y |
+| `phone-in-the-park.jpg` | **sample** | Blogs: ask for a story | UZDU45L | https://elements.envato.com/portrait-of-young-handsome-indian-man-in-park-usin-UZDU45L |
+| `notebook-on-the-grass.jpg` | **sample** | Blogs: reading a score | MH5MV8P | https://elements.envato.com/close-up-view-of-blank-notebook-and-pen-on-green-g-MH5MV8P |
 | `batter-at-the-stumps.jpg` | **sample** | Cricket event banner, Gallery | HVEMBAB | https://elements.envato.com/full-length-of-cricket-player-practicing-against-b-HVEMBAB |
 | `batter-at-the-crease.jpg` | **sample** | Events: cricket ticket | FM6RCLM | https://elements.envato.com/male-batsman-in-white-kit-standing-at-crease-near--FM6RCLM |
 

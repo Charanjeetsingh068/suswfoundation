@@ -1,8 +1,7 @@
-import Facts from '../../components/ui/Facts';
+import Picture from '../../components/media/Picture';
 import PageHead from '../../components/ui/PageHead';
 import SectionHeading from '../../components/ui/SectionHeading';
 import Seo from '../../components/ui/Seo';
-import { addressLine, site } from '../../data/site';
 import { photos } from '../../data/photos';
 import ContactForm from './components/ContactForm';
 import OfficeMap from './components/OfficeMap';
@@ -12,31 +11,20 @@ export default function Contact() {
   return (
     <>
       <Seo />
-      <PageHead photo={photos.message} title="Contact the foundation" crumb="Contact">
-        <p>Ask about a ground, help for a player, education or sponsorship.</p>
+      <PageHead photo={photos.onThePhone} title="Contact the foundation" crumb="Contact">
+        <p>Enter an event, offer your support or ask a question, all in one short form.</p>
       </PageHead>
       <Ways />
-      <section className="section section--white">
+      <section className="section section--white" id="form">
         <div className="wrap">
-          <SectionHeading title="Write to us">Pick a subject and fill in the gaps. Your message writes itself, and you send it from your own WhatsApp or email.</SectionHeading>
-          <ContactForm />
-        </div>
-      </section>
-      <section className="section section--mown">
-        <div className="wrap split">
-          <div>
-            <SectionHeading title="Our office" />
-            <Facts
-              rows={[
-                ['Address', addressLine],
-                ...(site.officeHours ? [['Office hours', site.officeHours] as [string, string]] : []),
-                ['Before you visit', 'Please call first, so that someone is at the office to meet you.'],
-              ]}
-            />
+          <SectionHeading title="Write to us">Your name, your number and what it is about. You send it from your own WhatsApp or email.</SectionHeading>
+          <div className="form-split">
+            <div className="form-split__photo form-split__photo--wide"><Picture photo={photos.phoneOnTheField} sizes="(min-width: 1024px) 60vw, 100vw" /></div>
+            <ContactForm />
           </div>
-          <OfficeMap />
         </div>
       </section>
+      <OfficeMap />
     </>
   );
 }

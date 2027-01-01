@@ -1,7 +1,7 @@
 import Button from '../../../components/ui/Button';
 import SectionHeading from '../../../components/ui/SectionHeading';
 
-const uses = ['Kit and equipment', 'Coaching', 'Travel to events', 'Help after an injury'];
+const uses = ['Coaching', 'Travel to events', 'Help after an injury'];
 
 /** For visitors who want to give, not to play: one line of words, what it pays for, and one button. */
 export default function SupportStrip() {

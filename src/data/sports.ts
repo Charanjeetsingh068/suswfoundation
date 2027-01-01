@@ -16,9 +16,9 @@ export const cricketOver = [
 /** What the captain fills in, the same as in the questions below. */
 export const teamSheet: [string, string][] = [
   ['Team name', 'as you want it read out'],
-  ['Captain', 'name and mobile number'],
+  ['Captain', 'the name of the person we call'],
+  ['Mobile number', 'ten digits, on WhatsApp if you can'],
   ['Home', 'your village or city'],
-  ['Players', 'names of the eleven and the reserves'],
 ];
 /** How to read the results we publish. */
 export const athleticsTerms: [string, string][] = [

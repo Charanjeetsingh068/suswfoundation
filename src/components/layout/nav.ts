@@ -5,14 +5,14 @@ export const mainNav = [
   { label: 'Cricket', to: '/cricket' },
   { label: 'Events', to: '/events' },
   { label: 'Gallery', to: '/gallery' },
-  { label: 'News', to: '/media' },
+  { label: 'Blogs', to: '/blogs' },
   { label: 'Get involved', to: '/get-involved' },
   { label: 'Contact', to: '/contact' },
 ];
-/** Every page, for the footer. */
+/** Every page, for the footer: all of the top menu and the two that are not in it. */
 export const allPages = [
   { label: 'Home', to: '/' },
-  ...mainNav.filter(({ to }) => to !== '/services'),
+  ...mainNav,
   { label: 'Questions', to: '/faq' },
   { label: 'Register', to: '/register' },
 ];

@@ -37,7 +37,7 @@ export const services: Service[] = [
     slug: 'coaching',
     need: 'I want to train',
     ask: 'Ask about coaching',
-    topic: 'other',
+    topic: 'coaching',
     photo: photos.shoes,
     title: 'Coaching and camps',
     short: 'Camps, workshops, academies and grounds for regular training.',
@@ -48,14 +48,14 @@ export const services: Service[] = [
   },
   {
     slug: 'player-support',
-    need: 'Kit and travel cost too much',
+    need: 'Coaching or travel costs too much',
     ask: 'Ask for support',
     topic: 'support',
     photo: photos.kit,
     title: 'Support for talented players',
-    short: 'Scholarships, kit, coaching and travel when money is the problem.',
-    intro: 'Good players drop out because shoes, travel or coaching cost too much. This support is for talented players from families that cannot pay.',
-    includes: ['Sports scholarships', 'Kit and equipment', 'Coaching costs', 'Travel to competitions'],
+    short: 'Scholarships, coaching and travel when money is the problem.',
+    intro: 'Good players drop out because travel or coaching costs too much. This support is for talented players from families that cannot pay.',
+    includes: ['Sports scholarships', 'Coaching costs', 'Travel to competitions'],
     whoFor: 'Talented players from economically weaker families.',
     onHome: true,
   },
@@ -108,11 +108,11 @@ export const askSteps = [
 ];
 
 export const generalQuestions: Question[] = [
-  { question: 'What does the foundation do?', answer: 'We organise athletics meets and cricket tournaments, and support players with coaching, kit, travel, scholarships and help after injury. The foundation is a public charitable trust and does not work for profit.' },
+  { question: 'What does the foundation do?', answer: 'We organise athletics meets and cricket tournaments, and support players with coaching, travel, scholarships and help after injury. The foundation is a public charitable trust and does not work for profit.' },
   { onHome: true, question: 'Who can take part in your events?', answer: 'Athletics is for boys and girls from Under 12 to Under 20. Cricket is for teams; the captain fills in one form for everyone.' },
   { question: 'Where do you work?', answer: 'Our office is in Saha, Ambala, Haryana, and our events are held in Ambala. The trust deed allows us to work anywhere in India.' },
   { onHome: true, question: 'How do I find out when the next event is?', answer: 'Send us a WhatsApp message. We share the date, the ground and the reporting time directly with players and captains.' },
   { onHome: true, question: 'How can I ask for support for a player?', answer: 'Call or send a WhatsApp message with the player’s name, age, sport and what is needed. Please do not send Aadhaar numbers or identity documents.' },
   { question: 'Can I book a ground?', answer: 'Send an enquiry from the Contact page with the sport, the day and the time. We reply and tell you what is possible.' },
-  { question: 'Can a company or a shop sponsor an event?', answer: 'Yes. You can back a whole event, the playing kit, the boundary boards or a single match. Tell us what you have in mind and we will talk it through.' },
+  { question: 'Can a company or a shop sponsor an event?', answer: 'Yes. You can back a whole event, the boundary boards or a single match. The Get involved page shows where your name goes, and has a short form for your offer.' },
 ];
